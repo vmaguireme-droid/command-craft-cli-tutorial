@@ -1,0 +1,467 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="color-scheme" content="light dark">
+  <script>
+    try {
+      var savedTheme = localStorage.getItem("cli-tutorial-theme");
+      if (savedTheme === "light" || savedTheme === "dark") {
+        document.querySelector('meta[name="color-scheme"]').content = savedTheme;
+      }
+    } catch (e) {}
+  </script>
+  <title>Chapter 6: Interacting with Cloudflare from the CLI | Command Craft</title>
+  <link rel="stylesheet" href="../assets/css/styles.css">
+  <script defer src="../assets/data/series-data.js"></script>
+  <script defer src="../assets/js/app.js"></script>
+</head>
+<body>
+  <a href="#main-content" class="skip-link visually-hidden">Skip to main content</a>
+
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="../index.html">
+        <span class="crest" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect x="2" y="4" width="20" height="16" rx="3"/>
+            <polyline points="7 10 10 13 7 16"/>
+            <line x1="12" y1="16" x2="17" y2="16"/>
+          </svg>
+        </span>
+        <span>
+          <span class="brand-eyebrow">macOS &amp; Ubuntu Field Guide</span>
+          <span class="brand-name">Command Craft</span>
+        </span>
+      </a>
+
+      <div class="header-controls">
+        <nav class="site-nav" aria-label="Primary">
+          <button
+            class="menu-button"
+            type="button"
+            popovertarget="site-menu"
+            popovertargetaction="toggle"
+            aria-controls="site-menu"
+          >
+            <span class="ui-icon ui-icon--menu" aria-hidden="true"></span>
+            <span>Menu</span>
+          </button>
+
+          <ul id="site-menu" class="site-menu" popover="auto">
+            <li><a href="../index.html">Overview</a></li>
+            <li class="nav-dropdown">
+              <button
+                class="dropdown-trigger"
+                type="button"
+                aria-expanded="false"
+                aria-controls="chapters-menu"
+                popovertarget="chapters-menu"
+              >
+                <span>Chapters</span>
+                <span class="ui-icon ui-icon--chevron" aria-hidden="true"></span>
+              </button>
+              <ul id="chapters-menu" class="dropdown-list">
+                <li><a href="./chapter-01.html"><span>01. Navigation &amp; Files</span><span class="nav-queue-tag">Ch 01</span></a></li>
+                <li><a href="./chapter-02.html"><span>02. Logs, Search &amp; Pipes</span><span class="nav-queue-tag">Ch 02</span></a></li>
+                <li><a href="./chapter-03.html"><span>03. macOS vs. Ubuntu</span><span class="nav-queue-tag">Ch 03</span></a></li>
+                <li><a href="./chapter-04.html"><span>04. SSH, rsync &amp; tmux</span><span class="nav-queue-tag">Ch 04</span></a></li>
+                <li><a href="./chapter-05.html"><span>05. GitHub from CLI</span><span class="nav-queue-tag">Ch 05</span></a></li>
+                <li><a href="./chapter-06.html" aria-current="page"><span>06. Cloudflare from CLI</span><span class="nav-queue-tag">Ch 06</span></a></li>
+              </ul>
+            </li>
+            <li><a href="../index.html#quick-reference">Quick Reference</a></li>
+          </ul>
+        </nav>
+
+        <button id="theme-toggle" class="theme-toggle" type="button">
+          <span class="theme-opt-dark">
+            <span class="ui-icon ui-icon--moon" aria-hidden="true"></span>
+            <span>Dark <span class="visually-hidden">theme (switch from light)</span></span>
+          </span>
+          <span class="theme-opt-light">
+            <span class="ui-icon ui-icon--sun" aria-hidden="true"></span>
+            <span>Light <span class="visually-hidden">theme (switch from dark)</span></span>
+          </span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="chapter-hero" aria-labelledby="main-content">
+      <div class="container">
+        <nav class="breadcrumb" aria-label="Breadcrumb">
+          <ol>
+            <li><a href="../index.html">Overview</a></li>
+            <li aria-hidden="true">/</li>
+            <li aria-current="page">Chapter 06</li>
+
+            <li class="segment-item" data-start="308.125" data-end="320.125" data-title="Outro: Chapter Wrap-Up">
+              <div class="segment-header">
+                <button type="button" class="segment-jump" data-start="308">
+                  <span class="segment-time">05:08</span>
+                  <span>Outro: Chapter Wrap-Up</span>
+                </button>
+                <span class="os-badge os-badge--shared"><span class="ui-icon ui-icon--shared" aria-hidden="true"></span><span>Shared</span></span>
+              </div>
+              <p class="segment-desc">Review the full 6-chapter mastery arc and explore the Quick-Reference Index.</p>
+            </li>
+          </ol>
+        </nav>
+
+        <div class="chapter-hero-top">
+          <div class="chapter-meta-badges">
+            <span class="status-pill status-pill--live">
+              <span class="ui-icon ui-icon--check" aria-hidden="true"></span>
+              <span>Chapter 06</span>
+            </span>
+            <span class="os-badge os-badge--compare">
+              <span class="ui-icon ui-icon--compare" aria-hidden="true"></span>
+              <span>Shared Edge &amp; Tunnels</span>
+            </span>
+            <span class="status-pill" id="chapter-runtime-pill">Runtime: 05:18</span>
+          </div>
+
+          <button type="button" id="completion-toggle" class="completion-toggle" aria-pressed="false">
+            <span class="ui-icon ui-icon--check" aria-hidden="true"></span>
+            <span data-completion-label>Mark chapter complete</span>
+          </button>
+        </div>
+
+        <h1 id="main-content" tabindex="-1" class="section-title">Chapter 6: Interacting with Cloudflare from the CLI</h1>
+        <p class="section-subtitle">
+          Understand how Cloudflare sits in front of your Mac and Ubuntu services, safely connect local servers without opening router firewall ports via cloudflared Tunnels, deploy static sites with Wrangler, check live tunnel health and edge logs, and diagnose DNS and cache headers cleanly.
+        </p>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="player-heading">
+      <div class="container studio-layout">
+        <div>
+          <h2 id="player-heading" class="visually-hidden">Chapter 6 Video Player and Transcript</h2>
+          <div class="video-shell">
+            <video
+              id="chapter-video"
+              class="video-player"
+              data-chapter-id="06"
+              controls
+              preload="metadata"
+              width="1920"
+              height="1080"
+              poster="./media/ch06-poster.webp"
+              playsinline
+            >
+              <source src="./media/ch06.mp4" type="video/mp4">
+              <track src="./media/ch06.vtt" kind="captions" srclang="en" label="English" default>
+              <p>Your browser cannot play embedded MP4 video. <a href="./media/ch06.mp4">Download Chapter 6 video (MP4)</a>.</p>
+            </video>
+          </div>
+
+          <div class="player-controls-bar">
+            <span id="player-status">Ready &mdash; press Play or choose any timestamped section.</span>
+            <button type="button" id="resume-btn" class="btn btn--secondary" hidden>Resume</button>
+          </div>
+
+          <details class="disclosure" id="transcript-accordion">
+            <summary>Expand verbatim transcript (synced to video)</summary>
+            <div class="disclosure-body">
+              <p>Select any timestamp below to jump directly to that spoken explanation in the video.</p>
+              <div id="transcript-cues" class="transcript-list" data-vtt-src="./media/ch06.vtt">
+                                <div class="cue-row" data-cue-start="0.150" data-cue-end="6.078"><button type="button" class="cue-jump" aria-label="Seek video to 00:00">00:00</button><span>Welcome to Chapter Six. Today we connect local servers safely with Cloudflare</span></div>
+                <div class="cue-row" data-cue-start="6.078" data-cue-end="9.850"><button type="button" class="cue-jump" aria-label="Seek video to 00:06">00:06</button><span>Tunnels, deploy edge sites, and inspect live DNS.</span></div>
+                <div class="cue-row" data-cue-start="10.000" data-cue-end="14.742"><button type="button" class="cue-jump" aria-label="Seek video to 00:10">00:10</button><span>Sharing a web app running on your Mac or Ubuntu workstation usually means wrestling</span></div>
+                <div class="cue-row" data-cue-start="14.742" data-cue-end="19.312"><button type="button" class="cue-jump" aria-label="Seek video to 00:14">00:14</button><span>with router port-forwarding, changing home addresses, and security certificates.</span></div>
+                <div class="cue-row" data-cue-start="19.875" data-cue-end="24.710"><button type="button" class="cue-jump" aria-label="Seek video to 00:19">00:19</button><span>DNS acts as the internet&#x27;s address book. When proxied through Cloudflare, visitors</span></div>
+                <div class="cue-row" data-cue-start="24.710" data-cue-end="28.779"><button type="button" class="cue-jump" aria-label="Seek video to 00:24">00:24</button><span>meet a protective global edge front desk before reaching your origin.</span></div>
+                <div class="cue-row" data-cue-start="29.292" data-cue-end="33.900"><button type="button" class="cue-jump" aria-label="Seek video to 00:29">00:29</button><span>Let us ask DNS directly where cloudflare.com points right now by running</span></div>
+                <div class="cue-row" data-cue-start="33.900" data-cue-end="36.972"><button type="button" class="cue-jump" aria-label="Seek video to 00:33">00:33</button><span>dig plus short cloudflare.com from our terminal.</span></div>
+                <div class="cue-row" data-cue-start="37.417" data-cue-end="43.029"><button type="button" class="cue-jump" aria-label="Seek video to 00:37">00:37</button><span>Dig returns two crisp IPv4 edge addresses in the one-oh-four dot sixteen range,</span></div>
+                <div class="cue-row" data-cue-start="43.029" data-cue-end="46.297"><button type="button" class="cue-jump" aria-label="Seek video to 00:43">00:43</button><span>bypassing browser caches to query DNS cleanly.</span></div>
+                <div class="cue-row" data-cue-start="46.792" data-cue-end="51.475"><button type="button" class="cue-jump" aria-label="Seek video to 00:46">00:46</button><span>Now let us run curl dash s-I against cloudflare.com and filter with grep to</span></div>
+                <div class="cue-row" data-cue-start="51.475" data-cue-end="53.536"><button type="button" class="cue-jump" aria-label="Seek video to 00:51">00:51</button><span>reveal the edge response headers.</span></div>
+                <div class="cue-row" data-cue-start="54.000" data-cue-end="59.213"><button type="button" class="cue-jump" aria-label="Seek video to 00:54">00:54</button><span>Look at those two lines: server cloudflare confirms the edge answered, and cf-ray</span></div>
+                <div class="cue-row" data-cue-start="59.213" data-cue-end="62.496"><button type="button" class="cue-jump" aria-label="Seek video to 00:59">00:59</button><span>ends in BOS, naming the exact Boston edge location.</span></div>
+                <div class="cue-row" data-cue-start="62.833" data-cue-end="67.904"><button type="button" class="cue-jump" aria-label="Seek video to 01:02">01:02</button><span>Suppose a local preview server listens on localhost port eighty-eight forty and you</span></div>
+                <div class="cue-row" data-cue-start="67.904" data-cue-end="72.241"><button type="button" class="cue-jump" aria-label="Seek video to 01:07">01:07</button><span>want secure HTTPS access without opening firewall ports on your router.</span></div>
+                <div class="cue-row" data-cue-start="72.792" data-cue-end="77.454"><button type="button" class="cue-jump" aria-label="Seek video to 01:12">01:12</button><span>Cloudflared opens an encrypted outbound-only connection from your Mac or</span></div>
+                <div class="cue-row" data-cue-start="77.454" data-cue-end="82.764"><button type="button" class="cue-jump" aria-label="Seek video to 01:17">01:17</button><span>Ubuntu workstation. A short YAML config maps hostnames to local ports, ending with</span></div>
+                <div class="cue-row" data-cue-start="82.764" data-cue-end="83.736"><button type="button" class="cue-jump" aria-label="Seek video to 01:22">01:22</button><span>a 404 fallback.</span></div>
+                <div class="cue-row" data-cue-start="84.250" data-cue-end="88.639"><button type="button" class="cue-jump" aria-label="Seek video to 01:24">01:24</button><span>Let us inspect our safe sandbox tunnel-config.yml on Mac beside checking</span></div>
+                <div class="cue-row" data-cue-start="88.639" data-cue-end="92.602"><button type="button" class="cue-jump" aria-label="Seek video to 01:28">01:28</button><span>the installed cloudflared version on our Dell Ubuntu workstation.</span></div>
+                <div class="cue-row" data-cue-start="93.042" data-cue-end="98.308"><button type="button" class="cue-jump" aria-label="Seek video to 01:33">01:33</button><span>Our YAML routes preview.example.invalid to local port eighty-eight forty,</span></div>
+                <div class="cue-row" data-cue-start="98.308" data-cue-end="103.574"><button type="button" class="cue-jump" aria-label="Seek video to 01:38">01:38</button><span>status.example.invalid to eighteen eight forty, and finishes cleanly with</span></div>
+                <div class="cue-row" data-cue-start="103.574" data-cue-end="105.378"><button type="button" class="cue-jump" aria-label="Seek video to 01:43">01:43</button><span>http_status four-oh-four.</span></div>
+                <div class="cue-row" data-cue-start="105.875" data-cue-end="110.621"><button type="button" class="cue-jump" aria-label="Seek video to 01:45">01:45</button><span>Now let us validate that YAML locally on Mac while inspecting the live read-only</span></div>
+                <div class="cue-row" data-cue-start="110.621" data-cue-end="113.291"><button type="button" class="cue-jump" aria-label="Seek video to 01:50">01:50</button><span>systemd cloudflared service status on Ubuntu.</span></div>
+                <div class="cue-row" data-cue-start="113.750" data-cue-end="118.592"><button type="button" class="cue-jump" aria-label="Seek video to 01:53">01:53</button><span>Mac prints OK confirming valid syntax, while Ubuntu shows cloudflared.service</span></div>
+                <div class="cue-row" data-cue-start="118.592" data-cue-end="123.246"><button type="button" class="cue-jump" aria-label="Seek video to 01:58">01:58</button><span>active and running continuously under systemd with thirty-one megabytes of</span></div>
+                <div class="cue-row" data-cue-start="123.246" data-cue-end="123.686"><button type="button" class="cue-jump" aria-label="Seek video to 02:03">02:03</button><span>memory.</span></div>
+                <div class="cue-row" data-cue-start="124.167" data-cue-end="129.032"><button type="button" class="cue-jump" aria-label="Seek video to 02:04">02:04</button><span>Before running a tunnel, test exact URL routing offline with ingress rule against</span></div>
+                <div class="cue-row" data-cue-start="129.032" data-cue-end="134.017"><button type="button" class="cue-jump" aria-label="Seek video to 02:09">02:09</button><span>preview.example.invalid. It prints Matched rule zero pointing straight to localhost</span></div>
+                <div class="cue-row" data-cue-start="134.017" data-cue-end="135.159"><button type="button" class="cue-jump" aria-label="Seek video to 02:14">02:14</button><span>eighty-eight forty.</span></div>
+                <div class="cue-row" data-cue-start="135.500" data-cue-end="140.381"><button type="button" class="cue-jump" aria-label="Seek video to 02:15">02:15</button><span>For a static site like site-preview containing plain HTML and CSS, keeping</span></div>
+                <div class="cue-row" data-cue-start="140.381" data-cue-end="144.932"><button type="button" class="cue-jump" aria-label="Seek video to 02:20">02:20</button><span>your Mac or Ubuntu machine powered on twenty-four seven is completely</span></div>
+                <div class="cue-row" data-cue-start="144.932" data-cue-end="145.724"><button type="button" class="cue-jump" aria-label="Seek video to 02:24">02:24</button><span>unnecessary.</span></div>
+                <div class="cue-row" data-cue-start="146.292" data-cue-end="150.972"><button type="button" class="cue-jump" aria-label="Seek video to 02:26">02:26</button><span>Wrangler is Cloudflare&#x27;s command-line tool. After signing in once with wrangler</span></div>
+                <div class="cue-row" data-cue-start="150.972" data-cue-end="155.178"><button type="button" class="cue-jump" aria-label="Seek video to 02:30">02:30</button><span>login, a single pages deploy command uploads your folder to global edge</span></div>
+                <div class="cue-row" data-cue-start="155.178" data-cue-end="155.652"><button type="button" class="cue-jump" aria-label="Seek video to 02:35">02:35</button><span>storage.</span></div>
+                <div class="cue-row" data-cue-start="156.167" data-cue-end="161.195"><button type="button" class="cue-jump" aria-label="Seek video to 02:36">02:36</button><span>First, let us list site-preview slash inside our sandbox to confirm the exact</span></div>
+                <div class="cue-row" data-cue-start="161.195" data-cue-end="163.415"><button type="button" class="cue-jump" aria-label="Seek video to 02:41">02:41</button><span>static files ready for deployment.</span></div>
+                <div class="cue-row" data-cue-start="163.875" data-cue-end="170.669"><button type="button" class="cue-jump" aria-label="Seek video to 02:43">02:43</button><span>There are three concise files—about.html, index.html, and styles.css—under thirteen</span></div>
+                <div class="cue-row" data-cue-start="170.669" data-cue-end="174.843"><button type="button" class="cue-jump" aria-label="Seek video to 02:50">02:50</button><span>hundred bytes total, ideal for fast static hosting.</span></div>
+                <div class="cue-row" data-cue-start="175.333" data-cue-end="179.533"><button type="button" class="cue-jump" aria-label="Seek video to 02:55">02:55</button><span>When ready to publish to your own Cloudflare account, you run npx wrangler</span></div>
+                <div class="cue-row" data-cue-start="179.533" data-cue-end="183.733"><button type="button" class="cue-jump" aria-label="Seek video to 02:59">02:59</button><span>pages deploy site-preview dash-dash project-name equals your project name.</span></div>
+                <div class="cue-row" data-cue-start="184.167" data-cue-end="188.849"><button type="button" class="cue-jump" aria-label="Seek video to 03:04">03:04</button><span>Because we keep live Cloudflare zones untouched in this lab, the command reminds</span></div>
+                <div class="cue-row" data-cue-start="188.849" data-cue-end="192.303"><button type="button" class="cue-jump" aria-label="Seek video to 03:08">03:08</button><span>us of the exact deploy syntax without uploading demo files.</span></div>
+                <div class="cue-row" data-cue-start="192.667" data-cue-end="196.614"><button type="button" class="cue-jump" aria-label="Seek video to 03:12">03:12</button><span>When a tunnelled site returns an error, you need to tell immediately whether</span></div>
+                <div class="cue-row" data-cue-start="196.614" data-cue-end="199.939"><button type="button" class="cue-jump" aria-label="Seek video to 03:16">03:16</button><span>Cloudflare&#x27;s edge dropped the request or your local app stopped.</span></div>
+                <div class="cue-row" data-cue-start="200.500" data-cue-end="204.786"><button type="button" class="cue-jump" aria-label="Seek video to 03:20">03:20</button><span>Pair cloudflared tunnel list and wrangler tail on the edge side with tail on your</span></div>
+                <div class="cue-row" data-cue-start="204.786" data-cue-end="207.220"><button type="button" class="cue-jump" aria-label="Seek video to 03:24">03:24</button><span>local server log to trace requests end to end.</span></div>
+                <div class="cue-row" data-cue-start="207.708" data-cue-end="212.040"><button type="button" class="cue-jump" aria-label="Seek video to 03:27">03:27</button><span>Let us run cloudflared tunnel list as a safe read-only check to inspect live</span></div>
+                <div class="cue-row" data-cue-start="212.040" data-cue-end="214.548"><button type="button" class="cue-jump" aria-label="Seek video to 03:32">03:32</button><span>tunnels and active edge connector locations.</span></div>
+                <div class="cue-row" data-cue-start="215.000" data-cue-end="220.054"><button type="button" class="cue-jump" aria-label="Seek video to 03:35">03:35</button><span>Active tunnels like dell-generator display live edge connections such as bos-zero-one</span></div>
+                <div class="cue-row" data-cue-start="220.054" data-cue-end="224.930"><button type="button" class="cue-jump" aria-label="Seek video to 03:40">03:40</button><span>and ewr-fourteen, while stopped tunnels show blank connections so you spot offline</span></div>
+                <div class="cue-row" data-cue-start="224.930" data-cue-end="225.584"><button type="button" class="cue-jump" aria-label="Seek video to 03:44">03:44</button><span>hosts fast.</span></div>
+                <div class="cue-row" data-cue-start="226.083" data-cue-end="231.047"><button type="button" class="cue-jump" aria-label="Seek video to 03:46">03:46</button><span>Now let us inspect the last six lines of logs slash studio-web.log inside our</span></div>
+                <div class="cue-row" data-cue-start="231.047" data-cue-end="235.107"><button type="button" class="cue-jump" aria-label="Seek video to 03:51">03:51</button><span>sandbox to confirm how healthy origin responses appear locally.</span></div>
+                <div class="cue-row" data-cue-start="235.542" data-cue-end="240.967"><button type="button" class="cue-jump" aria-label="Seek video to 03:55">03:55</button><span>Those clean two-hundred responses for styles.css, index.html, and about.html</span></div>
+                <div class="cue-row" data-cue-start="240.967" data-cue-end="246.606"><button type="button" class="cue-jump" aria-label="Seek video to 04:00">04:00</button><span>prove our local server received traffic and answered in under ten milliseconds.</span></div>
+                <div class="cue-row" data-cue-start="246.958" data-cue-end="252.180"><button type="button" class="cue-jump" aria-label="Seek video to 04:06">04:06</button><span>You push a fresh CSS update, refresh your browser, and still see yesterday&#x27;s layout.</span></div>
+                <div class="cue-row" data-cue-start="252.180" data-cue-end="256.966"><button type="button" class="cue-jump" aria-label="Seek video to 04:12">04:12</button><span>Terminal checks immediately separate DNS delays from edge or browser caching.</span></div>
+                <div class="cue-row" data-cue-start="257.500" data-cue-end="263.087"><button type="button" class="cue-jump" aria-label="Seek video to 04:17">04:17</button><span>Dig verifies the DNS IP record, curl dash s-I reveals headers like cf-cache-status</span></div>
+                <div class="cue-row" data-cue-start="263.087" data-cue-end="268.060"><button type="button" class="cue-jump" aria-label="Seek video to 04:23">04:23</button><span>HIT or MISS, and checking localhost confirms whether your origin updated.</span></div>
+                <div class="cue-row" data-cue-start="268.542" data-cue-end="273.447"><button type="button" class="cue-jump" aria-label="Seek video to 04:28">04:28</button><span>Let us chain dig plus short and curl dash s-I together against cloudflare.com to</span></div>
+                <div class="cue-row" data-cue-start="273.447" data-cue-end="276.942"><button type="button" class="cue-jump" aria-label="Seek video to 04:33">04:33</button><span>inspect both DNS resolution and edge headers in one step.</span></div>
+                <div class="cue-row" data-cue-start="277.375" data-cue-end="283.594"><button type="button" class="cue-jump" aria-label="Seek video to 04:37">04:37</button><span>Within half a second we verify both edge IP addresses, the HTTP status code, server</span></div>
+                <div class="cue-row" data-cue-start="283.594" data-cue-end="286.591"><button type="button" class="cue-jump" aria-label="Seek video to 04:43">04:43</button><span>cloudflare, and the current cf-ray code.</span></div>
+                <div class="cue-row" data-cue-start="287.083" data-cue-end="291.398"><button type="button" class="cue-jump" aria-label="Seek video to 04:47">04:47</button><span>Finally, let us test our local site-preview server directly with curl</span></div>
+                <div class="cue-row" data-cue-start="291.398" data-cue-end="296.275"><button type="button" class="cue-jump" aria-label="Seek video to 04:51">04:51</button><span>dash s-I on ephemeral port eighteen eight forty-one to verify the origin copy.</span></div>
+                <div class="cue-row" data-cue-start="296.708" data-cue-end="301.540"><button type="button" class="cue-jump" aria-label="Seek video to 04:56">04:56</button><span>HTTP two hundred OK confirms the local origin serves all four hundred</span></div>
+                <div class="cue-row" data-cue-start="301.540" data-cue-end="307.352"><button type="button" class="cue-jump" aria-label="Seek video to 05:01">05:01</button><span>eighty-seven bytes of index.html; if edge still serves stale assets, purge the zone</span></div>
+                <div class="cue-row" data-cue-start="307.352" data-cue-end="307.772"><button type="button" class="cue-jump" aria-label="Seek video to 05:07">05:07</button><span>cache.</span></div>
+                <div class="cue-row" data-cue-start="308.275" data-cue-end="313.560"><button type="button" class="cue-jump" aria-label="Seek video to 05:08">05:08</button><span>Congratulations on completing all six chapters. You now have lasting, practical</span></div>
+                <div class="cue-row" data-cue-start="313.560" data-cue-end="317.975"><button type="button" class="cue-jump" aria-label="Seek video to 05:13">05:13</button><span>command-line fluency across macOS, Ubuntu, GitHub, and Cloudflare.</span></div>
+              </div>
+            </div>
+          </details>
+        </div>
+
+        <aside class="timeline-rail" aria-labelledby="timeline-heading">
+          <h2 id="timeline-heading" class="subsection-title">Interactive Section Breakdown</h2>
+          <p class="section-subtitle">Click a timestamp to seek the video, or copy any command directly.</p>
+
+          <ol class="segment-list" id="segment-list">
+            <li class="segment-item" data-start="0.0" data-end="10.0" data-title="Intro: Introduction">
+              <div class="segment-header">
+                <button type="button" class="segment-jump" data-start="0">
+                  <span class="segment-time">00:00</span>
+                  <span>Intro: Series Welcome</span>
+                </button>
+                <span class="os-badge os-badge--shared"><span class="ui-icon ui-icon--shared" aria-hidden="true"></span><span>Shared</span></span>
+              </div>
+              <p class="segment-desc">Bring local Mac and Ubuntu projects onto the global edge safely from the terminal.</p>
+            </li>
+
+            <li class="segment-item" data-start="10.0" data-end="62.833" data-title="6.1 DNS & Edge Network Mental Model">
+              <div class="segment-header">
+                <button type="button" class="segment-jump" data-start="10">
+                  <span class="segment-time">00:10</span>
+                  <span>6.1 DNS &amp; Edge Network Mental Model</span>
+                </button>
+                <span class="os-badge os-badge--shared"><span class="ui-icon ui-icon--shared" aria-hidden="true"></span><span>Shared</span></span>
+              </div>
+              <p class="segment-desc">See how Cloudflare acts as an HTTPS front desk using dig and edge headers.</p>
+              <div class="segment-cmds">
+                <div class="cmd-well"><code>dig +short cloudflare.com &amp;&amp; curl -I https://cloudflare.com</code><button type="button" class="copy-btn" data-copy-text="dig +short cloudflare.com && curl -I https://cloudflare.com" aria-label="Copy Section 6.1 dig and curl command"><span class="ui-icon ui-icon--copy" aria-hidden="true"></span><span data-copy-label>Copy</span></button></div>
+              </div>
+            </li>
+
+            <li class="segment-item" data-start="62.833" data-end="135.5" data-title="6.2 Connecting Local Mac & Ubuntu Servers Safely">
+              <div class="segment-header">
+                <button type="button" class="segment-jump" data-start="63">
+                  <span class="segment-time">01:03</span>
+                  <span>6.2 Connecting Local Servers (cloudflared)</span>
+                </button>
+                <span class="os-badge os-badge--compare"><span class="ui-icon ui-icon--compare" aria-hidden="true"></span><span>Compare</span></span>
+              </div>
+              <p class="segment-desc">Validate ingress YAML rules routing preview hostnames to 127.0.0.1:8840.</p>
+              <div class="segment-cmds">
+                <div class="cmd-well"><code>cloudflared tunnel ingress validate --config configs/tunnel-config.yml</code><button type="button" class="copy-btn" data-copy-text="cloudflared tunnel ingress validate --config configs/tunnel-config.yml" aria-label="Copy Section 6.2 cloudflared validate command"><span class="ui-icon ui-icon--copy" aria-hidden="true"></span><span data-copy-label>Copy</span></button></div>
+              </div>
+            </li>
+
+            <li class="segment-item" data-start="135.5" data-end="192.667" data-title="6.3 Deploying Static Sites & Edge Projects">
+              <div class="segment-header">
+                <button type="button" class="segment-jump" data-start="136">
+                  <span class="segment-time">02:16</span>
+                  <span>6.3 Static Sites &amp; Edge Projects (wrangler)</span>
+                </button>
+                <span class="os-badge os-badge--shared"><span class="ui-icon ui-icon--shared" aria-hidden="true"></span><span>Shared</span></span>
+              </div>
+              <p class="segment-desc">Deploy static folders straight to Cloudflare Pages without managing a 24/7 server.</p>
+              <div class="segment-cmds">
+                <div class="cmd-well"><code>npx wrangler pages deploy site-preview --project-name=harbor-studio-preview</code><button type="button" class="copy-btn" data-copy-text="npx wrangler pages deploy site-preview --project-name=harbor-studio-preview" aria-label="Copy Section 6.3 Wrangler deploy command"><span class="ui-icon ui-icon--copy" aria-hidden="true"></span><span data-copy-label>Copy</span></button></div>
+              </div>
+            </li>
+
+            <li class="segment-item" data-start="192.667" data-end="246.958" data-title="6.4 Checking Live Tunnel Health & Edge Logs">
+              <div class="segment-header">
+                <button type="button" class="segment-jump" data-start="193">
+                  <span class="segment-time">03:13</span>
+                  <span>6.4 Tunnel Health &amp; Live Edge Logs</span>
+                </button>
+                <span class="os-badge os-badge--shared"><span class="ui-icon ui-icon--shared" aria-hidden="true"></span><span>Shared</span></span>
+              </div>
+              <p class="segment-desc">Pair cloudflared tunnel list and wrangler tail with local logs to isolate errors.</p>
+              <div class="segment-cmds">
+                <div class="cmd-well"><code>cloudflared tunnel list &amp;&amp; tail -n 5 logs/studio-web.log</code><button type="button" class="copy-btn" data-copy-text="cloudflared tunnel list && tail -n 5 logs/studio-web.log" aria-label="Copy Section 6.4 tunnel and log check command"><span class="ui-icon ui-icon--copy" aria-hidden="true"></span><span data-copy-label>Copy</span></button></div>
+              </div>
+            </li>
+
+            <li class="segment-item" data-start="246.958" data-end="308.125" data-title="6.5 Basic DNS & Cache Checks">
+              <div class="segment-header">
+                <button type="button" class="segment-jump" data-start="247">
+                  <span class="segment-time">04:07</span>
+                  <span>6.5 Basic DNS &amp; Cache Checks (dig, curl -I)</span>
+                </button>
+                <span class="os-badge os-badge--shared"><span class="ui-icon ui-icon--shared" aria-hidden="true"></span><span>Shared</span></span>
+              </div>
+              <p class="segment-desc">Separate DNS propagation from cf-cache-status HIT/MISS responses in ten seconds.</p>
+              <div class="segment-cmds">
+                <div class="cmd-well"><code>curl -sI https://cloudflare.com | grep -iE "http/|server:|cf-cache-status:|cf-ray:"</code><button type="button" class="copy-btn" data-copy-text='curl -sI https://cloudflare.com | grep -iE "http/|server:|cf-cache-status:|cf-ray:"' aria-label="Copy Section 6.5 Cloudflare header inspection command"><span class="ui-icon ui-icon--copy" aria-hidden="true"></span><span data-copy-label>Copy</span></button></div>
+              </div>
+            </li>
+          </ol>
+        </aside>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="why-heading">
+      <div class="container">
+        <div class="why-card">
+          <p class="section-eyebrow">Core Concept</p>
+          <h2 id="why-heading" class="section-title">Why It Matters</h2>
+
+          <div class="why-grid">
+            <div class="why-panel">
+              <h3>The Problem It Solves</h3>
+              <p>
+                Sharing a local preview server across the internet usually requires router port-forwarding and manual TLS certificates. Outbound Cloudflare Tunnels and Wrangler static deploys eliminate firewall exposure while keeping full visibility in your terminal.
+              </p>
+            </div>
+            <div class="why-panel">
+              <h3>The Mental Model</h3>
+              <p>
+                Cloudflare acts like a protective front desk at global edge locations: visitors meet the edge first, static pages deploy directly onto it with <code class="cmd-inline">wrangler</code>, and local services dial outbound to it via <code class="cmd-inline">cloudflared</code>.
+              </p>
+            </div>
+          </div>
+
+          <section class="accordion" aria-label="Cloudflare CLI safety notes">
+            <details class="disclosure">
+              <summary>Outbound-only tunnels: zero open router ports</summary>
+              <div class="disclosure-body">
+                <code class="cmd-inline">cloudflared</code> initiates an encrypted outbound connection from your Mac or Ubuntu workstation to Cloudflare's edge. Always finish <code class="cmd-inline">ingress:</code> rules in <code class="cmd-inline">configs/tunnel-config.yml</code> with a catch-all <code class="cmd-inline">service: http_status:404</code>.
+              </div>
+            </details>
+            <details class="disclosure">
+              <summary>Isolating edge issues vs. local origin issues</summary>
+              <div class="disclosure-body">
+                Compare <code class="cmd-inline">curl -sI</code> headers (<code class="cmd-inline">cf-ray</code>, <code class="cmd-inline">cf-cache-status</code>) against local <code class="cmd-inline">tail -n 5 logs/studio-web.log</code> and <code class="cmd-inline">curl -I http://127.0.0.1:8840</code> to confirm immediately whether a request reached your local port.
+              </div>
+            </details>
+          </section>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="ref-table-heading">
+      <div class="container">
+        <div class="section-header">
+          <p class="section-eyebrow">Side-by-Side Reference</p>
+          <h2 id="ref-table-heading" class="section-title">Chapter 6 Commands: macOS vs. Ubuntu</h2>
+          <p class="section-subtitle">Cloudflare Tunnel validation, Wrangler Pages deploys, edge logs, and DNS/cache diagnostics.</p>
+        </div>
+
+        <div tabindex="0" role="region" aria-labelledby="ref-table-heading" class="table-wrapper">
+          <table class="cmd-table cmd-table--chapter">
+            <caption>Chapter 6 Cloudflare CLI commands compared across macOS and Ubuntu</caption>
+            <thead>
+              <tr>
+                <th scope="col">What You Want to Do</th>
+                <th scope="col">Scope</th>
+                <th scope="col">macOS</th>
+                <th scope="col">Ubuntu</th>
+                <th scope="col">Notes &amp; Safety</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th scope="row">Validate tunnel ingress YAML locally</th>
+                <td><span class="os-badge os-badge--compare"><span class="ui-icon ui-icon--compare" aria-hidden="true"></span><span>Compare</span></span></td>
+                <td><div class="cmd-well"><code>cloudflared tunnel ingress validate --config configs/tunnel-config.yml</code><button type="button" class="copy-btn" data-copy-text="cloudflared tunnel ingress validate --config configs/tunnel-config.yml" aria-label="Copy macOS cloudflared ingress validate command"><span class="ui-icon ui-icon--copy" aria-hidden="true"></span><span data-copy-label>Copy</span></button></div></td>
+                <td><div class="cmd-well"><code>cloudflared tunnel ingress validate --config configs/tunnel-config.yml &amp;&amp; systemctl status cloudflared</code><button type="button" class="copy-btn" data-copy-text="cloudflared tunnel ingress validate --config configs/tunnel-config.yml && systemctl status cloudflared" aria-label="Copy Ubuntu cloudflared validate and status command"><span class="ui-icon ui-icon--copy" aria-hidden="true"></span><span data-copy-label>Copy</span></button></div></td>
+                <td>Verifies routing rules offline without touching live DNS zones.</td>
+              </tr>
+              <tr>
+                <th scope="row">Test matching ingress rule for a URL</th>
+                <td><span class="os-badge os-badge--shared"><span class="ui-icon ui-icon--shared" aria-hidden="true"></span><span>Shared</span></span></td>
+                <td><div class="cmd-well"><code>cloudflared tunnel ingress rule https://preview.example.invalid --config configs/tunnel-config.yml</code><button type="button" class="copy-btn" data-copy-text="cloudflared tunnel ingress rule https://preview.example.invalid --config configs/tunnel-config.yml" aria-label="Copy macOS ingress rule test command"><span class="ui-icon ui-icon--copy" aria-hidden="true"></span><span data-copy-label>Copy</span></button></div></td>
+                <td><div class="cmd-well"><code>cloudflared tunnel ingress rule https://preview.example.invalid --config configs/tunnel-config.yml</code><button type="button" class="copy-btn" data-copy-text="cloudflared tunnel ingress rule https://preview.example.invalid --config configs/tunnel-config.yml" aria-label="Copy Ubuntu ingress rule test command"><span class="ui-icon ui-icon--copy" aria-hidden="true"></span><span data-copy-label>Copy</span></button></div></td>
+                <td>Confirms <code class="cmd-inline">Matched rule #0 -&gt; http://127.0.0.1:8840</code>.</td>
+              </tr>
+              <tr>
+                <th scope="row">Deploy static site via Wrangler Pages</th>
+                <td><span class="os-badge os-badge--shared"><span class="ui-icon ui-icon--shared" aria-hidden="true"></span><span>Shared</span></span></td>
+                <td><div class="cmd-well"><code>npx wrangler pages deploy site-preview --project-name=harbor-studio-preview</code><button type="button" class="copy-btn" data-copy-text="npx wrangler pages deploy site-preview --project-name=harbor-studio-preview" aria-label="Copy macOS Wrangler deploy command"><span class="ui-icon ui-icon--copy" aria-hidden="true"></span><span data-copy-label>Copy</span></button></div></td>
+                <td><div class="cmd-well"><code>npx wrangler pages deploy site-preview --project-name=harbor-studio-preview</code><button type="button" class="copy-btn" data-copy-text="npx wrangler pages deploy site-preview --project-name=harbor-studio-preview" aria-label="Copy Ubuntu Wrangler deploy command"><span class="ui-icon ui-icon--copy" aria-hidden="true"></span><span data-copy-label>Copy</span></button></div></td>
+                <td>Run <code class="cmd-inline">wrangler whoami</code> to verify your Cloudflare session first.</td>
+              </tr>
+              <tr>
+                <th scope="row">Inspect tunnel connectors &amp; edge logs</th>
+                <td><span class="os-badge os-badge--shared"><span class="ui-icon ui-icon--shared" aria-hidden="true"></span><span>Shared</span></span></td>
+                <td><div class="cmd-well"><code>cloudflared tunnel list &amp;&amp; wrangler tail</code><button type="button" class="copy-btn" data-copy-text="cloudflared tunnel list && wrangler tail" aria-label="Copy macOS tunnel list and wrangler tail command"><span class="ui-icon ui-icon--copy" aria-hidden="true"></span><span data-copy-label>Copy</span></button></div></td>
+                <td><div class="cmd-well"><code>cloudflared tunnel list &amp;&amp; wrangler tail</code><button type="button" class="copy-btn" data-copy-text="cloudflared tunnel list && wrangler tail" aria-label="Copy Ubuntu tunnel list and wrangler tail command"><span class="ui-icon ui-icon--copy" aria-hidden="true"></span><span data-copy-label>Copy</span></button></div></td>
+                <td>Pair with <code class="cmd-inline">tail -n 5 logs/studio-web.log</code> for end-to-end tracing.</td>
+              </tr>
+              <tr>
+                <th scope="row">Check DNS answers &amp; edge cache headers</th>
+                <td><span class="os-badge os-badge--shared"><span class="ui-icon ui-icon--shared" aria-hidden="true"></span><span>Shared</span></span></td>
+                <td><div class="cmd-well"><code>dig +short cloudflare.com &amp;&amp; curl -sI https://cloudflare.com | grep -iE "http/|server:|cf-cache-status:|cf-ray:"</code><button type="button" class="copy-btn" data-copy-text='dig +short cloudflare.com && curl -sI https://cloudflare.com | grep -iE "http/|server:|cf-cache-status:|cf-ray:"' aria-label="Copy macOS dig and curl header check command"><span class="ui-icon ui-icon--copy" aria-hidden="true"></span><span data-copy-label>Copy</span></button></div></td>
+                <td><div class="cmd-well"><code>dig +short cloudflare.com &amp;&amp; curl -sI https://cloudflare.com | grep -iE "http/|server:|cf-cache-status:|cf-ray:"</code><button type="button" class="copy-btn" data-copy-text='dig +short cloudflare.com && curl -sI https://cloudflare.com | grep -iE "http/|server:|cf-cache-status:|cf-ray:"' aria-label="Copy Ubuntu dig and curl header check command"><span class="ui-icon ui-icon--copy" aria-hidden="true"></span><span data-copy-label>Copy</span></button></div></td>
+                <td>Reveals <code class="cmd-inline">cf-cache-status</code> (HIT/MISS/DYNAMIC) and <code class="cmd-inline">cf-ray</code> instantly.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <nav class="chapter-pager" aria-label="Chapter pagination">
+          <a class="pager-card" href="./chapter-05.html">
+            <span class="pager-kicker">Previous Chapter</span>
+            <strong>Chapter 5: Interacting with GitHub from the CLI</strong>
+          </a>
+          <a class="pager-card" href="../index.html#chapters">
+            <span class="pager-kicker">Series Hub</span>
+            <strong>Return to Overview</strong>
+          </a>
+          <a class="pager-card" href="../index.html#quick-reference">
+            <span class="pager-kicker">Series Complete</span>
+            <strong>Explore Full Quick-Reference Index</strong>
+          </a>
+        </nav>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p>Command Craft &mdash; Chapter 6. All video, captions, styles, and scripts load locally.</p>
+      <p><a href="../index.html">Back to Series Overview</a> &bull; <a href="#main-content">Back to top</a></p>
+    </div>
+  </footer>
+
+  <div id="sr-live" class="visually-hidden" aria-live="polite" aria-atomic="true"></div>
+</body>
+</html>

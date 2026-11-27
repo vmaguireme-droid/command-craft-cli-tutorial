@@ -1,0 +1,399 @@
+1
+00:00:00,150 --> 00:00:06,212
+Welcome to Chapter Five. Let us build a
+clear Git and GitHub workflow for saving
+
+2
+00:00:06,212 --> 00:00:09,850
+history, branching safely, and publishing
+pages.
+
+3
+00:00:10,000 --> 00:00:15,733
+Saving copies named report-final-v2-ACTUAL
+clutters folders and hides why anything
+
+4
+00:00:15,733 --> 00:00:20,488
+changed. People also often mix up local
+Git with the GitHub website.
+
+5
+00:00:21,042 --> 00:00:25,722
+Git is an offline time-machine notebook
+living inside a hidden dot git folder.
+
+6
+00:00:25,722 --> 00:00:29,682
+GitHub—or a bare folder in our sandbox—is
+the shared remote shelf.
+
+7
+00:00:30,167 --> 00:00:35,088
+Let us step inside practice-repo in our
+sandbox and run ls dash l-a to reveal the
+
+8
+00:00:35,088 --> 00:00:36,911
+hidden dot git history folder.
+
+9
+00:00:37,375 --> 00:00:43,083
+Right alongside README.md, checklist.md,
+and the site folder sits dot git, which
+
+10
+00:00:43,083 --> 00:00:47,935
+holds every snapshot completely locally on
+your Mac or Ubuntu drive.
+
+11
+00:00:48,417 --> 00:00:53,022
+Next, let us ask Git where our remote
+shelf lives by running git remote dash v
+
+12
+00:00:53,022 --> 00:00:54,321
+for verbose addresses.
+
+13
+00:00:54,750 --> 00:01:00,222
+Origin points safely to dot-dot slash dot
+remotes slash practice-repo.git, giving us
+
+14
+00:01:00,222 --> 00:01:04,782
+a real push and pull target offline
+without risking live repositories.
+
+15
+00:01:05,292 --> 00:01:10,092
+Finally, let us read our existing commit
+timeline in compact form by running git
+
+16
+00:01:10,092 --> 00:01:11,412
+log dash-dash oneline.
+
+17
+00:01:11,875 --> 00:01:16,748
+It displays three clean checkpoints newest
+first: adding the initial site preview
+
+18
+00:01:16,748 --> 00:01:21,139
+landing page, adding the studio checklist,
+and the initial README commit.
+
+19
+00:01:21,500 --> 00:01:26,198
+GitHub stopped accepting account passwords
+during git push years ago, and pasting
+
+20
+00:01:26,198 --> 00:01:29,852
+personal tokens by hand breaks easily
+across terminal sessions.
+
+21
+00:01:30,417 --> 00:01:35,491
+The official GitHub CLI, gh, signs you in
+once through your browser via gh auth
+
+22
+00:01:35,491 --> 00:01:39,153
+login and stores credentials securely on
+macOS or Ubuntu.
+
+23
+00:01:39,667 --> 00:01:44,124
+Let us verify that the GitHub CLI is
+installed and ready on our machine by
+
+24
+00:01:44,124 --> 00:01:45,931
+checking gh dash-dash version.
+
+25
+00:01:46,417 --> 00:01:51,571
+Now let us run a completely safe read-only
+check with gh auth status to inspect our
+
+26
+00:01:51,571 --> 00:01:54,241
+active account, protocol, and token
+scopes.
+
+27
+00:01:54,708 --> 00:01:59,699
+Notice how gh masks the token with
+asterisks while confirming the signed-in
+
+28
+00:01:59,699 --> 00:02:04,956
+account, keyring storage, HTTPS protocol,
+and granted repo and workflow scopes.
+
+29
+00:02:05,458 --> 00:02:11,154
+If you prefer SSH authentication with ssh
+dash T git at github.com, let us inspect
+
+30
+00:02:11,154 --> 00:02:15,322
+our public key file and fingerprint using
+ssh-keygen dash l.
+
+31
+00:02:15,792 --> 00:02:20,507
+Only the dot pub file is shared with
+GitHub or your Ubuntu workstation; the
+
+32
+00:02:20,507 --> 00:02:24,720
+matching private key stays safely inside
+your local dot ssh folder.
+
+33
+00:02:25,083 --> 00:02:29,562
+Saving a file in your editor only writes
+bytes to disk; Git waits for you to group
+
+34
+00:02:29,562 --> 00:02:33,003
+finished edits into an intentional,
+clearly labeled checkpoint.
+
+35
+00:02:33,542 --> 00:02:37,991
+Picture git add as placing finished files
+onto a packing table, git commit as
+
+36
+00:02:37,991 --> 00:02:41,054
+sealing the box, and git push or pull as
+shipping it.
+
+37
+00:02:41,542 --> 00:02:46,045
+Let us append one task line to
+checklist.md inside practice-repo and
+
+38
+00:02:46,045 --> 00:02:50,086
+immediately run git status to see how Git
+notices the change.
+
+39
+00:02:50,542 --> 00:02:55,377
+Git status reports modified checklist.md
+under Changes not staged for commit,
+
+40
+00:02:55,377 --> 00:02:59,710
+telling us plainly that nothing is packed
+into the next snapshot yet.
+
+41
+00:03:00,208 --> 00:03:05,717
+Next, let us stage checklist.md onto the
+packing table with git add checklist.md
+
+42
+00:03:05,717 --> 00:03:07,576
+and check git status again.
+
+43
+00:03:08,042 --> 00:03:12,243
+It moves neatly under Changes to be
+committed, and Git even reminds you of git
+
+44
+00:03:12,243 --> 00:03:14,882
+restore dash-dash staged if you change
+your mind.
+
+45
+00:03:15,375 --> 00:03:20,204
+Now let us seal that snapshot locally by
+running git commit dash m with a clear
+
+46
+00:03:20,204 --> 00:03:23,199
+description: Add weekly review item to
+checklist.
+
+47
+00:03:23,708 --> 00:03:28,253
+Finally, let us push our new commit to
+origin main, run git pull origin main to
+
+48
+00:03:28,253 --> 00:03:31,244
+check for updates, and view the latest
+four commits.
+
+49
+00:03:31,708 --> 00:03:36,516
+Push updates our bare practice remote
+cleanly, pull confirms Already up to date,
+
+50
+00:03:36,516 --> 00:03:39,460
+and git log shows our new commit hash at
+the top.
+
+51
+00:03:39,792 --> 00:03:44,298
+Testing an experimental page change
+directly on main puts your working version
+
+52
+00:03:44,298 --> 00:03:47,880
+at risk. You want a parallel side lane and
+a calm undo button.
+
+53
+00:03:48,417 --> 00:03:53,491
+Branches isolate work cleanly, git diff
+inspects exact line changes, git restore
+
+54
+00:03:53,491 --> 00:03:58,565
+discards unsaved edits, and git revert
+creates a new undo commit without erasing
+
+55
+00:03:58,565 --> 00:03:59,073
+history.
+
+56
+00:03:59,583 --> 00:04:04,177
+Let us create and enter a brand-new branch
+named feature slash footer-update in one
+
+57
+00:04:04,177 --> 00:04:05,727
+move with git switch dash c.
+
+58
+00:04:06,208 --> 00:04:10,871
+Now let us append a footer tag to site
+slash index.html and run git diff to
+
+59
+00:04:10,871 --> 00:04:14,104
+inspect the exact line difference before
+committing.
+
+60
+00:04:14,542 --> 00:04:18,916
+Git diff highlights the single plus line
+for our new footer element, letting you
+
+61
+00:04:18,916 --> 00:04:21,814
+review every edit before it enters
+permanent history.
+
+62
+00:04:22,333 --> 00:04:26,668
+Let us commit that footer update on the
+branch, switch back to main, and merge
+
+63
+00:04:26,668 --> 00:04:28,669
+feature slash footer-update cleanly.
+
+64
+00:04:29,167 --> 00:04:33,362
+Suppose we decide to roll back that
+footer. Running git revert dash-dash
+
+65
+00:04:33,362 --> 00:04:37,615
+no-edit HEAD records a clean Revert commit
+while preserving full history.
+
+66
+00:04:38,125 --> 00:04:43,418
+And for uncommitted edits, watch how git
+restore README.md immediately reverses our
+
+67
+00:04:43,418 --> 00:04:47,053
+scratch line, leaving git status dash s
+completely clean.
+
+68
+00:04:47,417 --> 00:04:52,833
+Once your static website files live in a
+repository, hosting them publicly should
+
+69
+00:04:52,833 --> 00:04:58,049
+not require configuring servers. GitHub
+Pages turns pushed commits into HTTPS.
+
+70
+00:04:58,583 --> 00:05:03,952
+Right from your terminal, gh lets you list
+repositories, inspect default branches,
+
+71
+00:05:03,952 --> 00:05:08,207
+query the GitHub Pages API status, and
+watch build runs complete.
+
+72
+00:05:08,708 --> 00:05:13,492
+First inside practice-repo, let us copy
+about.html and styles.css from
+
+73
+00:05:13,492 --> 00:05:19,028
+site-preview into site slash and run git
+status dash s to confirm they are staged
+
+74
+00:05:19,028 --> 00:05:19,916
+for tracking.
+
+75
+00:05:20,417 --> 00:05:25,324
+Next, let us run a read-only gh repo list
+dash-dash limit two to see our real
+
+76
+00:05:25,324 --> 00:05:28,001
+repositories directly inside the terminal.
+
+77
+00:05:28,500 --> 00:05:34,218
+Now let us combine gh repo view with gh
+api querying the live pages endpoint to
+
+78
+00:05:34,218 --> 00:05:37,764
+inspect branch, URL, and deployment build
+status.
+
+79
+00:05:38,208 --> 00:05:43,129
+GitHub replies with branch main, the live
+github.io HTTPS link, and status
+
+80
+00:05:43,129 --> 00:05:47,784
+built—completing your end-to-end Git and
+GitHub command-line workflow.
+
+81
+00:05:48,275 --> 00:05:54,262
+Your code history, branches, and GitHub
+Pages now live cleanly in the terminal.
+
+82
+00:05:54,262 --> 00:05:57,975
+Next, Chapter Six unlocks Cloudflare and
+tunnels.

@@ -1,0 +1,611 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="color-scheme" content="light dark">
+  <script>
+    try {
+      var savedTheme = localStorage.getItem("cli-tutorial-theme");
+      if (savedTheme === "light" || savedTheme === "dark") {
+        document.querySelector('meta[name="color-scheme"]').content = savedTheme;
+      }
+    } catch (e) {}
+  </script>
+  <title>Chapter 1: Mental Model, Navigation &amp; Managing Files | Command Craft</title>
+  <link rel="stylesheet" href="../assets/css/styles.css">
+  <script defer src="../assets/data/series-data.js"></script>
+  <script defer src="../assets/js/app.js"></script>
+</head>
+<body>
+  <a href="#main-content" class="skip-link visually-hidden">Skip to main content</a>
+
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="../index.html">
+        <span class="crest" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect x="2" y="4" width="20" height="16" rx="3"/>
+            <polyline points="7 10 10 13 7 16"/>
+            <line x1="12" y1="16" x2="17" y2="16"/>
+          </svg>
+        </span>
+        <span>
+          <span class="brand-eyebrow">macOS &amp; Ubuntu Field Guide</span>
+          <span class="brand-name">Command Craft</span>
+        </span>
+      </a>
+
+      <div class="header-controls">
+        <nav class="site-nav" aria-label="Primary">
+          <button
+            class="menu-button"
+            type="button"
+            popovertarget="site-menu"
+            popovertargetaction="toggle"
+            aria-controls="site-menu"
+          >
+            <span class="ui-icon ui-icon--menu" aria-hidden="true"></span>
+            <span>Menu</span>
+          </button>
+
+          <ul id="site-menu" class="site-menu" popover="auto">
+            <li><a href="../index.html">Overview</a></li>
+            <li class="nav-dropdown">
+              <button
+                class="dropdown-trigger"
+                type="button"
+                aria-expanded="false"
+                aria-controls="chapters-menu"
+                popovertarget="chapters-menu"
+              >
+                <span>Chapters</span>
+                <span class="ui-icon ui-icon--chevron" aria-hidden="true"></span>
+              </button>
+              <ul id="chapters-menu" class="dropdown-list">
+                <li><a href="./chapter-01.html" aria-current="page"><span>01. Navigation &amp; Files</span><span class="nav-queue-tag">Ch 01</span></a></li>
+                <li><a href="./chapter-02.html"><span>02. Logs, Search &amp; Pipes</span><span class="nav-queue-tag">Ch 02</span></a></li>
+                <li><a href="./chapter-03.html"><span>03. macOS vs. Ubuntu</span><span class="nav-queue-tag">Ch 03</span></a></li>
+                <li><a href="./chapter-04.html"><span>04. SSH, rsync &amp; tmux</span><span class="nav-queue-tag">Ch 04</span></a></li>
+                <li><a href="./chapter-05.html"><span>05. GitHub from CLI</span><span class="nav-queue-tag">Ch 05</span></a></li>
+                <li><a href="./chapter-06.html"><span>06. Cloudflare from CLI</span><span class="nav-queue-tag">Ch 06</span></a></li>
+              </ul>
+            </li>
+            <li><a href="../index.html#quick-reference">Quick Reference</a></li>
+          </ul>
+        </nav>
+
+        <button id="theme-toggle" class="theme-toggle" type="button">
+          <span class="theme-opt-dark">
+            <span class="ui-icon ui-icon--moon" aria-hidden="true"></span>
+            <span>Dark <span class="visually-hidden">theme (switch from light)</span></span>
+          </span>
+          <span class="theme-opt-light">
+            <span class="ui-icon ui-icon--sun" aria-hidden="true"></span>
+            <span>Light <span class="visually-hidden">theme (switch from dark)</span></span>
+          </span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="chapter-hero" aria-labelledby="main-content">
+      <div class="container">
+        <nav class="breadcrumb" aria-label="Breadcrumb">
+          <ol>
+            <li><a href="../index.html">Overview</a></li>
+            <li aria-hidden="true">/</li>
+            <li aria-current="page">Chapter 01</li>
+          </ol>
+        </nav>
+
+        <div class="chapter-hero-top">
+          <div class="chapter-meta-badges">
+            <span class="status-pill status-pill--live">
+              <span class="ui-icon ui-icon--check" aria-hidden="true"></span>
+              <span>Chapter 01</span>
+            </span>
+            <span class="os-badge os-badge--shared">
+              <span class="ui-icon ui-icon--shared" aria-hidden="true"></span>
+              <span>Shared Unix Core (macOS &amp; Ubuntu)</span>
+            </span>
+            <span class="status-pill" id="chapter-runtime-pill">Runtime: 11:09</span>
+          </div>
+
+          <button type="button" id="completion-toggle" class="completion-toggle" aria-pressed="false">
+            <span class="ui-icon ui-icon--check" aria-hidden="true"></span>
+            <span data-completion-label>Mark chapter complete</span>
+          </button>
+        </div>
+
+        <h1 id="main-content" tabindex="-1" class="section-title">Chapter 1: Mental Model, Navigation &amp; Managing Files</h1>
+        <p class="section-subtitle">
+          Replace hesitation with a clear spatial picture of how terminals, shells, folder trees, paths, hidden dotfiles, safe deletion, and keyboard shortcuts work identically across macOS and Ubuntu.
+        </p>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="player-heading">
+      <div class="container studio-layout">
+        <div>
+          <h2 id="player-heading" class="visually-hidden">Chapter 1 Video Player and Transcript</h2>
+          <div class="video-shell">
+            <video
+              id="chapter-video"
+              class="video-player"
+              data-chapter-id="01"
+              controls
+              preload="metadata"
+              width="1920"
+              height="1080"
+              poster="./media/ch01-poster.webp"
+              playsinline
+            >
+              <source src="./media/ch01.mp4" type="video/mp4">
+              <track src="./media/ch01.vtt" kind="captions" srclang="en" label="English" default>
+              <p>Your browser cannot play embedded MP4 video. <a href="./media/ch01.mp4">Download Chapter 1 video (MP4)</a>.</p>
+            </video>
+          </div>
+
+          <div class="player-controls-bar">
+            <span id="player-status">Ready &mdash; press Play or choose any timestamped section.</span>
+            <button type="button" id="resume-btn" class="btn btn--secondary" hidden>Resume</button>
+          </div>
+
+          <details class="disclosure" id="transcript-accordion">
+            <summary>Expand verbatim transcript (synced to video)</summary>
+            <div class="disclosure-body">
+              <p>Select any timestamp below to jump directly to that spoken explanation in the video.</p>
+              <div id="transcript-cues" class="transcript-list" data-vtt-src="./media/ch01.vtt">
+                                <div class="cue-row" data-cue-start="0.150" data-cue-end="6.466"><button type="button" class="cue-jump" aria-label="Seek video to 00:00">00:00</button><span>Welcome to Chapter One. Today, we build a clear mental model for navigating folders,</span></div>
+                <div class="cue-row" data-cue-start="6.466" data-cue-end="9.850"><button type="button" class="cue-jump" aria-label="Seek video to 00:06">00:06</button><span>files, and shortcuts across macOS and Ubuntu.</span></div>
+                <div class="cue-row" data-cue-start="10.000" data-cue-end="14.298"><button type="button" class="cue-jump" aria-label="Seek video to 00:10">00:10</button><span>Opening a plain text window can feel unfamiliar when you are used to clicking</span></div>
+                <div class="cue-row" data-cue-start="14.298" data-cue-end="17.536"><button type="button" class="cue-jump" aria-label="Seek video to 00:14">00:14</button><span>icons, yet the core idea behind it is surprisingly simple.</span></div>
+                <div class="cue-row" data-cue-start="17.917" data-cue-end="22.470"><button type="button" class="cue-jump" aria-label="Seek video to 00:17">00:17</button><span>Think of the terminal as just the window frame on your screen, very much like a web</span></div>
+                <div class="cue-row" data-cue-start="22.470" data-cue-end="24.445"><button type="button" class="cue-jump" aria-label="Seek video to 00:22">00:22</button><span>browser frame holding a page inside.</span></div>
+                <div class="cue-row" data-cue-start="25.000" data-cue-end="29.651"><button type="button" class="cue-jump" aria-label="Seek video to 00:25">00:25</button><span>Inside that window lives the shell, a patient assistant that reads one line from</span></div>
+                <div class="cue-row" data-cue-start="29.651" data-cue-end="32.848"><button type="button" class="cue-jump" aria-label="Seek video to 00:29">00:29</button><span>you, runs that instruction, and returns a fresh prompt.</span></div>
+                <div class="cue-row" data-cue-start="33.208" data-cue-end="38.049"><button type="button" class="cue-jump" aria-label="Seek video to 00:33">00:33</button><span>When you press Return, the shell splits your line into a verb and its targets.</span></div>
+                <div class="cue-row" data-cue-start="38.049" data-cue-end="41.152"><button type="button" class="cue-jump" aria-label="Seek video to 00:38">00:38</button><span>That rhythm works identically on macOS and Ubuntu.</span></div>
+                <div class="cue-row" data-cue-start="41.667" data-cue-end="46.086"><button type="button" class="cue-jump" aria-label="Seek video to 00:41">00:41</button><span>Let us test that conversation inside our safe practice folder by typing echo</span></div>
+                <div class="cue-row" data-cue-start="46.086" data-cue-end="48.819"><button type="button" class="cue-jump" aria-label="Seek video to 00:46">00:46</button><span>followed by a short message in quotation marks.</span></div>
+                <div class="cue-row" data-cue-start="49.250" data-cue-end="53.517"><button type="button" class="cue-jump" aria-label="Seek video to 00:49">00:49</button><span>The shell prints Terminal window ready right below our line, then immediately</span></div>
+                <div class="cue-row" data-cue-start="53.517" data-cue-end="56.786"><button type="button" class="cue-jump" aria-label="Seek video to 00:53">00:53</button><span>shows a new prompt waiting calmly for whatever we ask next.</span></div>
+                <div class="cue-row" data-cue-start="57.292" data-cue-end="61.793"><button type="button" class="cue-jump" aria-label="Seek video to 00:57">00:57</button><span>Now let us run a single-word command with no extra options by typing date and</span></div>
+                <div class="cue-row" data-cue-start="61.793" data-cue-end="64.132"><button type="button" class="cue-jump" aria-label="Seek video to 01:01">01:01</button><span>pressing Return to ask the system clock.</span></div>
+                <div class="cue-row" data-cue-start="64.583" data-cue-end="70.084"><button type="button" class="cue-jump" aria-label="Seek video to 01:04">01:04</button><span>It replies with the local day, date, and time in plain text. Every command follows</span></div>
+                <div class="cue-row" data-cue-start="70.084" data-cue-end="72.767"><button type="button" class="cue-jump" aria-label="Seek video to 01:10">01:10</button><span>this exact ask, answer, and prompt loop.</span></div>
+                <div class="cue-row" data-cue-start="73.125" data-cue-end="78.085"><button type="button" class="cue-jump" aria-label="Seek video to 01:13">01:13</button><span>In Finder or Ubuntu Files, breadcrumbs at the top show which folder is open. In a</span></div>
+                <div class="cue-row" data-cue-start="78.085" data-cue-end="81.453"><button type="button" class="cue-jump" aria-label="Seek video to 01:18">01:18</button><span>text shell, losing your bearings causes most confusion.</span></div>
+                <div class="cue-row" data-cue-start="82.000" data-cue-end="86.551"><button type="button" class="cue-jump" aria-label="Seek video to 01:22">01:22</button><span>Picture your drive as an upside-down tree starting at one root trunk written as a</span></div>
+                <div class="cue-row" data-cue-start="86.551" data-cue-end="89.416"><button type="button" class="cue-jump" aria-label="Seek video to 01:26">01:26</button><span>single slash, branching down into your home folder.</span></div>
+                <div class="cue-row" data-cue-start="89.792" data-cue-end="95.172"><button type="button" class="cue-jump" aria-label="Seek video to 01:29">01:29</button><span>Both macOS and Ubuntu share this identical tree layout. The main difference is where</span></div>
+                <div class="cue-row" data-cue-start="95.172" data-cue-end="98.888"><button type="button" class="cue-jump" aria-label="Seek video to 01:35">01:35</button><span>personal accounts sit: Users on Mac versus home on Ubuntu.</span></div>
+                <div class="cue-row" data-cue-start="99.375" data-cue-end="104.606"><button type="button" class="cue-jump" aria-label="Seek video to 01:39">01:39</button><span>Let us ask where we are standing on both machines side by side using pwd, short for</span></div>
+                <div class="cue-row" data-cue-start="104.606" data-cue-end="106.119"><button type="button" class="cue-jump" aria-label="Seek video to 01:44">01:44</button><span>print working directory.</span></div>
+                <div class="cue-row" data-cue-start="106.583" data-cue-end="112.160"><button type="button" class="cue-jump" aria-label="Seek video to 01:46">01:46</button><span>On the Mac pane, pwd prints the full path ending in cli-lab-sandbox. On the live</span></div>
+                <div class="cue-row" data-cue-start="112.160" data-cue-end="116.063"><button type="button" class="cue-jump" aria-label="Seek video to 01:52">01:52</button><span>Dell Ubuntu pane, it prints slash home slash vmaguireme.</span></div>
+                <div class="cue-row" data-cue-start="116.583" data-cue-end="121.652"><button type="button" class="cue-jump" aria-label="Seek video to 01:56">01:56</button><span>The tilde symbol is a universal shortcut for your personal home folder. Let us jump</span></div>
+                <div class="cue-row" data-cue-start="121.652" data-cue-end="124.095"><button type="button" class="cue-jump" aria-label="Seek video to 02:01">02:01</button><span>home on Mac and inspect tilde on Ubuntu.</span></div>
+                <div class="cue-row" data-cue-start="124.542" data-cue-end="130.097"><button type="button" class="cue-jump" aria-label="Seek video to 02:04">02:04</button><span>Notice how tilde expands to slash Users slash vincemaguire on macOS and slash home</span></div>
+                <div class="cue-row" data-cue-start="130.097" data-cue-end="134.094"><button type="button" class="cue-jump" aria-label="Seek video to 02:10">02:10</button><span>slash vmaguireme on Ubuntu without typing either long path.</span></div>
+                <div class="cue-row" data-cue-start="134.583" data-cue-end="139.586"><button type="button" class="cue-jump" aria-label="Seek video to 02:14">02:14</button><span>Now type cd followed by a single dash to hop straight back to your previous folder,</span></div>
+                <div class="cue-row" data-cue-start="139.586" data-cue-end="142.479"><button type="button" class="cue-jump" aria-label="Seek video to 02:19">02:19</button><span>while listing Ubuntu home dotfiles on the right.</span></div>
+                <div class="cue-row" data-cue-start="142.917" data-cue-end="148.071"><button type="button" class="cue-jump" aria-label="Seek video to 02:22">02:22</button><span>The Mac shell prints the sandbox path and drops us right back inside. Meanwhile,</span></div>
+                <div class="cue-row" data-cue-start="148.071" data-cue-end="152.517"><button type="button" class="cue-jump" aria-label="Seek video to 02:28">02:28</button><span>Ubuntu home shows bashrc and profile startup files alongside folders.</span></div>
+                <div class="cue-row" data-cue-start="153.000" data-cue-end="157.373"><button type="button" class="cue-jump" aria-label="Seek video to 02:33">02:33</button><span>Finally, let us compare listing our Mac home folder beside checking the version of</span></div>
+                <div class="cue-row" data-cue-start="157.373" data-cue-end="160.200"><button type="button" class="cue-jump" aria-label="Seek video to 02:37">02:37</button><span>the listing tool installed on our Ubuntu workstation.</span></div>
+                <div class="cue-row" data-cue-start="160.667" data-cue-end="165.909"><button type="button" class="cue-jump" aria-label="Seek video to 02:40">02:40</button><span>Mac shows zshrc and dot Trash, while Ubuntu reports GNU coreutils nine point</span></div>
+                <div class="cue-row" data-cue-start="165.909" data-cue-end="170.531"><button type="button" class="cue-jump" aria-label="Seek video to 02:45">02:45</button><span>four. The navigation commands work identically across both systems.</span></div>
+                <div class="cue-row" data-cue-start="170.875" data-cue-end="175.183"><button type="button" class="cue-jump" aria-label="Seek video to 02:50">02:50</button><span>Typing a sixty-character path starting from root every single time quickly gets</span></div>
+                <div class="cue-row" data-cue-start="175.183" data-cue-end="178.891"><button type="button" class="cue-jump" aria-label="Seek video to 02:55">02:55</button><span>tiring. That is why the shell gives you two ways to give directions.</span></div>
+                <div class="cue-row" data-cue-start="179.458" data-cue-end="184.355"><button type="button" class="cue-jump" aria-label="Seek video to 02:59">02:59</button><span>An absolute path starts with a slash or tilde and works from anywhere. A relative</span></div>
+                <div class="cue-row" data-cue-start="184.355" data-cue-end="187.378"><button type="button" class="cue-jump" aria-label="Seek video to 03:04">03:04</button><span>path starts from the exact folder where you stand.</span></div>
+                <div class="cue-row" data-cue-start="187.750" data-cue-end="192.149"><button type="button" class="cue-jump" aria-label="Seek video to 03:07">03:07</button><span>Every folder holds two built-in shorthands: a single dot means this exact</span></div>
+                <div class="cue-row" data-cue-start="192.149" data-cue-end="195.886"><button type="button" class="cue-jump" aria-label="Seek video to 03:12">03:12</button><span>folder, and two dots always means one step up toward the root.</span></div>
+                <div class="cue-row" data-cue-start="196.375" data-cue-end="201.363"><button type="button" class="cue-jump" aria-label="Seek video to 03:16">03:16</button><span>From our sandbox root, let us walk down two branches using a relative path into</span></div>
+                <div class="cue-row" data-cue-start="201.363" data-cue-end="204.583"><button type="button" class="cue-jump" aria-label="Seek video to 03:21">03:21</button><span>notes slash drafts and check our location with pwd.</span></div>
+                <div class="cue-row" data-cue-start="205.042" data-cue-end="209.193"><button type="button" class="cue-jump" aria-label="Seek video to 03:25">03:25</button><span>Notice there was no leading slash before notes. Because we stood in</span></div>
+                <div class="cue-row" data-cue-start="209.193" data-cue-end="213.778"><button type="button" class="cue-jump" aria-label="Seek video to 03:29">03:29</button><span>cli-lab-sandbox, the shell walked cleanly down into notes and then drafts.</span></div>
+                <div class="cue-row" data-cue-start="214.292" data-cue-end="218.860"><button type="button" class="cue-jump" aria-label="Seek video to 03:34">03:34</button><span>Now suppose we want the reports folder across the tree. We can climb two levels</span></div>
+                <div class="cue-row" data-cue-start="218.860" data-cue-end="221.636"><button type="button" class="cue-jump" aria-label="Seek video to 03:38">03:38</button><span>up with dot-dot slash dot-dot and enter reports.</span></div>
+                <div class="cue-row" data-cue-start="222.083" data-cue-end="227.027"><button type="button" class="cue-jump" aria-label="Seek video to 03:42">03:42</button><span>One step up leaves drafts for notes, the second step returns to cli-lab-sandbox,</span></div>
+                <div class="cue-row" data-cue-start="227.027" data-cue-end="230.363"><button type="button" class="cue-jump" aria-label="Seek video to 03:47">03:47</button><span>and reports drops us straight onto the sibling branch.</span></div>
+                <div class="cue-row" data-cue-start="230.875" data-cue-end="236.275"><button type="button" class="cue-jump" aria-label="Seek video to 03:50">03:50</button><span>Finally, running cd dot-dot climbs one level back up, returning us cleanly to the</span></div>
+                <div class="cue-row" data-cue-start="236.275" data-cue-end="239.275"><button type="button" class="cue-jump" aria-label="Seek video to 03:56">03:56</button><span>main sandbox folder on both macOS and Ubuntu.</span></div>
+                <div class="cue-row" data-cue-start="239.625" data-cue-end="243.890"><button type="button" class="cue-jump" aria-label="Seek video to 03:59">03:59</button><span>Stepping into a room without turning on the lights leaves you guessing. Even</span></div>
+                <div class="cue-row" data-cue-start="243.890" data-cue-end="247.593"><button type="button" class="cue-jump" aria-label="Seek video to 04:03">04:03</button><span>trickier, settings files whose names begin with a dot stay hidden.</span></div>
+                <div class="cue-row" data-cue-start="248.125" data-cue-end="253.687"><button type="button" class="cue-jump" aria-label="Seek video to 04:08">04:08</button><span>The ls command lists visible items. Adding dash l shows details, dash a reveals</span></div>
+                <div class="cue-row" data-cue-start="253.687" data-cue-end="257.629"><button type="button" class="cue-jump" aria-label="Seek video to 04:13">04:13</button><span>hidden dotfiles, and dash h formats file sizes readably.</span></div>
+                <div class="cue-row" data-cue-start="258.125" data-cue-end="263.181"><button type="button" class="cue-jump" aria-label="Seek video to 04:18">04:18</button><span>Let us run plain ls inside cli-lab-sandbox first so we see what the default view</span></div>
+                <div class="cue-row" data-cue-start="263.181" data-cue-end="265.709"><button type="button" class="cue-jump" aria-label="Seek video to 04:23">04:23</button><span>shows versus what it quietly leaves out.</span></div>
+                <div class="cue-row" data-cue-start="266.167" data-cue-end="272.481"><button type="button" class="cue-jump" aria-label="Seek video to 04:26">04:26</button><span>Plain ls shows nine familiar names: configs, logs, notes, practice-repo,</span></div>
+                <div class="cue-row" data-cue-start="272.481" data-cue-end="278.971"><button type="button" class="cue-jump" aria-label="Seek video to 04:32">04:32</button><span>README.md, reports, reset-sandbox.sh, scripts, and site-preview, with zero</span></div>
+                <div class="cue-row" data-cue-start="278.971" data-cue-end="280.111"><button type="button" class="cue-jump" aria-label="Seek video to 04:38">04:38</button><span>hidden items.</span></div>
+                <div class="cue-row" data-cue-start="280.625" data-cue-end="285.822"><button type="button" class="cue-jump" aria-label="Seek video to 04:40">04:40</button><span>Now let us combine all three flags into ls dash l-a-h to turn on full details,</span></div>
+                <div class="cue-row" data-cue-start="285.822" data-cue-end="288.953"><button type="button" class="cue-jump" aria-label="Seek video to 04:45">04:45</button><span>human-readable sizes, and every hidden dotfile.</span></div>
+                <div class="cue-row" data-cue-start="289.417" data-cue-end="295.611"><button type="button" class="cue-jump" aria-label="Seek video to 04:49">04:49</button><span>Right away, three hidden entries appear: dot lab_env at seventy-three bytes, dot</span></div>
+                <div class="cue-row" data-cue-start="295.611" data-cue-end="300.954"><button type="button" class="cue-jump" aria-label="Seek video to 04:55">04:55</button><span>remotes, and dot sandbox.pids, while reset-sandbox.sh shows seventeen</span></div>
+                <div class="cue-row" data-cue-start="300.954" data-cue-end="301.729"><button type="button" class="cue-jump" aria-label="Seek video to 05:00">05:00</button><span>kilobytes.</span></div>
+                <div class="cue-row" data-cue-start="302.208" data-cue-end="306.771"><button type="button" class="cue-jump" aria-label="Seek video to 05:02">05:02</button><span>You can also inspect another folder without leaving where you stand by passing</span></div>
+                <div class="cue-row" data-cue-start="306.771" data-cue-end="309.696"><button type="button" class="cue-jump" aria-label="Seek video to 05:06">05:06</button><span>its path directly, like ls dash l-a configs slash.</span></div>
+                <div class="cue-row" data-cue-start="310.167" data-cue-end="314.891"><button type="button" class="cue-jump" aria-label="Seek video to 05:10">05:10</button><span>That reveals hidden dot secrets.sample sitting alongside app.conf and</span></div>
+                <div class="cue-row" data-cue-start="314.891" data-cue-end="319.959"><button type="button" class="cue-jump" aria-label="Seek video to 05:14">05:14</button><span>tunnel-config.yml. This habit works the same way on both macOS and Ubuntu.</span></div>
+                <div class="cue-row" data-cue-start="320.292" data-cue-end="324.815"><button type="button" class="cue-jump" aria-label="Seek video to 05:20">05:20</button><span>Building nested folders through a graphical dialog takes repeated clicks and</span></div>
+                <div class="cue-row" data-cue-start="324.815" data-cue-end="329.220"><button type="button" class="cue-jump" aria-label="Seek video to 05:24">05:24</button><span>renames. In the terminal, one short line creates the whole branch cleanly.</span></div>
+                <div class="cue-row" data-cue-start="329.750" data-cue-end="333.913"><button type="button" class="cue-jump" aria-label="Seek video to 05:29">05:29</button><span>The mkdir command makes a directory. Adding dash p, short for parents,</span></div>
+                <div class="cue-row" data-cue-start="333.913" data-cue-end="337.958"><button type="button" class="cue-jump" aria-label="Seek video to 05:33">05:33</button><span>automatically builds any missing middle folders without complaining.</span></div>
+                <div class="cue-row" data-cue-start="338.333" data-cue-end="343.355"><button type="button" class="cue-jump" aria-label="Seek video to 05:38">05:38</button><span>Meanwhile, touch creates a brand-new empty file if none exists, or gently refreshes</span></div>
+                <div class="cue-row" data-cue-start="343.355" data-cue-end="347.045"><button type="button" class="cue-jump" aria-label="Seek video to 05:43">05:43</button><span>its modified timestamp without ever erasing existing content.</span></div>
+                <div class="cue-row" data-cue-start="347.542" data-cue-end="353.711"><button type="button" class="cue-jump" aria-label="Seek video to 05:47">05:47</button><span>Let us create archive-2026 and its q4 subfolder inside notes at the same time</span></div>
+                <div class="cue-row" data-cue-start="353.711" data-cue-end="357.958"><button type="button" class="cue-jump" aria-label="Seek video to 05:53">05:53</button><span>using mkdir dash p notes slash archive-2026 slash q4.</span></div>
+                <div class="cue-row" data-cue-start="358.417" data-cue-end="363.804"><button type="button" class="cue-jump" aria-label="Seek video to 05:58">05:58</button><span>Notice the prompt returns silently with zero printed text. In Unix shells on macOS</span></div>
+                <div class="cue-row" data-cue-start="363.804" data-cue-end="367.417"><button type="button" class="cue-jump" aria-label="Seek video to 06:03">06:03</button><span>and Ubuntu, silence after a command means it succeeded.</span></div>
+                <div class="cue-row" data-cue-start="367.917" data-cue-end="374.540"><button type="button" class="cue-jump" aria-label="Seek video to 06:07">06:07</button><span>Next, let us place an empty placeholder file inside that new q4 folder using touch</span></div>
+                <div class="cue-row" data-cue-start="374.540" data-cue-end="378.741"><button type="button" class="cue-jump" aria-label="Seek video to 06:14">06:14</button><span>notes slash archive-2026 slash q4 slash summary.txt.</span></div>
+                <div class="cue-row" data-cue-start="379.250" data-cue-end="384.256"><button type="button" class="cue-jump" aria-label="Seek video to 06:19">06:19</button><span>Now let us confirm our new file is really there by running ls dash l on that q4</span></div>
+                <div class="cue-row" data-cue-start="384.256" data-cue-end="384.890"><button type="button" class="cue-jump" aria-label="Seek video to 06:24">06:24</button><span>directory.</span></div>
+                <div class="cue-row" data-cue-start="385.333" data-cue-end="389.896"><button type="button" class="cue-jump" aria-label="Seek video to 06:25">06:25</button><span>Sure enough, ls dash l displays summary.txt with a size of zero bytes and</span></div>
+                <div class="cue-row" data-cue-start="389.896" data-cue-end="393.709"><button type="button" class="cue-jump" aria-label="Seek video to 06:29">06:29</button><span>today&#x27;s timestamp, ready whenever we want to write inside it.</span></div>
+                <div class="cue-row" data-cue-start="394.042" data-cue-end="398.351"><button type="button" class="cue-jump" aria-label="Seek video to 06:34">06:34</button><span>Making a quick backup before editing a note protects your work. And in the</span></div>
+                <div class="cue-row" data-cue-start="398.351" data-cue-end="401.962"><button type="button" class="cue-jump" aria-label="Seek video to 06:38">06:38</button><span>terminal, moving a file and renaming it are identical actions.</span></div>
+                <div class="cue-row" data-cue-start="402.500" data-cue-end="407.789"><button type="button" class="cue-jump" aria-label="Seek video to 06:42">06:42</button><span>The cp command copies a source file to a destination. To duplicate a whole folder</span></div>
+                <div class="cue-row" data-cue-start="407.789" data-cue-end="410.924"><button type="button" class="cue-jump" aria-label="Seek video to 06:47">06:47</button><span>and everything inside, add dash r for recursive.</span></div>
+                <div class="cue-row" data-cue-start="411.292" data-cue-end="416.057"><button type="button" class="cue-jump" aria-label="Seek video to 06:51">06:51</button><span>The mv command changes an item&#x27;s address on the tree. Give it a folder destination</span></div>
+                <div class="cue-row" data-cue-start="416.057" data-cue-end="418.324"><button type="button" class="cue-jump" aria-label="Seek video to 06:56">06:56</button><span>to move it, or a new name to rename it.</span></div>
+                <div class="cue-row" data-cue-start="418.833" data-cue-end="424.487"><button type="button" class="cue-jump" aria-label="Seek video to 06:58">06:58</button><span>First, let us duplicate outline-v1.txt inside notes slash drafts as</span></div>
+                <div class="cue-row" data-cue-start="424.487" data-cue-end="429.465"><button type="button" class="cue-jump" aria-label="Seek video to 07:04">07:04</button><span>outline-v2.txt so our original draft stays completely safe.</span></div>
+                <div class="cue-row" data-cue-start="429.958" data-cue-end="436.125"><button type="button" class="cue-jump" aria-label="Seek video to 07:09">07:09</button><span>Next, let us move that new copy outline-v2.txt out of drafts and into our</span></div>
+                <div class="cue-row" data-cue-start="436.125" data-cue-end="438.574"><button type="button" class="cue-jump" aria-label="Seek video to 07:16">07:16</button><span>archive-2026 folder using mv.</span></div>
+                <div class="cue-row" data-cue-start="439.083" data-cue-end="445.100"><button type="button" class="cue-jump" aria-label="Seek video to 07:19">07:19</button><span>Now let us copy the entire site-preview folder into archive-2026 as site-backup by</span></div>
+                <div class="cue-row" data-cue-start="445.100" data-cue-end="448.035"><button type="button" class="cue-jump" aria-label="Seek video to 07:25">07:25</button><span>passing the recursive dash r flag to cp.</span></div>
+                <div class="cue-row" data-cue-start="448.542" data-cue-end="453.962"><button type="button" class="cue-jump" aria-label="Seek video to 07:28">07:28</button><span>Let us list notes slash archive-2026 slash to verify both the moved file and the</span></div>
+                <div class="cue-row" data-cue-start="453.962" data-cue-end="456.198"><button type="button" class="cue-jump" aria-label="Seek video to 07:33">07:33</button><span>backed-up folder arrived cleanly.</span></div>
+                <div class="cue-row" data-cue-start="456.667" data-cue-end="463.622"><button type="button" class="cue-jump" aria-label="Seek video to 07:36">07:36</button><span>Everything is right where we expect: outline-v2.txt, q4, and site-backup all</span></div>
+                <div class="cue-row" data-cue-start="463.622" data-cue-end="466.459"><button type="button" class="cue-jump" aria-label="Seek video to 07:43">07:43</button><span>sit neatly inside archive-2026.</span></div>
+                <div class="cue-row" data-cue-start="466.958" data-cue-end="473.505"><button type="button" class="cue-jump" aria-label="Seek video to 07:46">07:46</button><span>And checking notes slash drafts confirms outline-v1.txt and scratch-pad.txt stayed</span></div>
+                <div class="cue-row" data-cue-start="473.505" data-cue-end="478.694"><button type="button" class="cue-jump" aria-label="Seek video to 07:53">07:53</button><span>untouched. Adding dash i before mv or cp asks before overwriting.</span></div>
+                <div class="cue-row" data-cue-start="479.042" data-cue-end="484.164"><button type="button" class="cue-jump" aria-label="Seek video to 07:59">07:59</button><span>When you delete a file in Finder or Ubuntu Files, it lands in Trash. The standard</span></div>
+                <div class="cue-row" data-cue-start="484.164" data-cue-end="487.706"><button type="button" class="cue-jump" aria-label="Seek video to 08:04">08:04</button><span>terminal rm command skips Trash and unlinks immediately.</span></div>
+                <div class="cue-row" data-cue-start="488.250" data-cue-end="493.881"><button type="button" class="cue-jump" aria-label="Seek video to 08:08">08:08</button><span>Build two protective habits: inspect your exact target with ls before deleting, and</span></div>
+                <div class="cue-row" data-cue-start="493.881" data-cue-end="496.866"><button type="button" class="cue-jump" aria-label="Seek video to 08:13">08:13</button><span>pass dash i so rm pauses and asks yes or no.</span></div>
+                <div class="cue-row" data-cue-start="497.375" data-cue-end="502.799"><button type="button" class="cue-jump" aria-label="Seek video to 08:17">08:17</button><span>Let us practice safely on our disposable scratch-pad.txt inside the sandbox by</span></div>
+                <div class="cue-row" data-cue-start="502.799" data-cue-end="505.511"><button type="button" class="cue-jump" aria-label="Seek video to 08:22">08:22</button><span>verifying its exact path with ls first.</span></div>
+                <div class="cue-row" data-cue-start="506.000" data-cue-end="511.946"><button type="button" class="cue-jump" aria-label="Seek video to 08:26">08:26</button><span>Now we run rm dash i on scratch-pad.txt. Notice how the shell stops to ask remove</span></div>
+                <div class="cue-row" data-cue-start="511.946" data-cue-end="515.984"><button type="button" class="cue-jump" aria-label="Seek video to 08:31">08:31</button><span>notes slash drafts slash scratch-pad.txt before acting.</span></div>
+                <div class="cue-row" data-cue-start="516.500" data-cue-end="521.513"><button type="button" class="cue-jump" aria-label="Seek video to 08:36">08:36</button><span>For folders, rmdir only deletes empty directories. Let us watch what happens</span></div>
+                <div class="cue-row" data-cue-start="521.513" data-cue-end="525.140"><button type="button" class="cue-jump" aria-label="Seek video to 08:41">08:41</button><span>when we aim rmdir at q4, which still holds summary.txt.</span></div>
+                <div class="cue-row" data-cue-start="525.583" data-cue-end="530.870"><button type="button" class="cue-jump" aria-label="Seek video to 08:45">08:45</button><span>It refuses and prints Directory not empty. That built-in safety brake prevents wiping</span></div>
+                <div class="cue-row" data-cue-start="530.870" data-cue-end="532.735"><button type="button" class="cue-jump" aria-label="Seek video to 08:50">08:50</button><span>a populated folder by mistake.</span></div>
+                <div class="cue-row" data-cue-start="533.250" data-cue-end="537.979"><button type="button" class="cue-jump" aria-label="Seek video to 08:53">08:53</button><span>When you genuinely want to remove a practice folder and its contents, rm dash</span></div>
+                <div class="cue-row" data-cue-start="537.979" data-cue-end="541.602"><button type="button" class="cue-jump" aria-label="Seek video to 08:57">08:57</button><span>r walks inside recursively after you double-check the path.</span></div>
+                <div class="cue-row" data-cue-start="542.083" data-cue-end="547.636"><button type="button" class="cue-jump" aria-label="Seek video to 09:02">09:02</button><span>Even better, both systems offer real Trash commands side by side: macOS includes</span></div>
+                <div class="cue-row" data-cue-start="547.636" data-cue-end="551.731"><button type="button" class="cue-jump" aria-label="Seek video to 09:07">09:07</button><span>trash backed by dot Trash, while Ubuntu provides gio trash.</span></div>
+                <div class="cue-row" data-cue-start="552.167" data-cue-end="558.045"><button type="button" class="cue-jump" aria-label="Seek video to 09:12">09:12</button><span>On our Mac, which trash resolves cleanly to slash usr slash bin slash trash, and on</span></div>
+                <div class="cue-row" data-cue-start="558.045" data-cue-end="562.295"><button type="button" class="cue-jump" aria-label="Seek video to 09:18">09:18</button><span>Ubuntu, which gio resolves to slash usr slash bin slash gio.</span></div>
+                <div class="cue-row" data-cue-start="562.792" data-cue-end="567.397"><button type="button" class="cue-jump" aria-label="Seek video to 09:22">09:22</button><span>And because we practice inside cli-lab-sandbox, running dot slash</span></div>
+                <div class="cue-row" data-cue-start="567.397" data-cue-end="573.348"><button type="button" class="cue-jump" aria-label="Seek video to 09:27">09:27</button><span>reset-sandbox.sh restores all twenty-nine starting files, including scratch-pad.txt,</span></div>
+                <div class="cue-row" data-cue-start="573.348" data-cue-end="574.624"><button type="button" class="cue-jump" aria-label="Seek video to 09:33">09:33</button><span>in under a second.</span></div>
+                <div class="cue-row" data-cue-start="574.958" data-cue-end="579.470"><button type="button" class="cue-jump" aria-label="Seek video to 09:34">09:34</button><span>People who feel effortless in the terminal rarely type long filenames letter by</span></div>
+                <div class="cue-row" data-cue-start="579.470" data-cue-end="583.238"><button type="button" class="cue-jump" aria-label="Seek video to 09:39">09:39</button><span>letter. Shell shortcuts prevent typos and keep your hands relaxed.</span></div>
+                <div class="cue-row" data-cue-start="583.792" data-cue-end="588.378"><button type="button" class="cue-jump" aria-label="Seek video to 09:43">09:43</button><span>Pressing Tab asks the shell to complete the folder or filename you started. When</span></div>
+                <div class="cue-row" data-cue-start="588.378" data-cue-end="591.760"><button type="button" class="cue-jump" aria-label="Seek video to 09:48">09:48</button><span>multiple names match, pressing Tab again lists the choices.</span></div>
+                <div class="cue-row" data-cue-start="592.250" data-cue-end="598.895"><button type="button" class="cue-jump" aria-label="Seek video to 09:52">09:52</button><span>Watch how typing cat r-e-p then Tab expands reports slash, and typing 2026-q3</span></div>
+                <div class="cue-row" data-cue-start="598.895" data-cue-end="604.418"><button type="button" class="cue-jump" aria-label="Seek video to 09:58">09:58</button><span>then Tab finishes 2026-q3-summary.csv with zero spelling errors.</span></div>
+                <div class="cue-row" data-cue-start="604.875" data-cue-end="610.251"><button type="button" class="cue-jump" aria-label="Seek video to 10:04">10:04</button><span>Pressing Return prints all eleven lines of the CSV report cleanly, saving keystrokes</span></div>
+                <div class="cue-row" data-cue-start="610.251" data-cue-end="613.899"><button type="button" class="cue-jump" aria-label="Seek video to 10:10">10:10</button><span>on long dates and filenames across both macOS and Ubuntu.</span></div>
+                <div class="cue-row" data-cue-start="614.417" data-cue-end="619.089"><button type="button" class="cue-jump" aria-label="Seek video to 10:14">10:14</button><span>Your shell also remembers what you typed earlier. Let us inspect the last five</span></div>
+                <div class="cue-row" data-cue-start="619.089" data-cue-end="621.545"><button type="button" class="cue-jump" aria-label="Seek video to 10:19">10:19</button><span>lines with history pipe tail dash n five.</span></div>
+                <div class="cue-row" data-cue-start="622.000" data-cue-end="626.341"><button type="button" class="cue-jump" aria-label="Seek video to 10:22">10:22</button><span>It prints numbered entries twenty-four through twenty-eight. You can also tap the</span></div>
+                <div class="cue-row" data-cue-start="626.341" data-cue-end="629.128"><button type="button" class="cue-jump" aria-label="Seek video to 10:26">10:26</button><span>Up and Down arrow keys to step through recent lines.</span></div>
+                <div class="cue-row" data-cue-start="629.625" data-cue-end="635.545"><button type="button" class="cue-jump" aria-label="Seek video to 10:29">10:29</button><span>Even faster is Control R, which opens reverse search. Typing archive immediately</span></div>
+                <div class="cue-row" data-cue-start="635.545" data-cue-end="640.281"><button type="button" class="cue-jump" aria-label="Seek video to 10:35">10:35</button><span>surfaces our earlier rm dash r notes slash archive-2026 command.</span></div>
+                <div class="cue-row" data-cue-start="640.792" data-cue-end="645.858"><button type="button" class="cue-jump" aria-label="Seek video to 10:40">10:40</button><span>Finally, remember four everyday keys: Control A jumps to line start, Control E</span></div>
+                <div class="cue-row" data-cue-start="645.858" data-cue-end="650.080"><button type="button" class="cue-jump" aria-label="Seek video to 10:45">10:45</button><span>jumps to the end, Control C cancels, and Control L clears screen.</span></div>
+                <div class="cue-row" data-cue-start="650.542" data-cue-end="655.203"><button type="button" class="cue-jump" aria-label="Seek video to 10:50">10:50</button><span>Control L tidies up the visible window without erasing your command history,</span></div>
+                <div class="cue-row" data-cue-start="655.203" data-cue-end="658.270"><button type="button" class="cue-jump" aria-label="Seek video to 10:55">10:55</button><span>leaving you calm, fast, and ready for Chapter Two.</span></div>
+                <div class="cue-row" data-cue-start="658.775" data-cue-end="664.258"><button type="button" class="cue-jump" aria-label="Seek video to 10:58">10:58</button><span>You now navigate folders, manage files safely, and move faster with shortcuts.</span></div>
+                <div class="cue-row" data-cue-start="664.258" data-cue-end="668.475"><button type="button" class="cue-jump" aria-label="Seek video to 11:04">11:04</button><span>Next, Chapter Two unlocks searching, pipes, and permissions.</span></div>
+              </div>
+            </div>
+          </details>
+        </div>
+
+        <aside class="timeline-rail" aria-labelledby="timeline-heading">
+          <h2 id="timeline-heading" class="subsection-title">Interactive Section Breakdown</h2>
+          <p class="section-subtitle">Click a timestamp to seek the video, or copy any command directly.</p>
+
+          <ol class="segment-list" id="segment-list">
+            <li class="segment-item" data-start="0" data-end="10" data-title="Intro: Introduction">
+              <div class="segment-header">
+                <button type="button" class="segment-jump" data-start="0">
+                  <span class="segment-time">00:00</span>
+                  <span>Intro: Series Welcome</span>
+                </button>
+                <span class="os-badge os-badge--shared"><span class="ui-icon ui-icon--shared" aria-hidden="true"></span><span>Shared</span></span>
+              </div>
+              <p class="segment-desc">Meet the dual-workstation field guide and preview Chapter 1 navigation and shortcuts.</p>
+            </li>
+
+            <li class="segment-item" data-start="10" data-end="73.125" data-title="1.1 What the Terminal and the Shell Actually Are">
+              <div class="segment-header">
+                <button type="button" class="segment-jump" data-start="10">
+                  <span class="segment-time">00:10</span>
+                  <span>1.1 What the Terminal and the Shell Are</span>
+                </button>
+                <span class="os-badge os-badge--shared"><span class="ui-icon ui-icon--shared" aria-hidden="true"></span><span>Shared</span></span>
+              </div>
+              <p class="segment-desc">Separate the terminal window frame from the shell interpreter reading your verb and targets.</p>
+              <div class="segment-cmds">
+                <div class="cmd-well"><code>echo "Terminal window ready" &amp;&amp; date</code><button type="button" class="copy-btn" data-copy-text='echo "Terminal window ready" && date' aria-label="Copy Section 1.1 confirmation command"><span class="ui-icon ui-icon--copy" aria-hidden="true"></span><span data-copy-label>Copy</span></button></div>
+              </div>
+            </li>
+
+            <li class="segment-item" data-start="73.125" data-end="170.875" data-title="1.2 The Folder Tree & Knowing Where You Are">
+              <div class="segment-header">
+                <button type="button" class="segment-jump" data-start="73">
+                  <span class="segment-time">01:13</span>
+                  <span>1.2 The Folder Tree (pwd, ~, /)</span>
+                </button>
+                <span class="os-badge os-badge--compare"><span class="ui-icon ui-icon--compare" aria-hidden="true"></span><span>Compare</span></span>
+              </div>
+              <p class="segment-desc">Compare /Users/&lt;name&gt; on macOS and /home/&lt;name&gt; on Ubuntu using pwd, cd ~, and cd -.</p>
+              <div class="segment-cmds">
+                <div class="cmd-well"><code>pwd &amp;&amp; cd ~ &amp;&amp; cd -</code><button type="button" class="copy-btn" data-copy-text="pwd && cd ~ && cd -" aria-label="Copy Section 1.2 pwd and home toggle command"><span class="ui-icon ui-icon--copy" aria-hidden="true"></span><span data-copy-label>Copy</span></button></div>
+              </div>
+            </li>
+
+            <li class="segment-item" data-start="170.875" data-end="239.625" data-title="1.3 Absolute Paths vs. Relative Paths">
+              <div class="segment-header">
+                <button type="button" class="segment-jump" data-start="171">
+                  <span class="segment-time">02:51</span>
+                  <span>1.3 Absolute vs. Relative Paths (.., .)</span>
+                </button>
+                <span class="os-badge os-badge--shared"><span class="ui-icon ui-icon--shared" aria-hidden="true"></span><span>Shared</span></span>
+              </div>
+              <p class="segment-desc">Use full street-address paths from / versus fast relative hops across sibling folders.</p>
+              <div class="segment-cmds">
+                <div class="cmd-well"><code>cd notes/drafts &amp;&amp; cd ../../reports</code><button type="button" class="copy-btn" data-copy-text="cd notes/drafts && cd ../../reports" aria-label="Copy Section 1.3 relative path navigation command"><span class="ui-icon ui-icon--copy" aria-hidden="true"></span><span data-copy-label>Copy</span></button></div>
+              </div>
+            </li>
+
+            <li class="segment-item" data-start="239.625" data-end="320.292" data-title="1.4 Listing Files, Details & Hidden Dotfiles">
+              <div class="segment-header">
+                <button type="button" class="segment-jump" data-start="240">
+                  <span class="segment-time">04:00</span>
+                  <span>1.4 Listing Files &amp; Dotfiles (ls -lah)</span>
+                </button>
+                <span class="os-badge os-badge--shared"><span class="ui-icon ui-icon--shared" aria-hidden="true"></span><span>Shared</span></span>
+              </div>
+              <p class="segment-desc">Reveal permissions, human-readable file sizes, and hidden dotfiles starting with a dot.</p>
+              <div class="segment-cmds">
+                <div class="cmd-well"><code>ls -lah &amp;&amp; ls -la configs/</code><button type="button" class="copy-btn" data-copy-text="ls -lah && ls -la configs/" aria-label="Copy Section 1.4 listing command"><span class="ui-icon ui-icon--copy" aria-hidden="true"></span><span data-copy-label>Copy</span></button></div>
+              </div>
+            </li>
+
+            <li class="segment-item" data-start="320.292" data-end="394.042" data-title="1.5 Creating Folders & Empty Files">
+              <div class="segment-header">
+                <button type="button" class="segment-jump" data-start="320">
+                  <span class="segment-time">05:20</span>
+                  <span>1.5 Creating Folders &amp; Files (mkdir -p, touch)</span>
+                </button>
+                <span class="os-badge os-badge--shared"><span class="ui-icon ui-icon--shared" aria-hidden="true"></span><span>Shared</span></span>
+              </div>
+              <p class="segment-desc">Build nested directory trees in one step and create placeholder files cleanly.</p>
+              <div class="segment-cmds">
+                <div class="cmd-well"><code>mkdir -p notes/archive-2026/q4 &amp;&amp; touch notes/archive-2026/q4/summary.txt</code><button type="button" class="copy-btn" data-copy-text="mkdir -p notes/archive-2026/q4 && touch notes/archive-2026/q4/summary.txt" aria-label="Copy Section 1.5 mkdir and touch command"><span class="ui-icon ui-icon--copy" aria-hidden="true"></span><span data-copy-label>Copy</span></button></div>
+              </div>
+            </li>
+
+            <li class="segment-item" data-start="394.042" data-end="479.042" data-title="1.6 Copying, Moving & Renaming">
+              <div class="segment-header">
+                <button type="button" class="segment-jump" data-start="394">
+                  <span class="segment-time">06:34</span>
+                  <span>1.6 Copying, Moving &amp; Renaming (cp, mv)</span>
+                </button>
+                <span class="os-badge os-badge--shared"><span class="ui-icon ui-icon--shared" aria-hidden="true"></span><span>Shared</span></span>
+              </div>
+              <p class="segment-desc">Duplicate files or whole folders (-r) and relocate or rename items safely.</p>
+              <div class="segment-cmds">
+                <div class="cmd-well"><code>cp notes/drafts/outline-v1.txt notes/drafts/outline-v2.txt</code><button type="button" class="copy-btn" data-copy-text="cp notes/drafts/outline-v1.txt notes/drafts/outline-v2.txt" aria-label="Copy Section 1.6 cp command"><span class="ui-icon ui-icon--copy" aria-hidden="true"></span><span data-copy-label>Copy</span></button></div>
+              </div>
+            </li>
+
+            <li class="segment-item" data-start="479.042" data-end="574.958" data-title="1.7 Safe Deletion & Why There Is No Trash Bin">
+              <div class="segment-header">
+                <button type="button" class="segment-jump" data-start="479">
+                  <span class="segment-time">07:59</span>
+                  <span>1.7 Safe Deletion &amp; Trash (rm, trash)</span>
+                </button>
+                <span class="os-badge os-badge--compare"><span class="ui-icon ui-icon--compare" aria-hidden="true"></span><span>Compare</span></span>
+              </div>
+              <p class="segment-desc">Guard removals with ls and rm -i, or move items to OS Trash via trash (macOS) / gio trash (Ubuntu).</p>
+              <div class="segment-cmds">
+                <div class="cmd-well"><code>rm -i notes/drafts/scratch-pad.txt</code><button type="button" class="copy-btn" data-copy-text="rm -i notes/drafts/scratch-pad.txt" aria-label="Copy Section 1.7 safe interactive remove command"><span class="ui-icon ui-icon--copy" aria-hidden="true"></span><span data-copy-label>Copy</span></button></div>
+              </div>
+            </li>
+
+            <li class="segment-item" data-start="574.958" data-end="658.625" data-title="1.8 Time-Saving Habits: Tab Completion, History & Shortcuts">
+              <div class="segment-header">
+                <button type="button" class="segment-jump" data-start="575">
+                  <span class="segment-time">09:35</span>
+                  <span>1.8 Tab Completion, History &amp; Shortcuts</span>
+                </button>
+                <span class="os-badge os-badge--shared"><span class="ui-icon ui-icon--shared" aria-hidden="true"></span><span>Shared</span></span>
+              </div>
+              <p class="segment-desc">Autocomplete paths with Tab, search past lines with Ctrl+R, and restore the lab via ./reset-sandbox.sh.</p>
+              <div class="segment-cmds">
+                <div class="cmd-well"><code>history | tail -n 5 &amp;&amp; ./reset-sandbox.sh</code><button type="button" class="copy-btn" data-copy-text="history | tail -n 5 && ./reset-sandbox.sh" aria-label="Copy Section 1.8 history and sandbox reset command"><span class="ui-icon ui-icon--copy" aria-hidden="true"></span><span data-copy-label>Copy</span></button></div>
+              </div>
+            </li>
+
+            <li class="segment-item" data-start="658.625" data-end="670" data-title="Outro: Chapter Wrap-Up">
+              <div class="segment-header">
+                <button type="button" class="segment-jump" data-start="659">
+                  <span class="segment-time">10:59</span>
+                  <span>Outro: Chapter Wrap-Up</span>
+                </button>
+                <span class="os-badge os-badge--shared"><span class="ui-icon ui-icon--shared" aria-hidden="true"></span><span>Shared</span></span>
+              </div>
+              <p class="segment-desc">Review your navigation and file-management milestones and preview Chapter 2.</p>
+            </li>
+          </ol>
+        </aside>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="why-heading">
+      <div class="container">
+        <div class="why-card">
+          <p class="section-eyebrow">Core Concept</p>
+          <h2 id="why-heading" class="section-title">Why It Matters</h2>
+
+          <div class="why-grid">
+            <div class="why-panel">
+              <h3>The Problem It Solves</h3>
+              <p>
+                Graphical file managers hide dotfiles, scatter nested paths across windows, and turn multi-step folder setups into repetitive clicking. Learning eight core navigation and file commands lets you inspect, organize, and verify files consistently on both macOS and Ubuntu.
+              </p>
+            </div>
+            <div class="why-panel">
+              <h3>The Mental Model</h3>
+              <p>
+                Picture storage as an upside-down tree starting at one root trunk (<code class="cmd-inline">/</code>) and branching into your home folder (<code class="cmd-inline">~</code>). The terminal is simply the window frame; the shell is the assistant standing in one room (<code class="cmd-inline">pwd</code>) waiting for a verb and target.
+              </p>
+            </div>
+          </div>
+
+          <section class="accordion" aria-label="Safety notes and common misunderstandings">
+            <details class="disclosure">
+              <summary>What changes on disk (and what stays read-only)</summary>
+              <div class="disclosure-body">
+                Orientation commands (<code class="cmd-inline">pwd</code>, <code class="cmd-inline">cd</code>, <code class="cmd-inline">ls</code>, <code class="cmd-inline">history</code>) never modify any files. Only <code class="cmd-inline">mkdir</code>, <code class="cmd-inline">touch</code>, <code class="cmd-inline">cp</code>, <code class="cmd-inline">mv</code>, and <code class="cmd-inline">rm</code> change files on disk.
+              </div>
+            </details>
+            <details class="disclosure">
+              <summary>Safe practice inside cli-lab-sandbox/</summary>
+              <div class="disclosure-body">
+                Every Chapter 1 exercise runs inside <code class="cmd-inline">cli-lab-sandbox/</code>. If you move or remove <code class="cmd-inline">scratch-pad.txt</code>, running <code class="cmd-inline">./reset-sandbox.sh</code> restores all 29 starting files cleanly in under two seconds.
+              </div>
+            </details>
+            <details class="disclosure">
+              <summary>Common misunderstanding: why rm does not use Trash</summary>
+              <div class="disclosure-body">
+                Unlike Finder or Ubuntu Files, standard <code class="cmd-inline">rm</code> unlinks files immediately without moving them to a Trash folder. Pair <code class="cmd-inline">ls</code> before deleting, add <code class="cmd-inline">-i</code> for confirmation prompts, or use <code class="cmd-inline">trash</code> (macOS) / <code class="cmd-inline">gio trash</code> (Ubuntu) when you want a safety net.
+              </div>
+            </details>
+          </section>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="ref-table-heading">
+      <div class="container">
+        <div class="section-header">
+          <p class="section-eyebrow">Side-by-Side Reference</p>
+          <h2 id="ref-table-heading" class="section-title">Chapter 1 Commands: macOS vs. Ubuntu</h2>
+          <p class="section-subtitle">Copy any command directly into your terminal window.</p>
+        </div>
+
+        <div tabindex="0" role="region" aria-labelledby="ref-table-heading" class="table-wrapper">
+          <table class="cmd-table cmd-table--chapter">
+            <caption>Chapter 1 navigation and file management commands compared across macOS and Ubuntu</caption>
+            <thead>
+              <tr>
+                <th scope="col">What You Want to Do</th>
+                <th scope="col">Scope</th>
+                <th scope="col">macOS</th>
+                <th scope="col">Ubuntu</th>
+                <th scope="col">Notes &amp; Safety</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th scope="row">Print confirmation &amp; local date</th>
+                <td><span class="os-badge os-badge--shared"><span class="ui-icon ui-icon--shared" aria-hidden="true"></span><span>Shared</span></span></td>
+                <td><div class="cmd-well"><code>echo "Terminal window ready" &amp;&amp; date</code><button type="button" class="copy-btn" data-copy-text='echo "Terminal window ready" && date' aria-label="Copy macOS echo and date command"><span class="ui-icon ui-icon--copy" aria-hidden="true"></span><span data-copy-label>Copy</span></button></div></td>
+                <td><div class="cmd-well"><code>echo "Terminal window ready" &amp;&amp; date</code><button type="button" class="copy-btn" data-copy-text='echo "Terminal window ready" && date' aria-label="Copy Ubuntu echo and date command"><span class="ui-icon ui-icon--copy" aria-hidden="true"></span><span data-copy-label>Copy</span></button></div></td>
+                <td>Read-only check proving how the shell runs one line at a time.</td>
+              </tr>
+              <tr>
+                <th scope="row">Show current folder &amp; jump home</th>
+                <td><span class="os-badge os-badge--compare"><span class="ui-icon ui-icon--compare" aria-hidden="true"></span><span>Compare</span></span></td>
+                <td><div class="cmd-well"><code>pwd &amp;&amp; cd ~ &amp;&amp; cd -</code><button type="button" class="copy-btn" data-copy-text="pwd && cd ~ && cd -" aria-label="Copy macOS pwd and cd home command"><span class="ui-icon ui-icon--copy" aria-hidden="true"></span><span data-copy-label>Copy</span></button></div></td>
+                <td><div class="cmd-well"><code>pwd &amp;&amp; cd ~ &amp;&amp; cd -</code><button type="button" class="copy-btn" data-copy-text="pwd && cd ~ && cd -" aria-label="Copy Ubuntu pwd and cd home command"><span class="ui-icon ui-icon--copy" aria-hidden="true"></span><span data-copy-label>Copy</span></button></div></td>
+                <td>macOS home lives at /Users/&lt;name&gt;; Ubuntu home lives at /home/&lt;name&gt;.</td>
+              </tr>
+              <tr>
+                <th scope="row">Jump across folders via relative path</th>
+                <td><span class="os-badge os-badge--shared"><span class="ui-icon ui-icon--shared" aria-hidden="true"></span><span>Shared</span></span></td>
+                <td><div class="cmd-well"><code>cd ../../reports &amp;&amp; pwd</code><button type="button" class="copy-btn" data-copy-text="cd ../../reports && pwd" aria-label="Copy macOS relative cd command"><span class="ui-icon ui-icon--copy" aria-hidden="true"></span><span data-copy-label>Copy</span></button></div></td>
+                <td><div class="cmd-well"><code>cd ../../reports &amp;&amp; pwd</code><button type="button" class="copy-btn" data-copy-text="cd ../../reports && pwd" aria-label="Copy Ubuntu relative cd command"><span class="ui-icon ui-icon--copy" aria-hidden="true"></span><span data-copy-label>Copy</span></button></div></td>
+                <td><code class="cmd-inline">.</code> means current folder; <code class="cmd-inline">..</code> means one parent folder up.</td>
+              </tr>
+              <tr>
+                <th scope="row">List hidden dotfiles &amp; human sizes</th>
+                <td><span class="os-badge os-badge--shared"><span class="ui-icon ui-icon--shared" aria-hidden="true"></span><span>Shared</span></span></td>
+                <td><div class="cmd-well"><code>ls -lah &amp;&amp; ls -la configs/</code><button type="button" class="copy-btn" data-copy-text="ls -lah && ls -la configs/" aria-label="Copy macOS ls -lah command"><span class="ui-icon ui-icon--copy" aria-hidden="true"></span><span data-copy-label>Copy</span></button></div></td>
+                <td><div class="cmd-well"><code>ls -lah &amp;&amp; ls -la configs/</code><button type="button" class="copy-btn" data-copy-text="ls -lah && ls -la configs/" aria-label="Copy Ubuntu ls -lah command"><span class="ui-icon ui-icon--copy" aria-hidden="true"></span><span data-copy-label>Copy</span></button></div></td>
+                <td>Reveals hidden configuration files starting with a dot, such as <code class="cmd-inline">.lab_env</code>.</td>
+              </tr>
+              <tr>
+                <th scope="row">Create nested folders &amp; empty file</th>
+                <td><span class="os-badge os-badge--shared"><span class="ui-icon ui-icon--shared" aria-hidden="true"></span><span>Shared</span></span></td>
+                <td><div class="cmd-well"><code>mkdir -p notes/archive-2026/q4 &amp;&amp; touch notes/archive-2026/q4/summary.txt</code><button type="button" class="copy-btn" data-copy-text="mkdir -p notes/archive-2026/q4 && touch notes/archive-2026/q4/summary.txt" aria-label="Copy macOS mkdir and touch command"><span class="ui-icon ui-icon--copy" aria-hidden="true"></span><span data-copy-label>Copy</span></button></div></td>
+                <td><div class="cmd-well"><code>mkdir -p notes/archive-2026/q4 &amp;&amp; touch notes/archive-2026/q4/summary.txt</code><button type="button" class="copy-btn" data-copy-text="mkdir -p notes/archive-2026/q4 && touch notes/archive-2026/q4/summary.txt" aria-label="Copy Ubuntu mkdir and touch command"><span class="ui-icon ui-icon--copy" aria-hidden="true"></span><span data-copy-label>Copy</span></button></div></td>
+                <td><code class="cmd-inline">touch</code> updates timestamps on existing files without erasing contents.</td>
+              </tr>
+              <tr>
+                <th scope="row">Copy files/folders &amp; move or rename</th>
+                <td><span class="os-badge os-badge--shared"><span class="ui-icon ui-icon--shared" aria-hidden="true"></span><span>Shared</span></span></td>
+                <td><div class="cmd-well"><code>cp -r site-preview notes/archive-2026/site-backup</code><button type="button" class="copy-btn" data-copy-text="cp -r site-preview notes/archive-2026/site-backup" aria-label="Copy macOS recursive folder copy command"><span class="ui-icon ui-icon--copy" aria-hidden="true"></span><span data-copy-label>Copy</span></button></div></td>
+                <td><div class="cmd-well"><code>cp -r site-preview notes/archive-2026/site-backup</code><button type="button" class="copy-btn" data-copy-text="cp -r site-preview notes/archive-2026/site-backup" aria-label="Copy Ubuntu recursive folder copy command"><span class="ui-icon ui-icon--copy" aria-hidden="true"></span><span data-copy-label>Copy</span></button></div></td>
+                <td>Use <code class="cmd-inline">-i</code> with <code class="cmd-inline">cp</code> or <code class="cmd-inline">mv</code> to ask before overwriting.</td>
+              </tr>
+              <tr>
+                <th scope="row">Confirm delete or move to OS Trash</th>
+                <td><span class="os-badge os-badge--compare"><span class="ui-icon ui-icon--compare" aria-hidden="true"></span><span>Compare</span></span></td>
+                <td><div class="cmd-well"><code>rm -i notes/drafts/scratch-pad.txt   # or: trash file.txt</code><button type="button" class="copy-btn" data-copy-text="rm -i notes/drafts/scratch-pad.txt" aria-label="Copy macOS safe delete command"><span class="ui-icon ui-icon--copy" aria-hidden="true"></span><span data-copy-label>Copy</span></button></div></td>
+                <td><div class="cmd-well"><code>rm -i notes/drafts/scratch-pad.txt   # or: gio trash file.txt</code><button type="button" class="copy-btn" data-copy-text="gio trash notes/drafts/scratch-pad.txt" aria-label="Copy Ubuntu gio trash command"><span class="ui-icon ui-icon--copy" aria-hidden="true"></span><span data-copy-label>Copy</span></button></div></td>
+                <td>Standard <code class="cmd-inline">rm</code> is immediate and permanent; <code class="cmd-inline">rmdir</code> deletes empty folders only.</td>
+              </tr>
+              <tr>
+                <th scope="row">View history &amp; reset lab sandbox</th>
+                <td><span class="os-badge os-badge--shared"><span class="ui-icon ui-icon--shared" aria-hidden="true"></span><span>Shared</span></span></td>
+                <td><div class="cmd-well"><code>history | tail -n 5 &amp;&amp; ./reset-sandbox.sh</code><button type="button" class="copy-btn" data-copy-text="history | tail -n 5 && ./reset-sandbox.sh" aria-label="Copy macOS history and reset command"><span class="ui-icon ui-icon--copy" aria-hidden="true"></span><span data-copy-label>Copy</span></button></div></td>
+                <td><div class="cmd-well"><code>history | tail -n 5 &amp;&amp; ./reset-sandbox.sh</code><button type="button" class="copy-btn" data-copy-text="history | tail -n 5 && ./reset-sandbox.sh" aria-label="Copy Ubuntu history and reset command"><span class="ui-icon ui-icon--copy" aria-hidden="true"></span><span data-copy-label>Copy</span></button></div></td>
+                <td>Shortcuts: <code class="cmd-inline">Tab</code> completes names; <code class="cmd-inline">Ctrl+R</code> searches; <code class="cmd-inline">Ctrl+C</code> cancels.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <nav class="chapter-pager" aria-label="Chapter pagination">
+          <div class="pager-card pager-card--muted" aria-disabled="true">
+            <span class="pager-kicker">Previous</span>
+            <strong>Series Start &mdash; Chapter 1</strong>
+          </div>
+          <a class="pager-card" href="../index.html#chapters">
+            <span class="pager-kicker">Series Hub</span>
+            <strong>Return to Overview</strong>
+          </a>
+          <a class="pager-card" href="./chapter-02.html">
+            <span class="pager-kicker">Next Chapter</span>
+            <strong>Chapter 2: Reading Files &amp; Logs, Searching, Chaining Tools &amp; Permissions</strong>
+          </a>
+        </nav>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p>Command Craft &mdash; Chapter 1 Pilot. All video, captions, styles, and scripts load locally.</p>
+      <p><a href="../index.html">Back to Series Overview</a> &bull; <a href="#main-content">Back to top</a></p>
+    </div>
+  </footer>
+
+  <div id="sr-live" class="visually-hidden" aria-live="polite" aria-atomic="true"></div>
+</body>
+</html>

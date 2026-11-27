@@ -1,0 +1,475 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="color-scheme" content="light dark">
+  <script>
+    try {
+      var savedTheme = localStorage.getItem("cli-tutorial-theme");
+      if (savedTheme === "light" || savedTheme === "dark") {
+        document.querySelector('meta[name="color-scheme"]').content = savedTheme;
+      }
+    } catch (e) {}
+  </script>
+  <title>Chapter 5: Interacting with GitHub from the CLI | Command Craft</title>
+  <link rel="stylesheet" href="../assets/css/styles.css">
+  <script defer src="../assets/data/series-data.js"></script>
+  <script defer src="../assets/js/app.js"></script>
+</head>
+<body>
+  <a href="#main-content" class="skip-link visually-hidden">Skip to main content</a>
+
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="../index.html">
+        <span class="crest" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect x="2" y="4" width="20" height="16" rx="3"/>
+            <polyline points="7 10 10 13 7 16"/>
+            <line x1="12" y1="16" x2="17" y2="16"/>
+          </svg>
+        </span>
+        <span>
+          <span class="brand-eyebrow">macOS &amp; Ubuntu Field Guide</span>
+          <span class="brand-name">Command Craft</span>
+        </span>
+      </a>
+
+      <div class="header-controls">
+        <nav class="site-nav" aria-label="Primary">
+          <button
+            class="menu-button"
+            type="button"
+            popovertarget="site-menu"
+            popovertargetaction="toggle"
+            aria-controls="site-menu"
+          >
+            <span class="ui-icon ui-icon--menu" aria-hidden="true"></span>
+            <span>Menu</span>
+          </button>
+
+          <ul id="site-menu" class="site-menu" popover="auto">
+            <li><a href="../index.html">Overview</a></li>
+            <li class="nav-dropdown">
+              <button
+                class="dropdown-trigger"
+                type="button"
+                aria-expanded="false"
+                aria-controls="chapters-menu"
+                popovertarget="chapters-menu"
+              >
+                <span>Chapters</span>
+                <span class="ui-icon ui-icon--chevron" aria-hidden="true"></span>
+              </button>
+              <ul id="chapters-menu" class="dropdown-list">
+                <li><a href="./chapter-01.html"><span>01. Navigation &amp; Files</span><span class="nav-queue-tag">Ch 01</span></a></li>
+                <li><a href="./chapter-02.html"><span>02. Logs, Search &amp; Pipes</span><span class="nav-queue-tag">Ch 02</span></a></li>
+                <li><a href="./chapter-03.html"><span>03. macOS vs. Ubuntu</span><span class="nav-queue-tag">Ch 03</span></a></li>
+                <li><a href="./chapter-04.html"><span>04. SSH, rsync &amp; tmux</span><span class="nav-queue-tag">Ch 04</span></a></li>
+                <li><a href="./chapter-05.html" aria-current="page"><span>05. GitHub from CLI</span><span class="nav-queue-tag">Ch 05</span></a></li>
+                <li><a href="./chapter-06.html"><span>06. Cloudflare from CLI</span><span class="nav-queue-tag">Ch 06</span></a></li>
+              </ul>
+            </li>
+            <li><a href="../index.html#quick-reference">Quick Reference</a></li>
+          </ul>
+        </nav>
+
+        <button id="theme-toggle" class="theme-toggle" type="button">
+          <span class="theme-opt-dark">
+            <span class="ui-icon ui-icon--moon" aria-hidden="true"></span>
+            <span>Dark <span class="visually-hidden">theme (switch from light)</span></span>
+          </span>
+          <span class="theme-opt-light">
+            <span class="ui-icon ui-icon--sun" aria-hidden="true"></span>
+            <span>Light <span class="visually-hidden">theme (switch from dark)</span></span>
+          </span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="chapter-hero" aria-labelledby="main-content">
+      <div class="container">
+        <nav class="breadcrumb" aria-label="Breadcrumb">
+          <ol>
+            <li><a href="../index.html">Overview</a></li>
+            <li aria-hidden="true">/</li>
+            <li aria-current="page">Chapter 05</li>
+
+            <li class="segment-item" data-start="348.125" data-end="360.125" data-title="Outro: Chapter Wrap-Up">
+              <div class="segment-header">
+                <button type="button" class="segment-jump" data-start="348">
+                  <span class="segment-time">05:48</span>
+                  <span>Outro: Chapter Wrap-Up</span>
+                </button>
+                <span class="os-badge os-badge--shared"><span class="ui-icon ui-icon--shared" aria-hidden="true"></span><span>Shared</span></span>
+              </div>
+              <p class="segment-desc">Recap Chapter 5 milestones and preview the next chapter.</p>
+            </li>
+          </ol>
+        </nav>
+
+        <div class="chapter-hero-top">
+          <div class="chapter-meta-badges">
+            <span class="status-pill status-pill--live">
+              <span class="ui-icon ui-icon--check" aria-hidden="true"></span>
+              <span>Chapter 05</span>
+            </span>
+            <span class="os-badge os-badge--shared">
+              <span class="ui-icon ui-icon--shared" aria-hidden="true"></span>
+              <span>Shared Git + gh CLI</span>
+            </span>
+            <span class="status-pill" id="chapter-runtime-pill">Runtime: 05:58</span>
+          </div>
+
+          <button type="button" id="completion-toggle" class="completion-toggle" aria-pressed="false">
+            <span class="ui-icon ui-icon--check" aria-hidden="true"></span>
+            <span data-completion-label>Mark chapter complete</span>
+          </button>
+        </div>
+
+        <h1 id="main-content" tabindex="-1" class="section-title">Chapter 5: Interacting with GitHub from the CLI</h1>
+        <p class="section-subtitle">
+          Separate local Git version snapshots from remote GitHub repositories, authenticate cleanly with gh auth and SSH keys, master everyday status/add/commit/push/pull habits, work safely on branches with non-destructive rollbacks, and inspect GitHub Pages deployments.
+        </p>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="player-heading">
+      <div class="container studio-layout">
+        <div>
+          <h2 id="player-heading" class="visually-hidden">Chapter 5 Video Player and Transcript</h2>
+          <div class="video-shell">
+            <video
+              id="chapter-video"
+              class="video-player"
+              data-chapter-id="05"
+              controls
+              preload="metadata"
+              width="1920"
+              height="1080"
+              poster="./media/ch05-poster.webp"
+              playsinline
+            >
+              <source src="./media/ch05.mp4" type="video/mp4">
+              <track src="./media/ch05.vtt" kind="captions" srclang="en" label="English" default>
+              <p>Your browser cannot play embedded MP4 video. <a href="./media/ch05.mp4">Download Chapter 5 video (MP4)</a>.</p>
+            </video>
+          </div>
+
+          <div class="player-controls-bar">
+            <span id="player-status">Ready &mdash; press Play or choose any timestamped section.</span>
+            <button type="button" id="resume-btn" class="btn btn--secondary" hidden>Resume</button>
+          </div>
+
+          <details class="disclosure" id="transcript-accordion">
+            <summary>Expand verbatim transcript (synced to video)</summary>
+            <div class="disclosure-body">
+              <p>Select any timestamp below to jump directly to that spoken explanation in the video.</p>
+              <div id="transcript-cues" class="transcript-list" data-vtt-src="./media/ch05.vtt">
+                                <div class="cue-row" data-cue-start="0.150" data-cue-end="6.212"><button type="button" class="cue-jump" aria-label="Seek video to 00:00">00:00</button><span>Welcome to Chapter Five. Let us build a clear Git and GitHub workflow for saving</span></div>
+                <div class="cue-row" data-cue-start="6.212" data-cue-end="9.850"><button type="button" class="cue-jump" aria-label="Seek video to 00:06">00:06</button><span>history, branching safely, and publishing pages.</span></div>
+                <div class="cue-row" data-cue-start="10.000" data-cue-end="15.733"><button type="button" class="cue-jump" aria-label="Seek video to 00:10">00:10</button><span>Saving copies named report-final-v2-ACTUAL clutters folders and hides why anything</span></div>
+                <div class="cue-row" data-cue-start="15.733" data-cue-end="20.488"><button type="button" class="cue-jump" aria-label="Seek video to 00:15">00:15</button><span>changed. People also often mix up local Git with the GitHub website.</span></div>
+                <div class="cue-row" data-cue-start="21.042" data-cue-end="25.722"><button type="button" class="cue-jump" aria-label="Seek video to 00:21">00:21</button><span>Git is an offline time-machine notebook living inside a hidden dot git folder.</span></div>
+                <div class="cue-row" data-cue-start="25.722" data-cue-end="29.682"><button type="button" class="cue-jump" aria-label="Seek video to 00:25">00:25</button><span>GitHub—or a bare folder in our sandbox—is the shared remote shelf.</span></div>
+                <div class="cue-row" data-cue-start="30.167" data-cue-end="35.088"><button type="button" class="cue-jump" aria-label="Seek video to 00:30">00:30</button><span>Let us step inside practice-repo in our sandbox and run ls dash l-a to reveal the</span></div>
+                <div class="cue-row" data-cue-start="35.088" data-cue-end="36.911"><button type="button" class="cue-jump" aria-label="Seek video to 00:35">00:35</button><span>hidden dot git history folder.</span></div>
+                <div class="cue-row" data-cue-start="37.375" data-cue-end="43.083"><button type="button" class="cue-jump" aria-label="Seek video to 00:37">00:37</button><span>Right alongside README.md, checklist.md, and the site folder sits dot git, which</span></div>
+                <div class="cue-row" data-cue-start="43.083" data-cue-end="47.935"><button type="button" class="cue-jump" aria-label="Seek video to 00:43">00:43</button><span>holds every snapshot completely locally on your Mac or Ubuntu drive.</span></div>
+                <div class="cue-row" data-cue-start="48.417" data-cue-end="53.022"><button type="button" class="cue-jump" aria-label="Seek video to 00:48">00:48</button><span>Next, let us ask Git where our remote shelf lives by running git remote dash v</span></div>
+                <div class="cue-row" data-cue-start="53.022" data-cue-end="54.321"><button type="button" class="cue-jump" aria-label="Seek video to 00:53">00:53</button><span>for verbose addresses.</span></div>
+                <div class="cue-row" data-cue-start="54.750" data-cue-end="60.222"><button type="button" class="cue-jump" aria-label="Seek video to 00:54">00:54</button><span>Origin points safely to dot-dot slash dot remotes slash practice-repo.git, giving us</span></div>
+                <div class="cue-row" data-cue-start="60.222" data-cue-end="64.782"><button type="button" class="cue-jump" aria-label="Seek video to 01:00">01:00</button><span>a real push and pull target offline without risking live repositories.</span></div>
+                <div class="cue-row" data-cue-start="65.292" data-cue-end="70.092"><button type="button" class="cue-jump" aria-label="Seek video to 01:05">01:05</button><span>Finally, let us read our existing commit timeline in compact form by running git</span></div>
+                <div class="cue-row" data-cue-start="70.092" data-cue-end="71.412"><button type="button" class="cue-jump" aria-label="Seek video to 01:10">01:10</button><span>log dash-dash oneline.</span></div>
+                <div class="cue-row" data-cue-start="71.875" data-cue-end="76.748"><button type="button" class="cue-jump" aria-label="Seek video to 01:11">01:11</button><span>It displays three clean checkpoints newest first: adding the initial site preview</span></div>
+                <div class="cue-row" data-cue-start="76.748" data-cue-end="81.139"><button type="button" class="cue-jump" aria-label="Seek video to 01:16">01:16</button><span>landing page, adding the studio checklist, and the initial README commit.</span></div>
+                <div class="cue-row" data-cue-start="81.500" data-cue-end="86.198"><button type="button" class="cue-jump" aria-label="Seek video to 01:21">01:21</button><span>GitHub stopped accepting account passwords during git push years ago, and pasting</span></div>
+                <div class="cue-row" data-cue-start="86.198" data-cue-end="89.852"><button type="button" class="cue-jump" aria-label="Seek video to 01:26">01:26</button><span>personal tokens by hand breaks easily across terminal sessions.</span></div>
+                <div class="cue-row" data-cue-start="90.417" data-cue-end="95.491"><button type="button" class="cue-jump" aria-label="Seek video to 01:30">01:30</button><span>The official GitHub CLI, gh, signs you in once through your browser via gh auth</span></div>
+                <div class="cue-row" data-cue-start="95.491" data-cue-end="99.153"><button type="button" class="cue-jump" aria-label="Seek video to 01:35">01:35</button><span>login and stores credentials securely on macOS or Ubuntu.</span></div>
+                <div class="cue-row" data-cue-start="99.667" data-cue-end="104.124"><button type="button" class="cue-jump" aria-label="Seek video to 01:39">01:39</button><span>Let us verify that the GitHub CLI is installed and ready on our machine by</span></div>
+                <div class="cue-row" data-cue-start="104.124" data-cue-end="105.931"><button type="button" class="cue-jump" aria-label="Seek video to 01:44">01:44</button><span>checking gh dash-dash version.</span></div>
+                <div class="cue-row" data-cue-start="106.417" data-cue-end="111.571"><button type="button" class="cue-jump" aria-label="Seek video to 01:46">01:46</button><span>Now let us run a completely safe read-only check with gh auth status to inspect our</span></div>
+                <div class="cue-row" data-cue-start="111.571" data-cue-end="114.241"><button type="button" class="cue-jump" aria-label="Seek video to 01:51">01:51</button><span>active account, protocol, and token scopes.</span></div>
+                <div class="cue-row" data-cue-start="114.708" data-cue-end="119.699"><button type="button" class="cue-jump" aria-label="Seek video to 01:54">01:54</button><span>Notice how gh masks the token with asterisks while confirming the signed-in</span></div>
+                <div class="cue-row" data-cue-start="119.699" data-cue-end="124.956"><button type="button" class="cue-jump" aria-label="Seek video to 01:59">01:59</button><span>account, keyring storage, HTTPS protocol, and granted repo and workflow scopes.</span></div>
+                <div class="cue-row" data-cue-start="125.458" data-cue-end="131.154"><button type="button" class="cue-jump" aria-label="Seek video to 02:05">02:05</button><span>If you prefer SSH authentication with ssh dash T git at github.com, let us inspect</span></div>
+                <div class="cue-row" data-cue-start="131.154" data-cue-end="135.322"><button type="button" class="cue-jump" aria-label="Seek video to 02:11">02:11</button><span>our public key file and fingerprint using ssh-keygen dash l.</span></div>
+                <div class="cue-row" data-cue-start="135.792" data-cue-end="140.507"><button type="button" class="cue-jump" aria-label="Seek video to 02:15">02:15</button><span>Only the dot pub file is shared with GitHub or your Ubuntu workstation; the</span></div>
+                <div class="cue-row" data-cue-start="140.507" data-cue-end="144.720"><button type="button" class="cue-jump" aria-label="Seek video to 02:20">02:20</button><span>matching private key stays safely inside your local dot ssh folder.</span></div>
+                <div class="cue-row" data-cue-start="145.083" data-cue-end="149.562"><button type="button" class="cue-jump" aria-label="Seek video to 02:25">02:25</button><span>Saving a file in your editor only writes bytes to disk; Git waits for you to group</span></div>
+                <div class="cue-row" data-cue-start="149.562" data-cue-end="153.003"><button type="button" class="cue-jump" aria-label="Seek video to 02:29">02:29</button><span>finished edits into an intentional, clearly labeled checkpoint.</span></div>
+                <div class="cue-row" data-cue-start="153.542" data-cue-end="157.991"><button type="button" class="cue-jump" aria-label="Seek video to 02:33">02:33</button><span>Picture git add as placing finished files onto a packing table, git commit as</span></div>
+                <div class="cue-row" data-cue-start="157.991" data-cue-end="161.054"><button type="button" class="cue-jump" aria-label="Seek video to 02:37">02:37</button><span>sealing the box, and git push or pull as shipping it.</span></div>
+                <div class="cue-row" data-cue-start="161.542" data-cue-end="166.045"><button type="button" class="cue-jump" aria-label="Seek video to 02:41">02:41</button><span>Let us append one task line to checklist.md inside practice-repo and</span></div>
+                <div class="cue-row" data-cue-start="166.045" data-cue-end="170.086"><button type="button" class="cue-jump" aria-label="Seek video to 02:46">02:46</button><span>immediately run git status to see how Git notices the change.</span></div>
+                <div class="cue-row" data-cue-start="170.542" data-cue-end="175.377"><button type="button" class="cue-jump" aria-label="Seek video to 02:50">02:50</button><span>Git status reports modified checklist.md under Changes not staged for commit,</span></div>
+                <div class="cue-row" data-cue-start="175.377" data-cue-end="179.710"><button type="button" class="cue-jump" aria-label="Seek video to 02:55">02:55</button><span>telling us plainly that nothing is packed into the next snapshot yet.</span></div>
+                <div class="cue-row" data-cue-start="180.208" data-cue-end="185.717"><button type="button" class="cue-jump" aria-label="Seek video to 03:00">03:00</button><span>Next, let us stage checklist.md onto the packing table with git add checklist.md</span></div>
+                <div class="cue-row" data-cue-start="185.717" data-cue-end="187.576"><button type="button" class="cue-jump" aria-label="Seek video to 03:05">03:05</button><span>and check git status again.</span></div>
+                <div class="cue-row" data-cue-start="188.042" data-cue-end="192.243"><button type="button" class="cue-jump" aria-label="Seek video to 03:08">03:08</button><span>It moves neatly under Changes to be committed, and Git even reminds you of git</span></div>
+                <div class="cue-row" data-cue-start="192.243" data-cue-end="194.882"><button type="button" class="cue-jump" aria-label="Seek video to 03:12">03:12</button><span>restore dash-dash staged if you change your mind.</span></div>
+                <div class="cue-row" data-cue-start="195.375" data-cue-end="200.204"><button type="button" class="cue-jump" aria-label="Seek video to 03:15">03:15</button><span>Now let us seal that snapshot locally by running git commit dash m with a clear</span></div>
+                <div class="cue-row" data-cue-start="200.204" data-cue-end="203.199"><button type="button" class="cue-jump" aria-label="Seek video to 03:20">03:20</button><span>description: Add weekly review item to checklist.</span></div>
+                <div class="cue-row" data-cue-start="203.708" data-cue-end="208.253"><button type="button" class="cue-jump" aria-label="Seek video to 03:23">03:23</button><span>Finally, let us push our new commit to origin main, run git pull origin main to</span></div>
+                <div class="cue-row" data-cue-start="208.253" data-cue-end="211.244"><button type="button" class="cue-jump" aria-label="Seek video to 03:28">03:28</button><span>check for updates, and view the latest four commits.</span></div>
+                <div class="cue-row" data-cue-start="211.708" data-cue-end="216.516"><button type="button" class="cue-jump" aria-label="Seek video to 03:31">03:31</button><span>Push updates our bare practice remote cleanly, pull confirms Already up to date,</span></div>
+                <div class="cue-row" data-cue-start="216.516" data-cue-end="219.460"><button type="button" class="cue-jump" aria-label="Seek video to 03:36">03:36</button><span>and git log shows our new commit hash at the top.</span></div>
+                <div class="cue-row" data-cue-start="219.792" data-cue-end="224.298"><button type="button" class="cue-jump" aria-label="Seek video to 03:39">03:39</button><span>Testing an experimental page change directly on main puts your working version</span></div>
+                <div class="cue-row" data-cue-start="224.298" data-cue-end="227.880"><button type="button" class="cue-jump" aria-label="Seek video to 03:44">03:44</button><span>at risk. You want a parallel side lane and a calm undo button.</span></div>
+                <div class="cue-row" data-cue-start="228.417" data-cue-end="233.491"><button type="button" class="cue-jump" aria-label="Seek video to 03:48">03:48</button><span>Branches isolate work cleanly, git diff inspects exact line changes, git restore</span></div>
+                <div class="cue-row" data-cue-start="233.491" data-cue-end="238.565"><button type="button" class="cue-jump" aria-label="Seek video to 03:53">03:53</button><span>discards unsaved edits, and git revert creates a new undo commit without erasing</span></div>
+                <div class="cue-row" data-cue-start="238.565" data-cue-end="239.073"><button type="button" class="cue-jump" aria-label="Seek video to 03:58">03:58</button><span>history.</span></div>
+                <div class="cue-row" data-cue-start="239.583" data-cue-end="244.177"><button type="button" class="cue-jump" aria-label="Seek video to 03:59">03:59</button><span>Let us create and enter a brand-new branch named feature slash footer-update in one</span></div>
+                <div class="cue-row" data-cue-start="244.177" data-cue-end="245.727"><button type="button" class="cue-jump" aria-label="Seek video to 04:04">04:04</button><span>move with git switch dash c.</span></div>
+                <div class="cue-row" data-cue-start="246.208" data-cue-end="250.871"><button type="button" class="cue-jump" aria-label="Seek video to 04:06">04:06</button><span>Now let us append a footer tag to site slash index.html and run git diff to</span></div>
+                <div class="cue-row" data-cue-start="250.871" data-cue-end="254.104"><button type="button" class="cue-jump" aria-label="Seek video to 04:10">04:10</button><span>inspect the exact line difference before committing.</span></div>
+                <div class="cue-row" data-cue-start="254.542" data-cue-end="258.916"><button type="button" class="cue-jump" aria-label="Seek video to 04:14">04:14</button><span>Git diff highlights the single plus line for our new footer element, letting you</span></div>
+                <div class="cue-row" data-cue-start="258.916" data-cue-end="261.814"><button type="button" class="cue-jump" aria-label="Seek video to 04:18">04:18</button><span>review every edit before it enters permanent history.</span></div>
+                <div class="cue-row" data-cue-start="262.333" data-cue-end="266.668"><button type="button" class="cue-jump" aria-label="Seek video to 04:22">04:22</button><span>Let us commit that footer update on the branch, switch back to main, and merge</span></div>
+                <div class="cue-row" data-cue-start="266.668" data-cue-end="268.669"><button type="button" class="cue-jump" aria-label="Seek video to 04:26">04:26</button><span>feature slash footer-update cleanly.</span></div>
+                <div class="cue-row" data-cue-start="269.167" data-cue-end="273.362"><button type="button" class="cue-jump" aria-label="Seek video to 04:29">04:29</button><span>Suppose we decide to roll back that footer. Running git revert dash-dash</span></div>
+                <div class="cue-row" data-cue-start="273.362" data-cue-end="277.615"><button type="button" class="cue-jump" aria-label="Seek video to 04:33">04:33</button><span>no-edit HEAD records a clean Revert commit while preserving full history.</span></div>
+                <div class="cue-row" data-cue-start="278.125" data-cue-end="283.418"><button type="button" class="cue-jump" aria-label="Seek video to 04:38">04:38</button><span>And for uncommitted edits, watch how git restore README.md immediately reverses our</span></div>
+                <div class="cue-row" data-cue-start="283.418" data-cue-end="287.053"><button type="button" class="cue-jump" aria-label="Seek video to 04:43">04:43</button><span>scratch line, leaving git status dash s completely clean.</span></div>
+                <div class="cue-row" data-cue-start="287.417" data-cue-end="292.833"><button type="button" class="cue-jump" aria-label="Seek video to 04:47">04:47</button><span>Once your static website files live in a repository, hosting them publicly should</span></div>
+                <div class="cue-row" data-cue-start="292.833" data-cue-end="298.049"><button type="button" class="cue-jump" aria-label="Seek video to 04:52">04:52</button><span>not require configuring servers. GitHub Pages turns pushed commits into HTTPS.</span></div>
+                <div class="cue-row" data-cue-start="298.583" data-cue-end="303.952"><button type="button" class="cue-jump" aria-label="Seek video to 04:58">04:58</button><span>Right from your terminal, gh lets you list repositories, inspect default branches,</span></div>
+                <div class="cue-row" data-cue-start="303.952" data-cue-end="308.207"><button type="button" class="cue-jump" aria-label="Seek video to 05:03">05:03</button><span>query the GitHub Pages API status, and watch build runs complete.</span></div>
+                <div class="cue-row" data-cue-start="308.708" data-cue-end="313.492"><button type="button" class="cue-jump" aria-label="Seek video to 05:08">05:08</button><span>First inside practice-repo, let us copy about.html and styles.css from</span></div>
+                <div class="cue-row" data-cue-start="313.492" data-cue-end="319.028"><button type="button" class="cue-jump" aria-label="Seek video to 05:13">05:13</button><span>site-preview into site slash and run git status dash s to confirm they are staged</span></div>
+                <div class="cue-row" data-cue-start="319.028" data-cue-end="319.916"><button type="button" class="cue-jump" aria-label="Seek video to 05:19">05:19</button><span>for tracking.</span></div>
+                <div class="cue-row" data-cue-start="320.417" data-cue-end="325.324"><button type="button" class="cue-jump" aria-label="Seek video to 05:20">05:20</button><span>Next, let us run a read-only gh repo list dash-dash limit two to see our real</span></div>
+                <div class="cue-row" data-cue-start="325.324" data-cue-end="328.001"><button type="button" class="cue-jump" aria-label="Seek video to 05:25">05:25</button><span>repositories directly inside the terminal.</span></div>
+                <div class="cue-row" data-cue-start="328.500" data-cue-end="334.218"><button type="button" class="cue-jump" aria-label="Seek video to 05:28">05:28</button><span>Now let us combine gh repo view with gh api querying the live pages endpoint to</span></div>
+                <div class="cue-row" data-cue-start="334.218" data-cue-end="337.764"><button type="button" class="cue-jump" aria-label="Seek video to 05:34">05:34</button><span>inspect branch, URL, and deployment build status.</span></div>
+                <div class="cue-row" data-cue-start="338.208" data-cue-end="343.129"><button type="button" class="cue-jump" aria-label="Seek video to 05:38">05:38</button><span>GitHub replies with branch main, the live github.io HTTPS link, and status</span></div>
+                <div class="cue-row" data-cue-start="343.129" data-cue-end="347.784"><button type="button" class="cue-jump" aria-label="Seek video to 05:43">05:43</button><span>built—completing your end-to-end Git and GitHub command-line workflow.</span></div>
+                <div class="cue-row" data-cue-start="348.275" data-cue-end="354.262"><button type="button" class="cue-jump" aria-label="Seek video to 05:48">05:48</button><span>Your code history, branches, and GitHub Pages now live cleanly in the terminal.</span></div>
+                <div class="cue-row" data-cue-start="354.262" data-cue-end="357.975"><button type="button" class="cue-jump" aria-label="Seek video to 05:54">05:54</button><span>Next, Chapter Six unlocks Cloudflare and tunnels.</span></div>
+              </div>
+            </div>
+          </details>
+        </div>
+
+        <aside class="timeline-rail" aria-labelledby="timeline-heading">
+          <h2 id="timeline-heading" class="subsection-title">Interactive Section Breakdown</h2>
+          <p class="section-subtitle">Click a timestamp to seek the video, or copy any command directly.</p>
+
+          <ol class="segment-list" id="segment-list">
+            <li class="segment-item" data-start="0.0" data-end="10.0" data-title="Intro: Introduction">
+              <div class="segment-header">
+                <button type="button" class="segment-jump" data-start="0">
+                  <span class="segment-time">00:00</span>
+                  <span>Intro: Series Welcome</span>
+                </button>
+                <span class="os-badge os-badge--shared"><span class="ui-icon ui-icon--shared" aria-hidden="true"></span><span>Shared</span></span>
+              </div>
+              <p class="segment-desc">Move from manual file backups to clean Git checkpoints and GitHub workflows.</p>
+            </li>
+
+            <li class="segment-item" data-start="10.0" data-end="81.5" data-title="5.1 Local Version Tracking vs. GitHub">
+              <div class="segment-header">
+                <button type="button" class="segment-jump" data-start="10">
+                  <span class="segment-time">00:10</span>
+                  <span>5.1 Local Git vs. Remote GitHub</span>
+                </button>
+                <span class="os-badge os-badge--shared"><span class="ui-icon ui-icon--shared" aria-hidden="true"></span><span>Shared</span></span>
+              </div>
+              <p class="segment-desc">Inspect .git/, origin remotes, and commit history inside practice-repo.</p>
+              <div class="segment-cmds">
+                <div class="cmd-well"><code>git remote -v &amp;&amp; git log --oneline</code><button type="button" class="copy-btn" data-copy-text="git remote -v && git log --oneline" aria-label="Copy Section 5.1 git remote and log command"><span class="ui-icon ui-icon--copy" aria-hidden="true"></span><span data-copy-label>Copy</span></button></div>
+              </div>
+            </li>
+
+            <li class="segment-item" data-start="81.5" data-end="145.083" data-title="5.2 Clean Authentication">
+              <div class="segment-header">
+                <button type="button" class="segment-jump" data-start="82">
+                  <span class="segment-time">01:22</span>
+                  <span>5.2 Clean Authentication (gh auth &amp; SSH)</span>
+                </button>
+                <span class="os-badge os-badge--shared"><span class="ui-icon ui-icon--shared" aria-hidden="true"></span><span>Shared</span></span>
+              </div>
+              <p class="segment-desc">Check active GitHub CLI credentials and verify SSH key authentication without passwords.</p>
+              <div class="segment-cmds">
+                <div class="cmd-well"><code>gh auth status &amp;&amp; ssh -T git@github.com</code><button type="button" class="copy-btn" data-copy-text="gh auth status && ssh -T git@github.com" aria-label="Copy Section 5.2 GitHub auth check command"><span class="ui-icon ui-icon--copy" aria-hidden="true"></span><span data-copy-label>Copy</span></button></div>
+              </div>
+            </li>
+
+            <li class="segment-item" data-start="145.083" data-end="219.792" data-title="5.3 Everyday Status, Save, Push & Pull">
+              <div class="segment-header">
+                <button type="button" class="segment-jump" data-start="145">
+                  <span class="segment-time">02:25</span>
+                  <span>5.3 Status, Stage, Commit, Push &amp; Pull</span>
+                </button>
+                <span class="os-badge os-badge--shared"><span class="ui-icon ui-icon--shared" aria-hidden="true"></span><span>Shared</span></span>
+              </div>
+              <p class="segment-desc">Stage edits with git add, seal checkpoints with git commit, and sync via push/pull.</p>
+              <div class="segment-cmds">
+                <div class="cmd-well"><code>git status &amp;&amp; git add checklist.md &amp;&amp; git commit -m "Update checklist"</code><button type="button" class="copy-btn" data-copy-text='git status && git add checklist.md && git commit -m "Update checklist"' aria-label="Copy Section 5.3 git stage and commit command"><span class="ui-icon ui-icon--copy" aria-hidden="true"></span><span data-copy-label>Copy</span></button></div>
+              </div>
+            </li>
+
+            <li class="segment-item" data-start="219.792" data-end="287.417" data-title="5.4 Branches, Diffs & Safe Rollbacks">
+              <div class="segment-header">
+                <button type="button" class="segment-jump" data-start="220">
+                  <span class="segment-time">03:40</span>
+                  <span>5.4 Branches, Diffs &amp; Rollbacks (restore, revert)</span>
+                </button>
+                <span class="os-badge os-badge--shared"><span class="ui-icon ui-icon--shared" aria-hidden="true"></span><span>Shared</span></span>
+              </div>
+              <p class="segment-desc">Isolate changes on feature branches, review line diffs, and undo commits non-destructively.</p>
+              <div class="segment-cmds">
+                <div class="cmd-well"><code>git switch -c feature/footer-update &amp;&amp; git diff</code><button type="button" class="copy-btn" data-copy-text="git switch -c feature/footer-update && git diff" aria-label="Copy Section 5.4 git switch and diff command"><span class="ui-icon ui-icon--copy" aria-hidden="true"></span><span data-copy-label>Copy</span></button></div>
+              </div>
+            </li>
+
+            <li class="segment-item" data-start="287.417" data-end="348.125" data-title="5.5 Publishing & Checking GitHub Pages">
+              <div class="segment-header">
+                <button type="button" class="segment-jump" data-start="287">
+                  <span class="segment-time">04:47</span>
+                  <span>5.5 Publishing &amp; Checking GitHub Pages</span>
+                </button>
+                <span class="os-badge os-badge--shared"><span class="ui-icon ui-icon--shared" aria-hidden="true"></span><span>Shared</span></span>
+              </div>
+              <p class="segment-desc">Inspect Pages settings and workflow builds using gh api and gh run list.</p>
+              <div class="segment-cmds">
+                <div class="cmd-well"><code>gh run list &amp;&amp; gh api repos/{owner}/{repo}/pages</code><button type="button" class="copy-btn" data-copy-text="gh run list && gh api repos/{owner}/{repo}/pages" aria-label="Copy Section 5.5 GitHub Pages check command"><span class="ui-icon ui-icon--copy" aria-hidden="true"></span><span data-copy-label>Copy</span></button></div>
+              </div>
+            </li>
+          </ol>
+        </aside>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="why-heading">
+      <div class="container">
+        <div class="why-card">
+          <p class="section-eyebrow">Core Concept</p>
+          <h2 id="why-heading" class="section-title">Why It Matters</h2>
+
+          <div class="why-grid">
+            <div class="why-panel">
+              <h3>The Problem It Solves</h3>
+              <p>
+                Duplicating files as <code class="cmd-inline">report-final-v2.txt</code> hides what changed and creates conflicts across your Mac and Ubuntu machine. Git and <code class="cmd-inline">gh</code> replace manual copies with clean snapshots and effortless synchronization.
+              </p>
+            </div>
+            <div class="why-panel">
+              <h3>The Mental Model</h3>
+              <p>
+                <strong>Git</strong> is the local time-machine notebook inside <code class="cmd-inline">.git/</code>; <strong>GitHub</strong> is the remote cloud shelf (<code class="cmd-inline">origin</code>). Staging (<code class="cmd-inline">git add</code>) places items on a packing table, and <code class="cmd-inline">git commit</code> seals the labeled box.
+              </p>
+            </div>
+          </div>
+
+          <section class="accordion" aria-label="Git safety and rollback notes">
+            <details class="disclosure">
+              <summary>Safe offline lab remote: .remotes/practice-repo.git</summary>
+              <div class="disclosure-body">
+                Inside <code class="cmd-inline">cli-lab-sandbox/practice-repo/</code>, <code class="cmd-inline">origin</code> points to a local bare repository at <code class="cmd-inline">../.remotes/practice-repo.git</code>. You can practice <code class="cmd-inline">git push</code>, <code class="cmd-inline">git pull</code>, branching, and reverts 100% offline.
+              </div>
+            </details>
+            <details class="disclosure">
+              <summary>Non-destructive undo: git restore vs. git revert</summary>
+              <div class="disclosure-body">
+                Use <code class="cmd-inline">git restore &lt;file&gt;</code> to discard uncommitted scratch edits in a file, and <code class="cmd-inline">git revert &lt;commit&gt;</code> to create a clean new undo commit on history rather than rewriting shared commits with <code class="cmd-inline">reset --hard</code>.
+              </div>
+            </details>
+          </section>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="ref-table-heading">
+      <div class="container">
+        <div class="section-header">
+          <p class="section-eyebrow">Side-by-Side Reference</p>
+          <h2 id="ref-table-heading" class="section-title">Chapter 5 Commands: macOS vs. Ubuntu</h2>
+          <p class="section-subtitle">Git and GitHub CLI workflows share identical syntax across both platforms.</p>
+        </div>
+
+        <div tabindex="0" role="region" aria-labelledby="ref-table-heading" class="table-wrapper">
+          <table class="cmd-table cmd-table--chapter">
+            <caption>Chapter 5 Git and GitHub CLI commands compared across macOS and Ubuntu</caption>
+            <thead>
+              <tr>
+                <th scope="col">What You Want to Do</th>
+                <th scope="col">Scope</th>
+                <th scope="col">macOS</th>
+                <th scope="col">Ubuntu</th>
+                <th scope="col">Notes &amp; Safety</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th scope="row">Inspect local history &amp; remote target</th>
+                <td><span class="os-badge os-badge--shared"><span class="ui-icon ui-icon--shared" aria-hidden="true"></span><span>Shared</span></span></td>
+                <td><div class="cmd-well"><code>git remote -v &amp;&amp; git log --oneline</code><button type="button" class="copy-btn" data-copy-text="git remote -v && git log --oneline" aria-label="Copy macOS git remote and log command"><span class="ui-icon ui-icon--copy" aria-hidden="true"></span><span data-copy-label>Copy</span></button></div></td>
+                <td><div class="cmd-well"><code>git remote -v &amp;&amp; git log --oneline</code><button type="button" class="copy-btn" data-copy-text="git remote -v && git log --oneline" aria-label="Copy Ubuntu git remote and log command"><span class="ui-icon ui-icon--copy" aria-hidden="true"></span><span data-copy-label>Copy</span></button></div></td>
+                <td>Read-only inspection of <code class="cmd-inline">origin</code> and recent commits.</td>
+              </tr>
+              <tr>
+                <th scope="row">Verify GitHub CLI auth &amp; SSH key</th>
+                <td><span class="os-badge os-badge--shared"><span class="ui-icon ui-icon--shared" aria-hidden="true"></span><span>Shared</span></span></td>
+                <td><div class="cmd-well"><code>gh auth status &amp;&amp; ssh -T git@github.com</code><button type="button" class="copy-btn" data-copy-text="gh auth status && ssh -T git@github.com" aria-label="Copy macOS gh auth command"><span class="ui-icon ui-icon--copy" aria-hidden="true"></span><span data-copy-label>Copy</span></button></div></td>
+                <td><div class="cmd-well"><code>gh auth status &amp;&amp; ssh -T git@github.com</code><button type="button" class="copy-btn" data-copy-text="gh auth status && ssh -T git@github.com" aria-label="Copy Ubuntu gh auth command"><span class="ui-icon ui-icon--copy" aria-hidden="true"></span><span data-copy-label>Copy</span></button></div></td>
+                <td>Install <code class="cmd-inline">gh</code> with <code class="cmd-inline">brew install gh</code> (Mac) or <code class="cmd-inline">sudo apt install gh</code> (Ubuntu).</td>
+              </tr>
+              <tr>
+                <th scope="row">Stage, commit &amp; push edits</th>
+                <td><span class="os-badge os-badge--shared"><span class="ui-icon ui-icon--shared" aria-hidden="true"></span><span>Shared</span></span></td>
+                <td><div class="cmd-well"><code>git status &amp;&amp; git add checklist.md &amp;&amp; git commit -m "Add item" &amp;&amp; git push origin main</code><button type="button" class="copy-btn" data-copy-text='git status && git add checklist.md && git commit -m "Add item" && git push origin main' aria-label="Copy macOS git save and push command"><span class="ui-icon ui-icon--copy" aria-hidden="true"></span><span data-copy-label>Copy</span></button></div></td>
+                <td><div class="cmd-well"><code>git status &amp;&amp; git add checklist.md &amp;&amp; git commit -m "Add item" &amp;&amp; git push origin main</code><button type="button" class="copy-btn" data-copy-text='git status && git add checklist.md && git commit -m "Add item" && git push origin main' aria-label="Copy Ubuntu git save and push command"><span class="ui-icon ui-icon--copy" aria-hidden="true"></span><span data-copy-label>Copy</span></button></div></td>
+                <td>Run <code class="cmd-inline">git pull origin main</code> when switching machines.</td>
+              </tr>
+              <tr>
+                <th scope="row">Branch, diff &amp; safely revert commit</th>
+                <td><span class="os-badge os-badge--shared"><span class="ui-icon ui-icon--shared" aria-hidden="true"></span><span>Shared</span></span></td>
+                <td><div class="cmd-well"><code>git switch -c feature/footer-update &amp;&amp; git diff &amp;&amp; git revert --no-edit HEAD</code><button type="button" class="copy-btn" data-copy-text="git switch -c feature/footer-update && git diff && git revert --no-edit HEAD" aria-label="Copy macOS git branch and revert command"><span class="ui-icon ui-icon--copy" aria-hidden="true"></span><span data-copy-label>Copy</span></button></div></td>
+                <td><div class="cmd-well"><code>git switch -c feature/footer-update &amp;&amp; git diff &amp;&amp; git revert --no-edit HEAD</code><button type="button" class="copy-btn" data-copy-text="git switch -c feature/footer-update && git diff && git revert --no-edit HEAD" aria-label="Copy Ubuntu git branch and revert command"><span class="ui-icon ui-icon--copy" aria-hidden="true"></span><span data-copy-label>Copy</span></button></div></td>
+                <td>Preserves full audit trail with zero lost commits.</td>
+              </tr>
+              <tr>
+                <th scope="row">Check GitHub Pages &amp; build runs</th>
+                <td><span class="os-badge os-badge--shared"><span class="ui-icon ui-icon--shared" aria-hidden="true"></span><span>Shared</span></span></td>
+                <td><div class="cmd-well"><code>gh run list &amp;&amp; gh api repos/{owner}/{repo}/pages</code><button type="button" class="copy-btn" data-copy-text="gh run list && gh api repos/{owner}/{repo}/pages" aria-label="Copy macOS GitHub Pages CLI check"><span class="ui-icon ui-icon--copy" aria-hidden="true"></span><span data-copy-label>Copy</span></button></div></td>
+                <td><div class="cmd-well"><code>gh run list &amp;&amp; gh api repos/{owner}/{repo}/pages</code><button type="button" class="copy-btn" data-copy-text="gh run list && gh api repos/{owner}/{repo}/pages" aria-label="Copy Ubuntu GitHub Pages CLI check"><span class="ui-icon ui-icon--copy" aria-hidden="true"></span><span data-copy-label>Copy</span></button></div></td>
+                <td>Confirm published site status with <code class="cmd-inline">curl -I &lt;url&gt;</code>.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <nav class="chapter-pager" aria-label="Chapter pagination">
+          <a class="pager-card" href="./chapter-04.html">
+            <span class="pager-kicker">Previous Chapter</span>
+            <strong>Chapter 4: Working Across Your Mac &amp; Ubuntu Workstation + System Control</strong>
+          </a>
+          <a class="pager-card" href="../index.html#chapters">
+            <span class="pager-kicker">Series Hub</span>
+            <strong>Return to Overview</strong>
+          </a>
+          <a class="pager-card" href="./chapter-06.html">
+            <span class="pager-kicker">Next Chapter</span>
+            <strong>Chapter 6: Interacting with Cloudflare from the CLI</strong>
+          </a>
+        </nav>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p>Command Craft &mdash; Chapter 5. All video, captions, styles, and scripts load locally.</p>
+      <p><a href="../index.html">Back to Series Overview</a> &bull; <a href="#main-content">Back to top</a></p>
+    </div>
+  </footer>
+
+  <div id="sr-live" class="visually-hidden" aria-live="polite" aria-atomic="true"></div>
+</body>
+</html>

@@ -1,0 +1,528 @@
+1
+00:00:00,150 --> 00:00:05,539
+Welcome to Chapter Three. Let us clarify
+the exact places where macOS and Ubuntu
+
+2
+00:00:05,539 --> 00:00:09,850
+differ—shells, packages, desktop tools,
+and background services.
+
+3
+00:00:10,000 --> 00:00:14,393
+Moving between a Mac and an Ubuntu
+workstation makes many people worry they
+
+4
+00:00:14,393 --> 00:00:17,848
+must memorize two unrelated command
+languages from scratch.
+
+5
+00:00:18,417 --> 00:00:23,528
+In practice, macOS defaults to zsh and
+Ubuntu defaults to bash—two closely
+
+6
+00:00:23,528 --> 00:00:28,778
+related dialects sharing the exact same
+daily navigation, search, and piping
+
+7
+00:00:28,778 --> 00:00:29,193
+verbs.
+
+8
+00:00:29,708 --> 00:00:33,746
+Let us ask both machines side by side
+which shell is active and check its
+
+9
+00:00:33,746 --> 00:00:35,516
+version using echo dollar SHELL.
+
+10
+00:00:35,958 --> 00:00:41,379
+Our Mac reports slash bin slash zsh five
+point nine, while our live Dell Ubuntu
+
+11
+00:00:41,379 --> 00:00:45,222
+workstation reports slash bin slash bash
+five point two.
+
+12
+00:00:45,792 --> 00:00:50,737
+Small differences appear mostly in long
+utility flags: macOS descends from BSD
+
+13
+00:00:50,737 --> 00:00:55,176
+tools, while Ubuntu ships GNU core
+utilities with double-dash options.
+
+14
+00:00:55,667 --> 00:01:01,784
+For example, enabling colorized listings
+uses ls dash capital G on macOS versus ls
+
+15
+00:01:01,784 --> 00:01:04,619
+dash-dash color equals auto on Ubuntu.
+
+16
+00:01:05,083 --> 00:01:10,033
+Both produce clean folder listings
+immediately; once you recognize that BSD
+
+17
+00:01:10,033 --> 00:01:14,323
+versus GNU flag split, switching between
+keyboards feels natural.
+
+18
+00:01:14,667 --> 00:01:19,606
+Setting an alias or variable in an open
+terminal works right away, yet the moment
+
+19
+00:01:19,606 --> 00:01:22,899
+you close that window and open a new one,
+it vanishes.
+
+20
+00:01:23,458 --> 00:01:29,297
+Commands typed interactively live only in
+memory. To keep settings across sessions,
+
+21
+00:01:29,297 --> 00:01:34,714
+zsh reads tilde slash dot zshrc, while
+bash reads dot bashrc and dot profile.
+
+22
+00:01:35,208 --> 00:01:39,869
+Let us view our safe sample profile
+snippet on the Mac while listing Ubuntu's
+
+23
+00:01:39,869 --> 00:01:43,560
+real startup files, dot bashrc and dot
+profile, on the right.
+
+24
+00:01:44,000 --> 00:01:49,300
+Inside our snippet we see export PATH,
+export LAB_GREETING, and two aliases,
+
+25
+00:01:49,300 --> 00:01:53,624
+while Ubuntu displays both dot bashrc and
+dot profile in home.
+
+26
+00:01:54,125 --> 00:01:58,925
+Instead of opening a new window after
+editing a profile, run source to apply it
+
+27
+00:01:58,925 --> 00:02:02,813
+immediately, while peeking at the bottom
+of Ubuntu's dot bashrc.
+
+28
+00:02:03,250 --> 00:02:07,787
+Sourcing the snippet activates
+LAB_GREETING in our Mac session right
+
+29
+00:02:07,787 --> 00:02:13,258
+away, and Ubuntu's dot bashrc shows real
+PATH and NO_PROXY exports saved by tools.
+
+30
+00:02:13,750 --> 00:02:18,771
+Let us verify the aliases loaded from our
+snippet on Mac alongside the default
+
+31
+00:02:18,771 --> 00:02:22,054
+aliases already defined inside Ubuntu's
+dot bashrc.
+
+32
+00:02:22,500 --> 00:02:28,354
+Mac confirms ll for ls dash l-a and gs for
+git status, while Ubuntu ships built-in
+
+33
+00:02:28,354 --> 00:02:30,924
+shortcuts like ll for ls dash a-l-F.
+
+34
+00:02:31,292 --> 00:02:35,405
+Seeing command not found right after
+installing software rarely means the
+
+35
+00:02:35,405 --> 00:02:40,026
+installation failed; almost always, the
+shell simply does not know which folder to
+
+36
+00:02:40,026 --> 00:02:40,364
+check.
+
+37
+00:02:40,917 --> 00:02:45,234
+PATH is an ordered list of folders
+separated by colons. Whenever you type a
+
+38
+00:02:45,234 --> 00:02:48,573
+command, the shell walks those drawers
+from left to right.
+
+39
+00:02:49,083 --> 00:02:54,375
+Let us replace colons with newlines using
+tr so we can read the first ten folders in
+
+40
+00:02:54,375 --> 00:02:56,643
+PATH side by side on Mac and Ubuntu.
+
+41
+00:02:57,083 --> 00:03:02,670
+Mac checks dot local slash bin first
+before slash usr slash local slash bin and
+
+42
+00:03:02,670 --> 00:03:08,256
+slash usr slash bin, while Apple Silicon
+Homebrew adds slash opt slash homebrew
+
+43
+00:03:08,256 --> 00:03:08,963
+slash bin.
+
+44
+00:03:09,458 --> 00:03:14,452
+To see which exact folder supplies a
+command, run which python3 and which git
+
+45
+00:03:14,452 --> 00:03:15,554
+on both machines.
+
+46
+00:03:16,000 --> 00:03:21,361
+Both machines resolve python3 and git
+cleanly in slash usr slash bin, confirming
+
+47
+00:03:21,361 --> 00:03:24,712
+PATH found each tool on the first matching
+drawer.
+
+48
+00:03:25,208 --> 00:03:30,637
+Other environment variables work the same
+way to pass settings safely. Let us load
+
+49
+00:03:30,637 --> 00:03:35,072
+our sandbox dot lab_env file and filter
+printenv for LAB variables.
+
+50
+00:03:35,542 --> 00:03:40,847
+Printenv lists LAB_NAME, LAB_PORT set to
+eighty-eight forty, LAB_MODE, and
+
+51
+00:03:40,847 --> 00:03:45,938
+LAB_VERSION, proving how clean
+configuration variables stay out of your
+
+52
+00:03:45,938 --> 00:03:46,870
+source files.
+
+53
+00:03:47,208 --> 00:03:51,931
+Hunting down installers in web browsers
+leaves updates scattered and manual. Both
+
+54
+00:03:51,931 --> 00:03:56,712
+macOS and Ubuntu solve this with a single
+trusted package manager in the terminal.
+
+55
+00:03:57,250 --> 00:04:02,773
+On macOS, Homebrew owns its own folder so
+you never type sudo with brew. On Ubuntu,
+
+56
+00:04:02,773 --> 00:04:07,498
+apt manages system-wide packages, so
+installs and updates require sudo.
+
+57
+00:04:08,000 --> 00:04:12,323
+Let us confirm each package manager is
+ready by running brew version on our Mac
+
+58
+00:04:12,323 --> 00:04:14,840
+beside apt version on our Dell Ubuntu
+machine.
+
+59
+00:04:15,292 --> 00:04:20,414
+Mac prints Homebrew seven point zero point
+twelve, while Ubuntu prints apt two point
+
+60
+00:04:20,414 --> 00:04:24,926
+eight point three. Searching catalogs
+requires zero elevated privileges on
+
+61
+00:04:24,926 --> 00:04:25,780
+either system.
+
+62
+00:04:26,292 --> 00:04:31,592
+Let us search safely for the JSON utility
+jq on both platforms using brew search on
+
+63
+00:04:31,592 --> 00:04:33,828
+Mac and apt-cache search on Ubuntu.
+
+64
+00:04:34,292 --> 00:04:39,221
+Both return jq immediately. When
+installing, Mac needs only brew install
+
+65
+00:04:39,221 --> 00:04:44,219
+jq, whereas Ubuntu uses the two-step
+rhythm sudo apt update then sudo apt
+
+66
+00:04:44,219 --> 00:04:44,972
+install jq.
+
+67
+00:04:45,458 --> 00:04:50,409
+Finally, let us inspect installed packages
+without changing anything, comparing brew
+
+68
+00:04:50,409 --> 00:04:54,770
+list dash-dash formula on Mac with apt
+list dash-dash installed on Ubuntu.
+
+69
+00:04:55,208 --> 00:05:00,348
+Mac lists community formulas like
+cloudflared and ffmpeg, while Ubuntu lists
+
+70
+00:05:00,348 --> 00:05:05,487
+system packages by architecture and
+suite—each clean, trackable, and easy to
+
+71
+00:05:05,487 --> 00:05:05,960
+update.
+
+72
+00:05:06,292 --> 00:05:10,913
+Using the terminal does not mean giving up
+Finder, Preview, or your Mac clipboard.
+
+73
+00:05:10,913 --> 00:05:15,028
+Often you want to jump straight from a
+folder path into a desktop window.
+
+74
+00:05:15,583 --> 00:05:21,055
+On macOS, open launches any folder, file,
+or web link just like double-clicking it.
+
+75
+00:05:21,055 --> 00:05:25,999
+Meanwhile, pbcopy and pbpaste connect
+pipes directly to your Mac clipboard.
+
+76
+00:05:26,500 --> 00:05:30,269
+Let us check where open lives and read its
+quick summary with which open
+
+77
+00:05:30,269 --> 00:05:31,420
+double-ampersand open.
+
+78
+00:05:31,875 --> 00:05:37,780
+Built into slash usr slash bin slash open,
+typing open dot pops the current directory
+
+79
+00:05:37,780 --> 00:05:41,739
+open in Finder, whereas Ubuntu desktop
+provides xdg-open.
+
+80
+00:05:42,250 --> 00:05:47,405
+Instead of dragging your mouse across
+forty lines of log output, pipe grep ERROR
+
+81
+00:05:47,405 --> 00:05:50,434
+logs slash studio-web.log straight into
+pbcopy.
+
+82
+00:05:50,917 --> 00:05:56,076
+Pbcopy finishes quietly, ready for Command
+V anywhere. To verify what sits on our Mac
+
+83
+00:05:56,076 --> 00:05:59,293
+clipboard right inside the shell, let us
+run pbpaste.
+
+84
+00:05:59,750 --> 00:06:04,887
+Pbpaste prints all three ERROR lines
+verbatim from the clipboard—zero missed
+
+85
+00:06:04,887 --> 00:06:10,092
+characters. On Ubuntu desktop, xclip or
+wl-copy gives you that same clipboard
+
+86
+00:06:10,092 --> 00:06:10,430
+pipe.
+
+87
+00:06:10,792 --> 00:06:15,741
+On an Ubuntu workstation or server,
+critical tools like SSH, tunnels, and web
+
+88
+00:06:15,741 --> 00:06:19,984
+apps need to start automatically at boot
+and recover if they stop.
+
+89
+00:06:20,542 --> 00:06:25,523
+Ubuntu supervises background tasks with
+systemd. You inspect or control services
+
+90
+00:06:25,523 --> 00:06:30,504
+with systemctl, and read their structured
+logbook with journalctl, whereas macOS
+
+91
+00:06:30,504 --> 00:06:31,438
+uses launchctl.
+
+92
+00:06:31,958 --> 00:06:36,969
+Before touching any live service, let us
+read our safe sandbox unit file at configs
+
+93
+00:06:36,969 --> 00:06:39,806
+slash studio-worker.service on the Ubuntu
+pane.
+
+94
+00:06:40,250 --> 00:06:45,309
+Look at its three clear sections: Unit
+names the job, Service sets ExecStart and
+
+95
+00:06:45,309 --> 00:06:48,914
+Restart equals always, and Install marks
+multi-user boot.
+
+96
+00:06:49,417 --> 00:06:54,113
+Now let us run a read-only check on the
+real SSH service on our Dell Ubuntu
+
+97
+00:06:54,113 --> 00:06:57,745
+workstation using systemctl status ssh
+dash-dash no-pager.
+
+98
+00:06:58,208 --> 00:07:03,748
+Systemctl reports active running, exact
+uptime, main process ID, memory footprint,
+
+99
+00:07:03,748 --> 00:07:07,328
+and even the latest log line in one
+readable summary.
+
+100
+00:07:07,833 --> 00:07:12,197
+To list all currently running services on
+Ubuntu without guessing names, filter
+
+101
+00:07:12,197 --> 00:07:15,345
+systemctl list-units with type service and
+state running.
+
+102
+00:07:15,792 --> 00:07:20,664
+It cleanly displays loaded active running
+units like cloudflared.service and
+
+103
+00:07:20,664 --> 00:07:25,728
+cron.service. Starting or restarting them
+uses sudo systemctl start or restart.
+
+104
+00:07:26,208 --> 00:07:31,126
+Finally, instead of hunting through slash
+var slash log for which file a service
+
+105
+00:07:31,126 --> 00:07:34,200
+writes to, run journalctl dash u ssh dash
+n eight.
+
+106
+00:07:34,667 --> 00:07:39,833
+Journalctl returns the exact eight newest
+SSH entries with timestamps and accepted
+
+107
+00:07:39,833 --> 00:07:44,243
+public-key logins, closing our comparison
+cleanly before Chapter Four.
+
+108
+00:07:44,733 --> 00:07:50,759
+Moving between macOS and Ubuntu now makes
+complete sense. Next, Chapter Four links
+
+109
+00:07:50,759 --> 00:07:54,433
+both machines together with remote system
+control.

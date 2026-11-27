@@ -1,0 +1,895 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="color-scheme" content="light dark">
+  <script>
+    try {
+      var savedTheme = localStorage.getItem("cli-tutorial-theme");
+      if (savedTheme === "light" || savedTheme === "dark") {
+        document.querySelector('meta[name="color-scheme"]').content = savedTheme;
+      }
+    } catch (e) {}
+  </script>
+  <title>Command Craft — macOS &amp; Ubuntu CLI Tutorial Series</title>
+  <link rel="stylesheet" href="./assets/css/styles.css">
+  <script defer src="./assets/data/series-data.js"></script>
+  <script defer src="./assets/js/app.js"></script>
+</head>
+<body>
+  <a href="#main-content" class="skip-link visually-hidden">Skip to main content</a>
+
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="./index.html">
+        <span class="crest" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect x="2" y="4" width="20" height="16" rx="3"/>
+            <polyline points="7 10 10 13 7 16"/>
+            <line x1="12" y1="16" x2="17" y2="16"/>
+          </svg>
+        </span>
+        <span>
+          <span class="brand-eyebrow">macOS &amp; Ubuntu Field Guide</span>
+          <span class="brand-name">Command Craft</span>
+        </span>
+      </a>
+
+      <div class="header-controls">
+        <nav class="site-nav" aria-label="Primary">
+          <button
+            class="menu-button"
+            type="button"
+            popovertarget="site-menu"
+            popovertargetaction="toggle"
+            aria-controls="site-menu"
+          >
+            <span class="ui-icon ui-icon--menu" aria-hidden="true"></span>
+            <span>Menu</span>
+          </button>
+
+          <ul id="site-menu" class="site-menu" popover="auto">
+            <li><a href="./index.html" aria-current="page">Overview</a></li>
+            <li class="nav-dropdown">
+              <button
+                class="dropdown-trigger"
+                type="button"
+                aria-expanded="false"
+                aria-controls="chapters-menu"
+                popovertarget="chapters-menu"
+              >
+                <span>Chapters</span>
+                <span class="ui-icon ui-icon--chevron" aria-hidden="true"></span>
+              </button>
+              <ul id="chapters-menu" class="dropdown-list">
+                <li><a href="./chapters/chapter-01.html"><span>01. Navigation &amp; Files</span><span class="nav-queue-tag">Ch 01</span></a></li>
+                <li><a href="./chapters/chapter-02.html"><span>02. Logs, Search &amp; Pipes</span><span class="nav-queue-tag">Ch 02</span></a></li>
+                <li><a href="./chapters/chapter-03.html"><span>03. macOS vs. Ubuntu</span><span class="nav-queue-tag">Ch 03</span></a></li>
+                <li><a href="./chapters/chapter-04.html"><span>04. SSH, rsync &amp; tmux</span><span class="nav-queue-tag">Ch 04</span></a></li>
+                <li><a href="./chapters/chapter-05.html"><span>05. GitHub from CLI</span><span class="nav-queue-tag">Ch 05</span></a></li>
+                <li><a href="./chapters/chapter-06.html"><span>06. Cloudflare from CLI</span><span class="nav-queue-tag">Ch 06</span></a></li>
+              </ul>
+            </li>
+            <li><a href="#quick-reference">Quick Reference</a></li>
+          </ul>
+        </nav>
+
+        <button id="theme-toggle" class="theme-toggle" type="button">
+          <span class="theme-opt-dark">
+            <span class="ui-icon ui-icon--moon" aria-hidden="true"></span>
+            <span>Dark <span class="visually-hidden">theme (switch from light)</span></span>
+          </span>
+          <span class="theme-opt-light">
+            <span class="ui-icon ui-icon--sun" aria-hidden="true"></span>
+            <span>Light <span class="visually-hidden">theme (switch from dark)</span></span>
+          </span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" aria-labelledby="main-content">
+      <div class="container hero-grid">
+        <div>
+          <p class="eyebrow-pill">6-Chapter Video Guide &bull; macOS &amp; Ubuntu</p>
+          <h1 id="main-content" tabindex="-1" class="hero-title">Command-Line Fluency for Mac and Ubuntu</h1>
+          <p class="hero-lead">
+            Build a steady mental model of how folders, commands, permissions, remote connections, GitHub, and Cloudflare work from the terminal—demonstrated calmly inside a safe sandbox across both macOS and Ubuntu.
+          </p>
+          <div class="hero-actions">
+            <a class="btn btn--primary" href="./chapters/chapter-01.html">
+              <span class="ui-icon ui-icon--play" aria-hidden="true"></span>
+              <span>Start Chapter 1</span>
+            </a>
+            <a class="btn btn--secondary" href="#quick-reference">Browse Command Index</a>
+          </div>
+
+          <dl class="hero-stats">
+            <div>
+              <dt>Format</dt>
+              <dd>6 Focused Chapters &bull; 1080p + Captions</dd>
+            </div>
+            <div>
+              <dt>Platforms</dt>
+              <dd>macOS &amp; Ubuntu Side-by-Side</dd>
+            </div>
+            <div class="progress-wrap">
+              <dt>Series Progress</dt>
+              <dd>
+                <div class="progress-row">
+                  <progress id="series-progress-bar" class="series-progress" value="0" max="6" aria-labelledby="series-progress-text"></progress>
+                  <span id="series-progress-text">0 of 6 chapters completed</span>
+                </div>
+                <button type="button" id="reset-progress-btn" class="btn btn--ghost">Reset progress</button>
+              </dd>
+            </div>
+          </dl>
+        </div>
+
+        <aside class="terminal-panel" aria-label="Example dual-platform sandbox session">
+          <div class="terminal-bar">
+            <span class="terminal-dots" aria-hidden="true"><span></span><span></span><span></span></span>
+            <span>cli-lab-sandbox &mdash; zsh / bash</span>
+          </div>
+          <div class="terminal-body">
+            <code class="term-line"><span class="term-prompt">$</span> pwd</code>
+            <code class="term-line term-out">/Users/vincemaguire/Downloads/Tutorials/cli-lab-sandbox</code>
+            <code class="term-line"><span class="term-prompt">$</span> ls -lah</code>
+            <code class="term-line term-out">-rw-r--r--  .lab_env   configs/   logs/   notes/   reports/</code>
+            <code class="term-line"><span class="term-prompt">$</span> grep -rn "8840" configs/ logs/</code>
+            <code class="term-line term-out">configs/app.conf:3:LISTEN_PORT=8840</code>
+            <code class="term-line term-out">configs/tunnel-config.yml:4:    service: http://127.0.0.1:8840</code>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="philosophy-heading">
+      <div class="container">
+        <div class="section-header">
+          <p class="section-eyebrow">Curriculum Design</p>
+          <h2 id="philosophy-heading" class="section-title">How This Series Teaches</h2>
+          <p class="section-subtitle">Clear plain-English explanations paired with repeatable terminal practice on real files.</p>
+        </div>
+
+        <div class="philosophy-grid">
+          <article class="info-card">
+            <span class="info-card-num">01 &bull; MENTAL MODELS</span>
+            <h3>Mental Models Before Memorization</h3>
+            <p>Every command starts with a plain-English explanation of the problem it solves and how the operating system organizes it.</p>
+          </article>
+          <article class="info-card">
+            <span class="info-card-num">02 &bull; DUAL PLATFORM</span>
+            <h3>macOS &amp; Ubuntu Side by Side</h3>
+            <p>Clearly separates universal Unix commands from platform-specific tools so switching between a Mac and an Ubuntu machine feels natural.</p>
+          </article>
+          <article class="info-card">
+            <span class="info-card-num">03 &bull; ZERO RISK</span>
+            <h3>Safe Sandbox Practice</h3>
+            <p>Every walkthrough runs inside an isolated practice folder (cli-lab-sandbox) with realistic files, logs, and a one-command reset script.</p>
+          </article>
+          <article class="info-card">
+            <span class="info-card-num">04 &bull; DIRECT ACCESS</span>
+            <h3>Unhurried Pace &amp; Direct Reference</h3>
+            <p>Watch full 1080p explanations with synced WebVTT captions, or jump straight to the exact timestamp and copyable command table.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="chapters" class="section" aria-labelledby="chapters-heading">
+      <div class="container">
+        <div class="section-header">
+          <p class="section-eyebrow">Complete 6-Part Arc</p>
+          <h2 id="chapters-heading" class="section-title">Series Chapters</h2>
+          <p class="section-subtitle">All 6 chapters are live at 1080p with synchronized English WebVTT captions, expandable transcripts, and side-by-side macOS vs. Ubuntu command tables.</p>
+        </div>
+
+        <div class="chapters-grid">
+          <!-- Chapter 1 -->
+          <article id="chapter-01" class="chapter-card chapter-card--live">
+            <figure class="chapter-poster">
+              <img
+                src="./chapters/media/ch01-poster.webp"
+                width="1920"
+                height="1080"
+                loading="lazy"
+                alt="Chapter 1 studio video preview covering terminal orientation, paths, and safe file management"
+              >
+              <div class="poster-overlays">
+                <span class="poster-pill poster-pill--live">Chapter 01</span>
+                <span class="poster-pill" data-chapter-runtime="01">11:09</span>
+              </div>
+            </figure>
+
+            <div class="chapter-card-body">
+              <div class="chapter-card-meta">
+                <span class="status-pill status-pill--live">
+                  <span class="ui-icon ui-icon--check" aria-hidden="true"></span>
+                  <span>Live &bull; 1080p</span>
+                </span>
+                <span class="os-badge os-badge--shared">
+                  <span class="ui-icon ui-icon--shared" aria-hidden="true"></span>
+                  <span>Shared</span>
+                </span>
+              </div>
+
+              <h3 class="chapter-card-title">
+                <a href="./chapters/chapter-01.html">Mental Model, Navigation &amp; Managing Files</a>
+              </h3>
+              <p class="chapter-card-summary">
+                Understand the terminal vs. shell, navigate folder trees with absolute and relative paths, reveal hidden dotfiles, manage files safely, and master Tab completion.
+              </p>
+
+              <div class="chapter-completion-row">
+                <span>Progress</span>
+                <span class="status-pill" data-chapter-progress="01">Not started</span>
+              </div>
+
+              <details class="disclosure">
+                <summary>Quick-jump syllabus (10 segments)</summary>
+                <div class="disclosure-body">
+                  <ul class="syllabus-list">
+                    <li><a href="./chapters/chapter-01.html?t=0">Intro: Series Welcome &amp; Overview</a> <span class="syllabus-ts">00:00</span></li>
+                    <li><a href="./chapters/chapter-01.html?t=10">1.1 What the Terminal and the Shell Are</a> <span class="syllabus-ts">00:10</span></li>
+                    <li><a href="./chapters/chapter-01.html?t=73">1.2 The Folder Tree (pwd, ~, /)</a> <span class="syllabus-ts">01:13</span></li>
+                    <li><a href="./chapters/chapter-01.html?t=171">1.3 Absolute vs. Relative Paths (.., .)</a> <span class="syllabus-ts">02:51</span></li>
+                    <li><a href="./chapters/chapter-01.html?t=240">1.4 Listing Files &amp; Hidden Dotfiles (ls -la)</a> <span class="syllabus-ts">04:00</span></li>
+                    <li><a href="./chapters/chapter-01.html?t=320">1.5 Creating Folders &amp; Files (mkdir -p, touch)</a> <span class="syllabus-ts">05:20</span></li>
+                    <li><a href="./chapters/chapter-01.html?t=394">1.6 Copying, Moving &amp; Renaming (cp, mv)</a> <span class="syllabus-ts">06:34</span></li>
+                    <li><a href="./chapters/chapter-01.html?t=479">1.7 Safe Deletion &amp; Trash (rm, trash)</a> <span class="syllabus-ts">07:59</span></li>
+                    <li><a href="./chapters/chapter-01.html?t=575">1.8 Tab Completion, History &amp; Shortcuts</a> <span class="syllabus-ts">09:35</span></li>
+                    <li><a href="./chapters/chapter-01.html?t=659">Outro: Chapter Wrap-Up</a> <span class="syllabus-ts">10:59</span></li>
+                  </ul>
+                </div>
+              </details>
+
+              <div class="chapter-card-cta">
+                <a class="btn btn--primary" href="./chapters/chapter-01.html">Open Chapter 1</a>
+              </div>
+            </div>
+          </article>
+
+          <!-- Chapter 2 -->
+          <article id="chapter-02" class="chapter-card chapter-card--live">
+            <figure class="chapter-poster">
+              <img
+                src="./chapters/media/ch02-poster.webp"
+                width="1920"
+                height="1080"
+                loading="lazy"
+                alt="Chapter 2 studio video preview covering log inspection, file search, pipes, and permissions"
+              >
+              <div class="poster-overlays">
+                <span class="poster-pill poster-pill--live">Chapter 02</span>
+                <span class="poster-pill" data-chapter-runtime="02">10:22</span>
+              </div>
+            </figure>
+
+            <div class="chapter-card-body">
+              <div class="chapter-card-meta">
+                <span class="status-pill status-pill--live">
+                  <span class="ui-icon ui-icon--check" aria-hidden="true"></span>
+                  <span>Live &bull; 1080p</span>
+                </span>
+                <span class="os-badge os-badge--shared">
+                  <span class="ui-icon ui-icon--shared" aria-hidden="true"></span>
+                  <span>Shared</span>
+                </span>
+              </div>
+
+              <h3 class="chapter-card-title">
+                <a href="./chapters/chapter-02.html">Reading Files &amp; Logs, Searching, Chaining Tools &amp; Permissions</a>
+              </h3>
+              <p class="chapter-card-summary">
+                Inspect documents and live streaming logs, locate files and text with find and grep, chain tools with pipes and redirects, and understand chmod and sudo.
+              </p>
+
+              <div class="chapter-completion-row">
+                <span>Progress</span>
+                <span class="status-pill" data-chapter-progress="02">Not started</span>
+              </div>
+
+              <details class="disclosure">
+                <summary>Quick-jump syllabus (9 segments)</summary>
+                <div class="disclosure-body">
+                  <ul class="syllabus-list">
+                    <li><a href="./chapters/chapter-02.html?t=0">Intro: Series Welcome</a> <span class="syllabus-ts">00:00</span></li>
+                    <li><a href="./chapters/chapter-02.html?t=10">2.1 Reading Short &amp; Long Files (cat, less, head, tail)</a> <span class="syllabus-ts">00:10</span></li>
+                    <li><a href="./chapters/chapter-02.html?t=115">2.2 Watching Live Streaming Logs (tail -f)</a> <span class="syllabus-ts">01:55</span></li>
+                    <li><a href="./chapters/chapter-02.html?t=188">2.3 Finding Files by Name &amp; Wildcards (find, *, ?)</a> <span class="syllabus-ts">03:08</span></li>
+                    <li><a href="./chapters/chapter-02.html?t=269">2.4 Searching Text Inside Files (grep, grep -rn)</a> <span class="syllabus-ts">04:29</span></li>
+                    <li><a href="./chapters/chapter-02.html?t=356">2.5 Chaining Tools with Pipes (|) &amp; Output (&gt;, &gt;&gt;)</a> <span class="syllabus-ts">05:56</span></li>
+                    <li><a href="./chapters/chapter-02.html?t=439">2.6 Plain-English File Permissions &amp; chmod +x</a> <span class="syllabus-ts">07:19</span></li>
+                    <li><a href="./chapters/chapter-02.html?t=531">2.7 Administrator Privileges (sudo) &mdash; When and Why</a> <span class="syllabus-ts">08:51</span></li>
+                    <li><a href="./chapters/chapter-02.html?t=612">Outro: Chapter Wrap-Up</a> <span class="syllabus-ts">10:12</span></li>
+                  </ul>
+                </div>
+              </details>
+
+              <div class="chapter-card-cta">
+                <a class="btn btn--primary" href="./chapters/chapter-02.html">Open Chapter 2</a>
+              </div>
+            </div>
+          </article>
+
+          <!-- Chapter 3 -->
+          <article id="chapter-03" class="chapter-card chapter-card--live">
+            <figure class="chapter-poster">
+              <img
+                src="./chapters/media/ch03-poster.webp"
+                width="1920"
+                height="1080"
+                loading="lazy"
+                alt="Chapter 3 studio video preview comparing macOS zsh and Homebrew with Ubuntu bash, apt, and systemd"
+              >
+              <div class="poster-overlays">
+                <span class="poster-pill poster-pill--live">Chapter 03</span>
+                <span class="poster-pill" data-chapter-runtime="03">07:55</span>
+              </div>
+            </figure>
+
+            <div class="chapter-card-body">
+              <div class="chapter-card-meta">
+                <span class="status-pill status-pill--live">
+                  <span class="ui-icon ui-icon--check" aria-hidden="true"></span>
+                  <span>Live &bull; 1080p</span>
+                </span>
+                <span class="os-badge os-badge--compare">
+                  <span class="ui-icon ui-icon--compare" aria-hidden="true"></span>
+                  <span>Compare</span>
+                </span>
+              </div>
+
+              <h3 class="chapter-card-title">
+                <a href="./chapters/chapter-03.html">macOS vs. Ubuntu &mdash; Where They Actually Differ</a>
+              </h3>
+              <p class="chapter-card-summary">
+                Compare zsh vs. bash, startup profiles, PATH variables, Homebrew vs. apt package management, macOS open/pbcopy helpers, and Ubuntu systemd services.
+              </p>
+
+              <div class="chapter-completion-row">
+                <span>Progress</span>
+                <span class="status-pill" data-chapter-progress="03">Not started</span>
+              </div>
+
+              <details class="disclosure">
+                <summary>Quick-jump syllabus (8 segments)</summary>
+                <div class="disclosure-body">
+                  <ul class="syllabus-list">
+                    <li><a href="./chapters/chapter-03.html?t=0">Intro: Series Welcome</a> <span class="syllabus-ts">00:00</span></li>
+                    <li><a href="./chapters/chapter-03.html?t=10">3.1 Default Shells: zsh vs. bash</a> <span class="syllabus-ts">00:10</span></li>
+                    <li><a href="./chapters/chapter-03.html?t=75">3.2 Startup Profiles (~/.zshrc vs. ~/.bashrc)</a> <span class="syllabus-ts">01:15</span></li>
+                    <li><a href="./chapters/chapter-03.html?t=151">3.3 Environment Variables &amp; PATH (which, export)</a> <span class="syllabus-ts">02:31</span></li>
+                    <li><a href="./chapters/chapter-03.html?t=227">3.4 Installing Software: Homebrew vs. apt</a> <span class="syllabus-ts">03:47</span></li>
+                    <li><a href="./chapters/chapter-03.html?t=306">3.5 macOS Finder &amp; Clipboard (open, pbcopy, pbpaste)</a> <span class="syllabus-ts">05:06</span></li>
+                    <li><a href="./chapters/chapter-03.html?t=371">3.6 Ubuntu Services &amp; Logs (systemctl, journalctl)</a> <span class="syllabus-ts">06:11</span></li>
+                    <li><a href="./chapters/chapter-03.html?t=465">Outro: Chapter Wrap-Up</a> <span class="syllabus-ts">07:45</span></li>
+                  </ul>
+                </div>
+              </details>
+
+              <div class="chapter-card-cta">
+                <a class="btn btn--primary" href="./chapters/chapter-03.html">Open Chapter 3</a>
+              </div>
+            </div>
+          </article>
+
+          <!-- Chapter 4 -->
+          <article id="chapter-04" class="chapter-card chapter-card--live">
+            <figure class="chapter-poster">
+              <img
+                src="./chapters/media/ch04-poster.webp"
+                width="1920"
+                height="1080"
+                loading="lazy"
+                alt="Chapter 4 studio video preview covering SSH, rsync, tmux, GPU monitoring, process control, and ports"
+              >
+              <div class="poster-overlays">
+                <span class="poster-pill poster-pill--live">Chapter 04</span>
+                <span class="poster-pill" data-chapter-runtime="04">08:06</span>
+              </div>
+            </figure>
+
+            <div class="chapter-card-body">
+              <div class="chapter-card-meta">
+                <span class="status-pill status-pill--live">
+                  <span class="ui-icon ui-icon--check" aria-hidden="true"></span>
+                  <span>Live &bull; 1080p</span>
+                </span>
+                <span class="os-badge os-badge--compare">
+                  <span class="ui-icon ui-icon--compare" aria-hidden="true"></span>
+                  <span>Compare</span>
+                </span>
+              </div>
+
+              <h3 class="chapter-card-title">
+                <a href="./chapters/chapter-04.html">Working Across Your Mac &amp; Ubuntu Workstation + System Control</a>
+              </h3>
+              <p class="chapter-card-summary">
+                Log in remotely via SSH, sync folders with scp and rsync, keep jobs alive in tmux, check CPU/RAM/disk/NVIDIA GPU health, stop processes safely, and inspect ports.
+              </p>
+
+              <div class="chapter-completion-row">
+                <span>Progress</span>
+                <span class="status-pill" data-chapter-progress="04">Not started</span>
+              </div>
+
+              <details class="disclosure">
+                <summary>Quick-jump syllabus (8 segments)</summary>
+                <div class="disclosure-body">
+                  <ul class="syllabus-list">
+                    <li><a href="./chapters/chapter-04.html?t=0">Intro: Series Welcome</a> <span class="syllabus-ts">00:00</span></li>
+                    <li><a href="./chapters/chapter-04.html?t=10">4.1 Secure Remote Login with ssh &amp; Host Aliases</a> <span class="syllabus-ts">00:10</span></li>
+                    <li><a href="./chapters/chapter-04.html?t=92">4.2 Transferring Files Back &amp; Forth (scp &amp; rsync)</a> <span class="syllabus-ts">01:32</span></li>
+                    <li><a href="./chapters/chapter-04.html?t=173">4.3 Keeping Tasks Alive Across Disconnects (tmux)</a> <span class="syllabus-ts">02:53</span></li>
+                    <li><a href="./chapters/chapter-04.html?t=219">4.4 Monitoring CPU, RAM, Disk &amp; GPU (nvidia-smi)</a> <span class="syllabus-ts">03:39</span></li>
+                    <li><a href="./chapters/chapter-04.html?t=325">4.5 Finding &amp; Stopping Runaway Processes (ps, kill)</a> <span class="syllabus-ts">05:25</span></li>
+                    <li><a href="./chapters/chapter-04.html?t=405">4.6 Quick Network &amp; Port Checks (lsof, ss, curl)</a> <span class="syllabus-ts">06:45</span></li>
+                    <li><a href="./chapters/chapter-04.html?t=476">Outro: Chapter Wrap-Up</a> <span class="syllabus-ts">07:56</span></li>
+                  </ul>
+                </div>
+              </details>
+
+              <div class="chapter-card-cta">
+                <a class="btn btn--primary" href="./chapters/chapter-04.html">Open Chapter 4</a>
+              </div>
+            </div>
+          </article>
+
+          <!-- Chapter 5 -->
+          <article id="chapter-05" class="chapter-card chapter-card--live">
+            <figure class="chapter-poster">
+              <img
+                src="./chapters/media/ch05-poster.webp"
+                width="1920"
+                height="1080"
+                loading="lazy"
+                alt="Chapter 5 studio video preview covering Git version tracking, GitHub CLI authentication, branches, and Pages"
+              >
+              <div class="poster-overlays">
+                <span class="poster-pill poster-pill--live">Chapter 05</span>
+                <span class="poster-pill" data-chapter-runtime="05">05:58</span>
+              </div>
+            </figure>
+
+            <div class="chapter-card-body">
+              <div class="chapter-card-meta">
+                <span class="status-pill status-pill--live">
+                  <span class="ui-icon ui-icon--check" aria-hidden="true"></span>
+                  <span>Live &bull; 1080p</span>
+                </span>
+                <span class="os-badge os-badge--shared">
+                  <span class="ui-icon ui-icon--shared" aria-hidden="true"></span>
+                  <span>Shared</span>
+                </span>
+              </div>
+
+              <h3 class="chapter-card-title">
+                <a href="./chapters/chapter-05.html">Interacting with GitHub from the CLI</a>
+              </h3>
+              <p class="chapter-card-summary">
+                Separate local Git history from remote GitHub storage, authenticate cleanly with gh auth, practice status/add/commit/push/pull, use safe rollbacks, and verify GitHub Pages.
+              </p>
+
+              <div class="chapter-completion-row">
+                <span>Progress</span>
+                <span class="status-pill" data-chapter-progress="05">Not started</span>
+              </div>
+
+              <details class="disclosure">
+                <summary>Quick-jump syllabus (7 segments)</summary>
+                <div class="disclosure-body">
+                  <ul class="syllabus-list">
+                    <li><a href="./chapters/chapter-05.html?t=0">Intro: Series Welcome</a> <span class="syllabus-ts">00:00</span></li>
+                    <li><a href="./chapters/chapter-05.html?t=10">5.1 Local Version Tracking vs. GitHub Mental Model</a> <span class="syllabus-ts">00:10</span></li>
+                    <li><a href="./chapters/chapter-05.html?t=82">5.2 Clean Authentication (gh auth &amp; SSH Keys)</a> <span class="syllabus-ts">01:22</span></li>
+                    <li><a href="./chapters/chapter-05.html?t=145">5.3 Everyday Status, Save, Push &amp; Pull Workflow</a> <span class="syllabus-ts">02:25</span></li>
+                    <li><a href="./chapters/chapter-05.html?t=220">5.4 Branches, Diffs &amp; Safe Rollbacks (restore, revert)</a> <span class="syllabus-ts">03:40</span></li>
+                    <li><a href="./chapters/chapter-05.html?t=287">5.5 Publishing &amp; Checking GitHub Pages from the CLI</a> <span class="syllabus-ts">04:47</span></li>
+                    <li><a href="./chapters/chapter-05.html?t=348">Outro: Chapter Wrap-Up</a> <span class="syllabus-ts">05:48</span></li>
+                  </ul>
+                </div>
+              </details>
+
+              <div class="chapter-card-cta">
+                <a class="btn btn--primary" href="./chapters/chapter-05.html">Open Chapter 5</a>
+              </div>
+            </div>
+          </article>
+
+          <!-- Chapter 6 -->
+          <article id="chapter-06" class="chapter-card chapter-card--live">
+            <figure class="chapter-poster">
+              <img
+                src="./chapters/media/ch06-poster.webp"
+                width="1920"
+                height="1080"
+                loading="lazy"
+                alt="Chapter 6 studio video preview covering Cloudflare Tunnels, Wrangler deployments, edge logs, and DNS checks"
+              >
+              <div class="poster-overlays">
+                <span class="poster-pill poster-pill--live">Chapter 06</span>
+                <span class="poster-pill" data-chapter-runtime="06">05:18</span>
+              </div>
+            </figure>
+
+            <div class="chapter-card-body">
+              <div class="chapter-card-meta">
+                <span class="status-pill status-pill--live">
+                  <span class="ui-icon ui-icon--check" aria-hidden="true"></span>
+                  <span>Live &bull; 1080p</span>
+                </span>
+                <span class="os-badge os-badge--compare">
+                  <span class="ui-icon ui-icon--compare" aria-hidden="true"></span>
+                  <span>Compare</span>
+                </span>
+              </div>
+
+              <h3 class="chapter-card-title">
+                <a href="./chapters/chapter-06.html">Interacting with Cloudflare from the CLI</a>
+              </h3>
+              <p class="chapter-card-summary">
+                Connect local Mac and Ubuntu servers safely with cloudflared Tunnels, deploy static sites via Wrangler, tail live edge logs, and inspect DNS and cache headers.
+              </p>
+
+              <div class="chapter-completion-row">
+                <span>Progress</span>
+                <span class="status-pill" data-chapter-progress="06">Not started</span>
+              </div>
+
+              <details class="disclosure">
+                <summary>Quick-jump syllabus (7 segments)</summary>
+                <div class="disclosure-body">
+                  <ul class="syllabus-list">
+                    <li><a href="./chapters/chapter-06.html?t=0">Intro: Series Welcome</a> <span class="syllabus-ts">00:00</span></li>
+                    <li><a href="./chapters/chapter-06.html?t=10">6.1 DNS &amp; Edge Network Mental Model</a> <span class="syllabus-ts">00:10</span></li>
+                    <li><a href="./chapters/chapter-06.html?t=63">6.2 Connecting Local Servers Safely (cloudflared)</a> <span class="syllabus-ts">01:03</span></li>
+                    <li><a href="./chapters/chapter-06.html?t=136">6.3 Deploying Static Sites &amp; Edge Projects (wrangler)</a> <span class="syllabus-ts">02:16</span></li>
+                    <li><a href="./chapters/chapter-06.html?t=193">6.4 Checking Live Tunnel Health &amp; Edge Logs</a> <span class="syllabus-ts">03:13</span></li>
+                    <li><a href="./chapters/chapter-06.html?t=247">6.5 Basic DNS &amp; Cache Checks (dig, curl -I)</a> <span class="syllabus-ts">04:07</span></li>
+                    <li><a href="./chapters/chapter-06.html?t=308">Outro: Chapter Wrap-Up</a> <span class="syllabus-ts">05:08</span></li>
+                  </ul>
+                </div>
+              </details>
+
+              <div class="chapter-card-cta">
+                <a class="btn btn--primary" href="./chapters/chapter-06.html">Open Chapter 6</a>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="quick-reference" class="section" aria-labelledby="quickref-heading">
+      <div class="container">
+        <div class="section-header">
+          <p class="section-eyebrow">All 6 Chapters &bull; Searchable Index</p>
+          <h2 id="quickref-heading" class="section-title">macOS vs. Ubuntu Quick-Reference Index</h2>
+          <p class="section-subtitle">Search any task, filter by platform scope or chapter, and copy commands directly for either machine.</p>
+        </div>
+
+        <search>
+          <div class="filter-bar">
+            <div class="field-group">
+              <label class="field-label" for="cmd-search">Search commands or tasks</label>
+              <p id="cmd-search-hint" class="field-hint">Try keywords like dotfile, rsync, brew, systemctl, git, or tunnel.</p>
+              <input id="cmd-search" class="text-input" type="search" aria-describedby="cmd-search-hint" placeholder="Filter by command or plain-English task">
+            </div>
+
+            <div class="field-group">
+              <span class="field-label" id="os-filter-label">Operating system scope</span>
+              <div class="os-filter-group" role="group" aria-labelledby="os-filter-label">
+                <button type="button" class="filter-pill" data-os-filter="all" aria-pressed="true">All</button>
+                <button type="button" class="filter-pill" data-os-filter="shared" aria-pressed="false">
+                  <span class="ui-icon ui-icon--shared" aria-hidden="true"></span>
+                  <span>Shared</span>
+                </button>
+                <button type="button" class="filter-pill" data-os-filter="macos" aria-pressed="false">
+                  <span class="ui-icon ui-icon--macos" aria-hidden="true"></span>
+                  <span>macOS Only</span>
+                </button>
+                <button type="button" class="filter-pill" data-os-filter="ubuntu" aria-pressed="false">
+                  <span class="ui-icon ui-icon--ubuntu" aria-hidden="true"></span>
+                  <span>Ubuntu Only</span>
+                </button>
+                <button type="button" class="filter-pill" data-os-filter="compare" aria-pressed="false">
+                  <span class="ui-icon ui-icon--compare" aria-hidden="true"></span>
+                  <span>Side-by-Side</span>
+                </button>
+              </div>
+            </div>
+
+            <div class="field-group">
+              <label class="field-label" for="chapter-filter">Chapter</label>
+              <select id="chapter-filter" class="select-input">
+                <option value="all">All Chapters (1–6)</option>
+                <option value="1">Chapter 1: Navigation &amp; Files</option>
+                <option value="2">Chapter 2: Logs, Search &amp; Permissions</option>
+                <option value="3">Chapter 3: macOS vs. Ubuntu</option>
+                <option value="4">Chapter 4: SSH, rsync &amp; System Control</option>
+                <option value="5">Chapter 5: GitHub CLI</option>
+                <option value="6">Chapter 6: Cloudflare CLI</option>
+              </select>
+            </div>
+          </div>
+        </search>
+
+        <div class="results-summary">
+          <span id="quickref-count">Showing 32 of 32 commands</span>
+          <button type="button" class="btn btn--ghost" data-clear-filters>Reset filters</button>
+        </div>
+
+        <div id="quickref-empty" class="empty-state" hidden>
+          <p>No commands match your current search or filter selection.</p>
+          <button type="button" class="btn btn--secondary" data-clear-filters>Clear filters</button>
+        </div>
+
+        <div tabindex="0" role="region" aria-labelledby="quickref-heading" class="table-wrapper">
+          <table id="quickref-table" class="cmd-table cmd-table--quickref">
+            <caption>Complete macOS and Ubuntu CLI command reference across Chapters 1 through 6</caption>
+            <thead>
+              <tr>
+                <th scope="col">Task / Concept</th>
+                <th scope="col">OS Scope</th>
+                <th scope="col">macOS Command</th>
+                <th scope="col">Ubuntu Command</th>
+                <th scope="col">Chapter &amp; Notes</th>
+              </tr>
+            </thead>
+            <tbody>
+              <!-- Chapter 1 -->
+              <tr data-chapter="1" data-scope="shared">
+                <th scope="row">Print confirmation line and current time</th>
+                <td><span class="os-badge os-badge--shared"><span class="ui-icon ui-icon--shared" aria-hidden="true"></span><span>Shared</span></span></td>
+                <td><div class="cmd-well"><code>echo "Terminal window ready" &amp;&amp; date</code><button type="button" class="copy-btn" data-copy-text='echo "Terminal window ready" && date' aria-label="Copy macOS command for printing confirmation line"><span class="ui-icon ui-icon--copy" aria-hidden="true"></span><span data-copy-label>Copy</span></button></div></td>
+                <td><div class="cmd-well"><code>echo "Terminal window ready" &amp;&amp; date</code><button type="button" class="copy-btn" data-copy-text='echo "Terminal window ready" && date' aria-label="Copy Ubuntu command for printing confirmation line"><span class="ui-icon ui-icon--copy" aria-hidden="true"></span><span data-copy-label>Copy</span></button></div></td>
+                <td><a href="./chapters/chapter-01.html?t=10">Ch 1 &bull; 00:10</a> &mdash; Confirms the shell runs one line at a time.</td>
+              </tr>
+              <tr data-chapter="1" data-scope="compare">
+                <th scope="row">Show working folder &amp; jump to home (~)</th>
+                <td><span class="os-badge os-badge--compare"><span class="ui-icon ui-icon--compare" aria-hidden="true"></span><span>Compare</span></span></td>
+                <td><div class="cmd-well"><code>pwd &amp;&amp; cd ~ &amp;&amp; cd -</code><button type="button" class="copy-btn" data-copy-text="pwd && cd ~ && cd -" aria-label="Copy macOS command for showing folder and jumping home"><span class="ui-icon ui-icon--copy" aria-hidden="true"></span><span data-copy-label>Copy</span></button></div></td>
+                <td><div class="cmd-well"><code>pwd &amp;&amp; cd ~ &amp;&amp; cd -</code><button type="button" class="copy-btn" data-copy-text="pwd && cd ~ && cd -" aria-label="Copy Ubuntu command for showing folder and jumping home"><span class="ui-icon ui-icon--copy" aria-hidden="true"></span><span data-copy-label>Copy</span></button></div></td>
+                <td><a href="./chapters/chapter-01.html?t=73">Ch 1 &bull; 01:13</a> &mdash; Home is /Users/&lt;name&gt; on Mac vs. /home/&lt;name&gt; on Ubuntu.</td>
+              </tr>
+              <tr data-chapter="1" data-scope="shared">
+                <th scope="row">Move up parent folders via relative path</th>
+                <td><span class="os-badge os-badge--shared"><span class="ui-icon ui-icon--shared" aria-hidden="true"></span><span>Shared</span></span></td>
+                <td><div class="cmd-well"><code>cd ../../reports</code><button type="button" class="copy-btn" data-copy-text="cd ../../reports" aria-label="Copy macOS command for moving up parent folders"><span class="ui-icon ui-icon--copy" aria-hidden="true"></span><span data-copy-label>Copy</span></button></div></td>
+                <td><div class="cmd-well"><code>cd ../../reports</code><button type="button" class="copy-btn" data-copy-text="cd ../../reports" aria-label="Copy Ubuntu command for moving up parent folders"><span class="ui-icon ui-icon--copy" aria-hidden="true"></span><span data-copy-label>Copy</span></button></div></td>
+                <td><a href="./chapters/chapter-01.html?t=171">Ch 1 &bull; 02:51</a> &mdash; Each .. climbs one folder level toward root (/).</td>
+              </tr>
+              <tr data-chapter="1" data-scope="shared">
+                <th scope="row">List all files including hidden dotfiles</th>
+                <td><span class="os-badge os-badge--shared"><span class="ui-icon ui-icon--shared" aria-hidden="true"></span><span>Shared</span></span></td>
+                <td><div class="cmd-well"><code>ls -lah</code><button type="button" class="copy-btn" data-copy-text="ls -lah" aria-label="Copy macOS command for listing all files and dotfiles"><span class="ui-icon ui-icon--copy" aria-hidden="true"></span><span data-copy-label>Copy</span></button></div></td>
+                <td><div class="cmd-well"><code>ls -lah</code><button type="button" class="copy-btn" data-copy-text="ls -lah" aria-label="Copy Ubuntu command for listing all files and dotfiles"><span class="ui-icon ui-icon--copy" aria-hidden="true"></span><span data-copy-label>Copy</span></button></div></td>
+                <td><a href="./chapters/chapter-01.html?t=240">Ch 1 &bull; 04:00</a> &mdash; Reveals hidden dotfiles (.lab_env) and human-readable sizes.</td>
+              </tr>
+              <tr data-chapter="1" data-scope="shared">
+                <th scope="row">Create nested folders &amp; an empty file</th>
+                <td><span class="os-badge os-badge--shared"><span class="ui-icon ui-icon--shared" aria-hidden="true"></span><span>Shared</span></span></td>
+                <td><div class="cmd-well"><code>mkdir -p notes/archive-2026/q4 &amp;&amp; touch notes/archive-2026/q4/summary.txt</code><button type="button" class="copy-btn" data-copy-text="mkdir -p notes/archive-2026/q4 && touch notes/archive-2026/q4/summary.txt" aria-label="Copy macOS command for creating nested folders and file"><span class="ui-icon ui-icon--copy" aria-hidden="true"></span><span data-copy-label>Copy</span></button></div></td>
+                <td><div class="cmd-well"><code>mkdir -p notes/archive-2026/q4 &amp;&amp; touch notes/archive-2026/q4/summary.txt</code><button type="button" class="copy-btn" data-copy-text="mkdir -p notes/archive-2026/q4 && touch notes/archive-2026/q4/summary.txt" aria-label="Copy Ubuntu command for creating nested folders and file"><span class="ui-icon ui-icon--copy" aria-hidden="true"></span><span data-copy-label>Copy</span></button></div></td>
+                <td><a href="./chapters/chapter-01.html?t=320">Ch 1 &bull; 05:20</a> &mdash; -p builds missing parent folders cleanly.</td>
+              </tr>
+              <tr data-chapter="1" data-scope="shared">
+                <th scope="row">Copy, move, or rename files and folders</th>
+                <td><span class="os-badge os-badge--shared"><span class="ui-icon ui-icon--shared" aria-hidden="true"></span><span>Shared</span></span></td>
+                <td><div class="cmd-well"><code>cp -i src dest &amp;&amp; mv src dest</code><button type="button" class="copy-btn" data-copy-text="cp -i src dest && mv src dest" aria-label="Copy macOS command for copying and moving files"><span class="ui-icon ui-icon--copy" aria-hidden="true"></span><span data-copy-label>Copy</span></button></div></td>
+                <td><div class="cmd-well"><code>cp -i src dest &amp;&amp; mv src dest</code><button type="button" class="copy-btn" data-copy-text="cp -i src dest && mv src dest" aria-label="Copy Ubuntu command for copying and moving files"><span class="ui-icon ui-icon--copy" aria-hidden="true"></span><span data-copy-label>Copy</span></button></div></td>
+                <td><a href="./chapters/chapter-01.html?t=394">Ch 1 &bull; 06:34</a> &mdash; Use cp -r for folders; -i asks before overwriting.</td>
+              </tr>
+              <tr data-chapter="1" data-scope="compare">
+                <th scope="row">Safely confirm deletion or send to OS Trash</th>
+                <td><span class="os-badge os-badge--compare"><span class="ui-icon ui-icon--compare" aria-hidden="true"></span><span>Compare</span></span></td>
+                <td><div class="cmd-well"><code>rm -i file.txt   # or: trash file.txt</code><button type="button" class="copy-btn" data-copy-text="rm -i file.txt" aria-label="Copy macOS command for safe deletion"><span class="ui-icon ui-icon--copy" aria-hidden="true"></span><span data-copy-label>Copy</span></button></div></td>
+                <td><div class="cmd-well"><code>rm -i file.txt   # or: gio trash file.txt</code><button type="button" class="copy-btn" data-copy-text="gio trash file.txt" aria-label="Copy Ubuntu command for moving file to Trash"><span class="ui-icon ui-icon--copy" aria-hidden="true"></span><span data-copy-label>Copy</span></button></div></td>
+                <td><a href="./chapters/chapter-01.html?t=479">Ch 1 &bull; 07:59</a> &mdash; rm skips Trash permanently; rmdir removes empty folders only.</td>
+              </tr>
+              <tr data-chapter="1" data-scope="shared">
+                <th scope="row">Inspect recent commands &amp; reset sandbox</th>
+                <td><span class="os-badge os-badge--shared"><span class="ui-icon ui-icon--shared" aria-hidden="true"></span><span>Shared</span></span></td>
+                <td><div class="cmd-well"><code>history | tail -n 10</code><button type="button" class="copy-btn" data-copy-text="history | tail -n 10" aria-label="Copy macOS command for viewing command history"><span class="ui-icon ui-icon--copy" aria-hidden="true"></span><span data-copy-label>Copy</span></button></div></td>
+                <td><div class="cmd-well"><code>history | tail -n 10</code><button type="button" class="copy-btn" data-copy-text="history | tail -n 10" aria-label="Copy Ubuntu command for viewing command history"><span class="ui-icon ui-icon--copy" aria-hidden="true"></span><span data-copy-label>Copy</span></button></div></td>
+                <td><a href="./chapters/chapter-01.html?t=575">Ch 1 &bull; 09:35</a> &mdash; Pair with Tab completion and Ctrl+R reverse search.</td>
+              </tr>
+
+              <!-- Chapter 2 -->
+              <tr data-chapter="2" data-scope="shared">
+                <th scope="row">Inspect short configs, headers, or long logs</th>
+                <td><span class="os-badge os-badge--shared"><span class="ui-icon ui-icon--shared" aria-hidden="true"></span><span>Shared</span></span></td>
+                <td><div class="cmd-well"><code>head -n 5 reports/2026-q3-summary.csv &amp;&amp; less logs/studio-web.log</code><button type="button" class="copy-btn" data-copy-text="head -n 5 reports/2026-q3-summary.csv && less logs/studio-web.log" aria-label="Copy macOS command for inspecting files with head and less"><span class="ui-icon ui-icon--copy" aria-hidden="true"></span><span data-copy-label>Copy</span></button></div></td>
+                <td><div class="cmd-well"><code>head -n 5 reports/2026-q3-summary.csv &amp;&amp; less logs/studio-web.log</code><button type="button" class="copy-btn" data-copy-text="head -n 5 reports/2026-q3-summary.csv && less logs/studio-web.log" aria-label="Copy Ubuntu command for inspecting files with head and less"><span class="ui-icon ui-icon--copy" aria-hidden="true"></span><span data-copy-label>Copy</span></button></div></td>
+                <td><a href="./chapters/chapter-02.html?t=10">Ch 2 &bull; 00:10</a> &mdash; Inside less, press Space to page and q to quit.</td>
+              </tr>
+              <tr data-chapter="2" data-scope="shared">
+                <th scope="row">Follow live streaming logs in real time</th>
+                <td><span class="os-badge os-badge--shared"><span class="ui-icon ui-icon--shared" aria-hidden="true"></span><span>Shared</span></span></td>
+                <td><div class="cmd-well"><code>tail -f logs/live-events.log</code><button type="button" class="copy-btn" data-copy-text="tail -f logs/live-events.log" aria-label="Copy macOS command for following live logs"><span class="ui-icon ui-icon--copy" aria-hidden="true"></span><span data-copy-label>Copy</span></button></div></td>
+                <td><div class="cmd-well"><code>tail -f logs/live-events.log</code><button type="button" class="copy-btn" data-copy-text="tail -f logs/live-events.log" aria-label="Copy Ubuntu command for following live logs"><span class="ui-icon ui-icon--copy" aria-hidden="true"></span><span data-copy-label>Copy</span></button></div></td>
+                <td><a href="./chapters/chapter-02.html?t=115">Ch 2 &bull; 01:55</a> &mdash; Press Ctrl+C to stop watching cleanly.</td>
+              </tr>
+              <tr data-chapter="2" data-scope="shared">
+                <th scope="row">Find files recursively by name pattern</th>
+                <td><span class="os-badge os-badge--shared"><span class="ui-icon ui-icon--shared" aria-hidden="true"></span><span>Shared</span></span></td>
+                <td><div class="cmd-well"><code>find . -iname "*notes*"</code><button type="button" class="copy-btn" data-copy-text='find . -iname "*notes*"' aria-label="Copy macOS command for finding files by pattern"><span class="ui-icon ui-icon--copy" aria-hidden="true"></span><span data-copy-label>Copy</span></button></div></td>
+                <td><div class="cmd-well"><code>find . -iname "*notes*"</code><button type="button" class="copy-btn" data-copy-text='find . -iname "*notes*"' aria-label="Copy Ubuntu command for finding files by pattern"><span class="ui-icon ui-icon--copy" aria-hidden="true"></span><span data-copy-label>Copy</span></button></div></td>
+                <td><a href="./chapters/chapter-02.html?t=188">Ch 2 &bull; 03:08</a> &mdash; Quote wildcard patterns so find searches subfolders.</td>
+              </tr>
+              <tr data-chapter="2" data-scope="shared">
+                <th scope="row">Search text inside folders with line numbers</th>
+                <td><span class="os-badge os-badge--shared"><span class="ui-icon ui-icon--shared" aria-hidden="true"></span><span>Shared</span></span></td>
+                <td><div class="cmd-well"><code>grep -rni "8840" notes/ configs/ logs/</code><button type="button" class="copy-btn" data-copy-text='grep -rni "8840" notes/ configs/ logs/' aria-label="Copy macOS command for searching text inside files"><span class="ui-icon ui-icon--copy" aria-hidden="true"></span><span data-copy-label>Copy</span></button></div></td>
+                <td><div class="cmd-well"><code>grep -rni "8840" notes/ configs/ logs/</code><button type="button" class="copy-btn" data-copy-text='grep -rni "8840" notes/ configs/ logs/' aria-label="Copy Ubuntu command for searching text inside files"><span class="ui-icon ui-icon--copy" aria-hidden="true"></span><span data-copy-label>Copy</span></button></div></td>
+                <td><a href="./chapters/chapter-02.html?t=269">Ch 2 &bull; 04:29</a> &mdash; -r recursive, -n line numbers, -i case-insensitive.</td>
+              </tr>
+              <tr data-chapter="2" data-scope="shared">
+                <th scope="row">Pipe output through sort and save to file</th>
+                <td><span class="os-badge os-badge--shared"><span class="ui-icon ui-icon--shared" aria-hidden="true"></span><span>Shared</span></span></td>
+                <td><div class="cmd-well"><code>grep "ERROR" logs/studio-web.log | sort &gt; reports/errors-found.txt</code><button type="button" class="copy-btn" data-copy-text='grep "ERROR" logs/studio-web.log | sort > reports/errors-found.txt' aria-label="Copy macOS command for piping and saving output"><span class="ui-icon ui-icon--copy" aria-hidden="true"></span><span data-copy-label>Copy</span></button></div></td>
+                <td><div class="cmd-well"><code>grep "ERROR" logs/studio-web.log | sort &gt; reports/errors-found.txt</code><button type="button" class="copy-btn" data-copy-text='grep "ERROR" logs/studio-web.log | sort > reports/errors-found.txt' aria-label="Copy Ubuntu command for piping and saving output"><span class="ui-icon ui-icon--copy" aria-hidden="true"></span><span data-copy-label>Copy</span></button></div></td>
+                <td><a href="./chapters/chapter-02.html?t=356">Ch 2 &bull; 05:56</a> &mdash; &gt; creates/replaces file; &gt;&gt; appends cleanly.</td>
+              </tr>
+              <tr data-chapter="2" data-scope="shared">
+                <th scope="row">Make a script executable &amp; check identity</th>
+                <td><span class="os-badge os-badge--shared"><span class="ui-icon ui-icon--shared" aria-hidden="true"></span><span>Shared</span></span></td>
+                <td><div class="cmd-well"><code>chmod +x scripts/hello-check.sh &amp;&amp; whoami</code><button type="button" class="copy-btn" data-copy-text="chmod +x scripts/hello-check.sh && whoami" aria-label="Copy macOS command for chmod and identity check"><span class="ui-icon ui-icon--copy" aria-hidden="true"></span><span data-copy-label>Copy</span></button></div></td>
+                <td><div class="cmd-well"><code>chmod +x scripts/hello-check.sh &amp;&amp; whoami</code><button type="button" class="copy-btn" data-copy-text="chmod +x scripts/hello-check.sh && whoami" aria-label="Copy Ubuntu command for chmod and identity check"><span class="ui-icon ui-icon--copy" aria-hidden="true"></span><span data-copy-label>Copy</span></button></div></td>
+                <td><a href="./chapters/chapter-02.html?t=439">Ch 2 &bull; 07:19</a> &mdash; Reserve sudo strictly for system directories and apt.</td>
+              </tr>
+
+              <!-- Chapter 3 -->
+              <tr data-chapter="3" data-scope="compare">
+                <th scope="row">Check default shell &amp; colored ls flags</th>
+                <td><span class="os-badge os-badge--compare"><span class="ui-icon ui-icon--compare" aria-hidden="true"></span><span>Compare</span></span></td>
+                <td><div class="cmd-well"><code>echo $SHELL &amp;&amp; ls -G</code><button type="button" class="copy-btn" data-copy-text="echo $SHELL && ls -G" aria-label="Copy macOS command for shell and colored ls"><span class="ui-icon ui-icon--copy" aria-hidden="true"></span><span data-copy-label>Copy</span></button></div></td>
+                <td><div class="cmd-well"><code>echo $SHELL &amp;&amp; ls --color=auto</code><button type="button" class="copy-btn" data-copy-text="echo $SHELL && ls --color=auto" aria-label="Copy Ubuntu command for shell and colored ls"><span class="ui-icon ui-icon--copy" aria-hidden="true"></span><span data-copy-label>Copy</span></button></div></td>
+                <td><a href="./chapters/chapter-03.html?t=10">Ch 3 &bull; 00:10</a> &mdash; macOS uses zsh + BSD flags; Ubuntu uses bash + GNU flags.</td>
+              </tr>
+              <tr data-chapter="3" data-scope="compare">
+                <th scope="row">Reload shell startup profile</th>
+                <td><span class="os-badge os-badge--compare"><span class="ui-icon ui-icon--compare" aria-hidden="true"></span><span>Compare</span></span></td>
+                <td><div class="cmd-well"><code>source ~/.zshrc</code><button type="button" class="copy-btn" data-copy-text="source ~/.zshrc" aria-label="Copy macOS command for reloading zsh profile"><span class="ui-icon ui-icon--copy" aria-hidden="true"></span><span data-copy-label>Copy</span></button></div></td>
+                <td><div class="cmd-well"><code>source ~/.bashrc</code><button type="button" class="copy-btn" data-copy-text="source ~/.bashrc" aria-label="Copy Ubuntu command for reloading bash profile"><span class="ui-icon ui-icon--copy" aria-hidden="true"></span><span data-copy-label>Copy</span></button></div></td>
+                <td><a href="./chapters/chapter-03.html?t=75">Ch 3 &bull; 01:15</a> &mdash; Applies aliases and PATH updates without reopening tabs.</td>
+              </tr>
+              <tr data-chapter="3" data-scope="compare">
+                <th scope="row">Inspect PATH folders &amp; locate an executable</th>
+                <td><span class="os-badge os-badge--compare"><span class="ui-icon ui-icon--compare" aria-hidden="true"></span><span>Compare</span></span></td>
+                <td><div class="cmd-well"><code>echo "$PATH" | tr ':' '\n' &amp;&amp; which python3</code><button type="button" class="copy-btn" data-copy-text='echo "$PATH" | tr ":" "\n" && which python3' aria-label="Copy macOS command for inspecting PATH"><span class="ui-icon ui-icon--copy" aria-hidden="true"></span><span data-copy-label>Copy</span></button></div></td>
+                <td><div class="cmd-well"><code>echo "$PATH" | tr ':' '\n' &amp;&amp; which python3</code><button type="button" class="copy-btn" data-copy-text='echo "$PATH" | tr ":" "\n" && which python3' aria-label="Copy Ubuntu command for inspecting PATH"><span class="ui-icon ui-icon--copy" aria-hidden="true"></span><span data-copy-label>Copy</span></button></div></td>
+                <td><a href="./chapters/chapter-03.html?t=151">Ch 3 &bull; 02:31</a> &mdash; Apple Silicon Homebrew uses /opt/homebrew/bin; Ubuntu uses /usr/bin.</td>
+              </tr>
+              <tr data-chapter="3" data-scope="compare">
+                <th scope="row">Search &amp; install CLI packages</th>
+                <td><span class="os-badge os-badge--compare"><span class="ui-icon ui-icon--compare" aria-hidden="true"></span><span>Compare</span></span></td>
+                <td><div class="cmd-well"><code>brew search jq &amp;&amp; brew install jq</code><button type="button" class="copy-btn" data-copy-text="brew search jq && brew install jq" aria-label="Copy macOS command for installing packages via Homebrew"><span class="ui-icon ui-icon--copy" aria-hidden="true"></span><span data-copy-label>Copy</span></button></div></td>
+                <td><div class="cmd-well"><code>apt-cache search jq &amp;&amp; sudo apt update &amp;&amp; sudo apt install jq</code><button type="button" class="copy-btn" data-copy-text="apt-cache search jq && sudo apt update && sudo apt install jq" aria-label="Copy Ubuntu command for installing packages via apt"><span class="ui-icon ui-icon--copy" aria-hidden="true"></span><span data-copy-label>Copy</span></button></div></td>
+                <td><a href="./chapters/chapter-03.html?t=227">Ch 3 &bull; 03:47</a> &mdash; Never run brew with sudo; apt uses sudo for installs.</td>
+              </tr>
+              <tr data-chapter="3" data-scope="macos">
+                <th scope="row">Open Finder here &amp; copy output to clipboard</th>
+                <td><span class="os-badge os-badge--macos"><span class="ui-icon ui-icon--macos" aria-hidden="true"></span><span>macOS</span></span></td>
+                <td><div class="cmd-well"><code>open . &amp;&amp; grep "ERROR" logs/studio-web.log | pbcopy</code><button type="button" class="copy-btn" data-copy-text='open . && grep "ERROR" logs/studio-web.log | pbcopy' aria-label="Copy macOS command for Finder and pbcopy"><span class="ui-icon ui-icon--copy" aria-hidden="true"></span><span data-copy-label>Copy</span></button></div></td>
+                <td><div class="cmd-well"><code>xdg-open .   # clipboard via xclip or wl-copy</code><button type="button" class="copy-btn" data-copy-text="xdg-open ." aria-label="Copy Ubuntu desktop open command"><span class="ui-icon ui-icon--copy" aria-hidden="true"></span><span data-copy-label>Copy</span></button></div></td>
+                <td><a href="./chapters/chapter-03.html?t=306">Ch 3 &bull; 05:06</a> &mdash; open, pbcopy, and pbpaste are built into macOS.</td>
+              </tr>
+              <tr data-chapter="3" data-scope="ubuntu">
+                <th scope="row">Check background service &amp; recent journal logs</th>
+                <td><span class="os-badge os-badge--ubuntu"><span class="ui-icon ui-icon--ubuntu" aria-hidden="true"></span><span>Ubuntu</span></span></td>
+                <td><div class="cmd-well"><code>launchctl list | head -n 12</code><button type="button" class="copy-btn" data-copy-text="launchctl list | head -n 12" aria-label="Copy macOS launchd inspection command"><span class="ui-icon ui-icon--copy" aria-hidden="true"></span><span data-copy-label>Copy</span></button></div></td>
+                <td><div class="cmd-well"><code>systemctl status ssh &amp;&amp; journalctl -u ssh -n 10 --no-pager</code><button type="button" class="copy-btn" data-copy-text="systemctl status ssh && journalctl -u ssh -n 10 --no-pager" aria-label="Copy Ubuntu systemd status and journalctl command"><span class="ui-icon ui-icon--copy" aria-hidden="true"></span><span data-copy-label>Copy</span></button></div></td>
+                <td><a href="./chapters/chapter-03.html?t=371">Ch 3 &bull; 06:11</a> &mdash; systemd + journalctl manage persistent Ubuntu daemons.</td>
+              </tr>
+
+              <!-- Chapter 4 -->
+              <tr data-chapter="4" data-scope="shared">
+                <th scope="row">Open encrypted remote shell session</th>
+                <td><span class="os-badge os-badge--shared"><span class="ui-icon ui-icon--shared" aria-hidden="true"></span><span>Shared</span></span></td>
+                <td><div class="cmd-well"><code>ssh &lt;user&gt;@&lt;ubuntu-ip&gt;</code><button type="button" class="copy-btn" data-copy-text="ssh <user>@<ubuntu-ip>" aria-label="Copy macOS SSH login command"><span class="ui-icon ui-icon--copy" aria-hidden="true"></span><span data-copy-label>Copy</span></button></div></td>
+                <td><div class="cmd-well"><code>ssh &lt;user&gt;@&lt;remote-ip&gt;</code><button type="button" class="copy-btn" data-copy-text="ssh <user>@<remote-ip>" aria-label="Copy Ubuntu SSH login command"><span class="ui-icon ui-icon--copy" aria-hidden="true"></span><span data-copy-label>Copy</span></button></div></td>
+                <td><a href="./chapters/chapter-04.html?t=10">Ch 4 &bull; 00:10</a> &mdash; Add host aliases in ~/.ssh/config; type exit to disconnect.</td>
+              </tr>
+              <tr data-chapter="4" data-scope="shared">
+                <th scope="row">Preview and sync folders with rsync</th>
+                <td><span class="os-badge os-badge--shared"><span class="ui-icon ui-icon--shared" aria-hidden="true"></span><span>Shared</span></span></td>
+                <td><div class="cmd-well"><code>rsync -avz --dry-run site-preview/ &lt;host&gt;:~/Tutorials/cli-lab-sandbox/site-preview/</code><button type="button" class="copy-btn" data-copy-text="rsync -avz --dry-run site-preview/ <host>:~/Tutorials/cli-lab-sandbox/site-preview/" aria-label="Copy macOS rsync dry-run command"><span class="ui-icon ui-icon--copy" aria-hidden="true"></span><span data-copy-label>Copy</span></button></div></td>
+                <td><div class="cmd-well"><code>rsync -avz --dry-run site-preview/ &lt;host&gt;:~/Tutorials/cli-lab-sandbox/site-preview/</code><button type="button" class="copy-btn" data-copy-text="rsync -avz --dry-run site-preview/ <host>:~/Tutorials/cli-lab-sandbox/site-preview/" aria-label="Copy Ubuntu rsync dry-run command"><span class="ui-icon ui-icon--copy" aria-hidden="true"></span><span data-copy-label>Copy</span></button></div></td>
+                <td><a href="./chapters/chapter-04.html?t=92">Ch 4 &bull; 01:32</a> &mdash; Remove --dry-run after preview to transfer changed files only.</td>
+              </tr>
+              <tr data-chapter="4" data-scope="shared">
+                <th scope="row">Keep long-running jobs alive across disconnects</th>
+                <td><span class="os-badge os-badge--shared"><span class="ui-icon ui-icon--shared" aria-hidden="true"></span><span>Shared</span></span></td>
+                <td><div class="cmd-well"><code>tmux new -s lab-watch   # Ctrl+B then D to detach</code><button type="button" class="copy-btn" data-copy-text="tmux new -s lab-watch" aria-label="Copy macOS tmux session command"><span class="ui-icon ui-icon--copy" aria-hidden="true"></span><span data-copy-label>Copy</span></button></div></td>
+                <td><div class="cmd-well"><code>tmux new -s lab-watch   # tmux attach -t lab-watch</code><button type="button" class="copy-btn" data-copy-text="tmux attach -t lab-watch" aria-label="Copy Ubuntu tmux reattach command"><span class="ui-icon ui-icon--copy" aria-hidden="true"></span><span data-copy-label>Copy</span></button></div></td>
+                <td><a href="./chapters/chapter-04.html?t=173">Ch 4 &bull; 02:53</a> &mdash; Survives laptop sleep and Wi-Fi drops cleanly.</td>
+              </tr>
+              <tr data-chapter="4" data-scope="compare">
+                <th scope="row">Check disk space, RAM &amp; NVIDIA GPU</th>
+                <td><span class="os-badge os-badge--compare"><span class="ui-icon ui-icon--compare" aria-hidden="true"></span><span>Compare</span></span></td>
+                <td><div class="cmd-well"><code>df -h . &amp;&amp; du -sh * &amp;&amp; top -l 1 | head -n 10</code><button type="button" class="copy-btn" data-copy-text="df -h . && du -sh * && top -l 1 | head -n 10" aria-label="Copy macOS system monitoring command"><span class="ui-icon ui-icon--copy" aria-hidden="true"></span><span data-copy-label>Copy</span></button></div></td>
+                <td><div class="cmd-well"><code>df -h . &amp;&amp; du -sh * &amp;&amp; free -h &amp;&amp; nvidia-smi</code><button type="button" class="copy-btn" data-copy-text="df -h . && du -sh * && free -h && nvidia-smi" aria-label="Copy Ubuntu system and GPU monitoring command"><span class="ui-icon ui-icon--copy" aria-hidden="true"></span><span data-copy-label>Copy</span></button></div></td>
+                <td><a href="./chapters/chapter-04.html?t=219">Ch 4 &bull; 03:39</a> &mdash; free -h and nvidia-smi inspect Ubuntu RAM and VRAM.</td>
+              </tr>
+              <tr data-chapter="4" data-scope="shared">
+                <th scope="row">Find a process PID &amp; stop it politely</th>
+                <td><span class="os-badge os-badge--shared"><span class="ui-icon ui-icon--shared" aria-hidden="true"></span><span>Shared</span></span></td>
+                <td><div class="cmd-well"><code>pgrep -fl slow-worker &amp;&amp; kill &lt;PID&gt;</code><button type="button" class="copy-btn" data-copy-text="pgrep -fl slow-worker" aria-label="Copy macOS process lookup command"><span class="ui-icon ui-icon--copy" aria-hidden="true"></span><span data-copy-label>Copy</span></button></div></td>
+                <td><div class="cmd-well"><code>pgrep -fl slow-worker &amp;&amp; kill &lt;PID&gt;</code><button type="button" class="copy-btn" data-copy-text="pgrep -fl slow-worker" aria-label="Copy Ubuntu process lookup command"><span class="ui-icon ui-icon--copy" aria-hidden="true"></span><span data-copy-label>Copy</span></button></div></td>
+                <td><a href="./chapters/chapter-04.html?t=325">Ch 4 &bull; 05:25</a> &mdash; kill sends SIGTERM; save kill -9 for frozen processes.</td>
+              </tr>
+              <tr data-chapter="4" data-scope="compare">
+                <th scope="row">Inspect listening port &amp; test HTTP response</th>
+                <td><span class="os-badge os-badge--compare"><span class="ui-icon ui-icon--compare" aria-hidden="true"></span><span>Compare</span></span></td>
+                <td><div class="cmd-well"><code>lsof -i :8840 &amp;&amp; curl -I http://127.0.0.1:8840</code><button type="button" class="copy-btn" data-copy-text="lsof -i :8840 && curl -I http://127.0.0.1:8840" aria-label="Copy macOS port check command"><span class="ui-icon ui-icon--copy" aria-hidden="true"></span><span data-copy-label>Copy</span></button></div></td>
+                <td><div class="cmd-well"><code>ss -tulpn | grep 8840 &amp;&amp; curl -I http://127.0.0.1:8840</code><button type="button" class="copy-btn" data-copy-text="ss -tulpn | grep 8840 && curl -I http://127.0.0.1:8840" aria-label="Copy Ubuntu port check command"><span class="ui-icon ui-icon--copy" aria-hidden="true"></span><span data-copy-label>Copy</span></button></div></td>
+                <td><a href="./chapters/chapter-04.html?t=405">Ch 4 &bull; 06:45</a> &mdash; Identifies which program owns port 8840.</td>
+              </tr>
+
+              <!-- Chapter 5 -->
+              <tr data-chapter="5" data-scope="shared">
+                <th scope="row">Verify GitHub CLI auth &amp; SSH key handshake</th>
+                <td><span class="os-badge os-badge--shared"><span class="ui-icon ui-icon--shared" aria-hidden="true"></span><span>Shared</span></span></td>
+                <td><div class="cmd-well"><code>gh auth status &amp;&amp; ssh -T git@github.com</code><button type="button" class="copy-btn" data-copy-text="gh auth status && ssh -T git@github.com" aria-label="Copy macOS GitHub auth check command"><span class="ui-icon ui-icon--copy" aria-hidden="true"></span><span data-copy-label>Copy</span></button></div></td>
+                <td><div class="cmd-well"><code>gh auth status &amp;&amp; ssh -T git@github.com</code><button type="button" class="copy-btn" data-copy-text="gh auth status && ssh -T git@github.com" aria-label="Copy Ubuntu GitHub auth check command"><span class="ui-icon ui-icon--copy" aria-hidden="true"></span><span data-copy-label>Copy</span></button></div></td>
+                <td><a href="./chapters/chapter-05.html?t=82">Ch 5 &bull; 01:22</a> &mdash; Install gh via brew install gh or sudo apt install gh.</td>
+              </tr>
+              <tr data-chapter="5" data-scope="shared">
+                <th scope="row">Stage, commit, and push updates to origin</th>
+                <td><span class="os-badge os-badge--shared"><span class="ui-icon ui-icon--shared" aria-hidden="true"></span><span>Shared</span></span></td>
+                <td><div class="cmd-well"><code>git status &amp;&amp; git add checklist.md &amp;&amp; git commit -m "Update" &amp;&amp; git push origin main</code><button type="button" class="copy-btn" data-copy-text='git status && git add checklist.md && git commit -m "Update" && git push origin main' aria-label="Copy macOS git commit and push command"><span class="ui-icon ui-icon--copy" aria-hidden="true"></span><span data-copy-label>Copy</span></button></div></td>
+                <td><div class="cmd-well"><code>git status &amp;&amp; git add checklist.md &amp;&amp; git commit -m "Update" &amp;&amp; git push origin main</code><button type="button" class="copy-btn" data-copy-text='git status && git add checklist.md && git commit -m "Update" && git push origin main' aria-label="Copy Ubuntu git commit and push command"><span class="ui-icon ui-icon--copy" aria-hidden="true"></span><span data-copy-label>Copy</span></button></div></td>
+                <td><a href="./chapters/chapter-05.html?t=145">Ch 5 &bull; 02:25</a> &mdash; Run git pull origin main before working on the other machine.</td>
+              </tr>
+              <tr data-chapter="5" data-scope="shared">
+                <th scope="row">Branch, inspect diff, or revert safely</th>
+                <td><span class="os-badge os-badge--shared"><span class="ui-icon ui-icon--shared" aria-hidden="true"></span><span>Shared</span></span></td>
+                <td><div class="cmd-well"><code>git switch -c feature/footer-update &amp;&amp; git diff &amp;&amp; git revert --no-edit HEAD</code><button type="button" class="copy-btn" data-copy-text="git switch -c feature/footer-update && git diff && git revert --no-edit HEAD" aria-label="Copy macOS git branch and revert command"><span class="ui-icon ui-icon--copy" aria-hidden="true"></span><span data-copy-label>Copy</span></button></div></td>
+                <td><div class="cmd-well"><code>git switch -c feature/footer-update &amp;&amp; git diff &amp;&amp; git revert --no-edit HEAD</code><button type="button" class="copy-btn" data-copy-text="git switch -c feature/footer-update && git diff && git revert --no-edit HEAD" aria-label="Copy Ubuntu git branch and revert command"><span class="ui-icon ui-icon--copy" aria-hidden="true"></span><span data-copy-label>Copy</span></button></div></td>
+                <td><a href="./chapters/chapter-05.html?t=220">Ch 5 &bull; 03:40</a> &mdash; git revert adds a clean undo commit without losing history.</td>
+              </tr>
+
+              <!-- Chapter 6 -->
+              <tr data-chapter="6" data-scope="compare">
+                <th scope="row">Validate Cloudflare Tunnel ingress rules</th>
+                <td><span class="os-badge os-badge--compare"><span class="ui-icon ui-icon--compare" aria-hidden="true"></span><span>Compare</span></span></td>
+                <td><div class="cmd-well"><code>cloudflared tunnel ingress validate --config configs/tunnel-config.yml</code><button type="button" class="copy-btn" data-copy-text="cloudflared tunnel ingress validate --config configs/tunnel-config.yml" aria-label="Copy macOS cloudflared ingress validation command"><span class="ui-icon ui-icon--copy" aria-hidden="true"></span><span data-copy-label>Copy</span></button></div></td>
+                <td><div class="cmd-well"><code>cloudflared tunnel ingress validate --config configs/tunnel-config.yml &amp;&amp; systemctl status cloudflared</code><button type="button" class="copy-btn" data-copy-text="cloudflared tunnel ingress validate --config configs/tunnel-config.yml && systemctl status cloudflared" aria-label="Copy Ubuntu cloudflared validation and status command"><span class="ui-icon ui-icon--copy" aria-hidden="true"></span><span data-copy-label>Copy</span></button></div></td>
+                <td><a href="./chapters/chapter-06.html?t=63">Ch 6 &bull; 01:03</a> &mdash; End ingress lists with catch-all http_status:404.</td>
+              </tr>
+              <tr data-chapter="6" data-scope="shared">
+                <th scope="row">Deploy static site via Wrangler Pages</th>
+                <td><span class="os-badge os-badge--shared"><span class="ui-icon ui-icon--shared" aria-hidden="true"></span><span>Shared</span></span></td>
+                <td><div class="cmd-well"><code>npx wrangler pages deploy site-preview --project-name=harbor-studio-preview</code><button type="button" class="copy-btn" data-copy-text="npx wrangler pages deploy site-preview --project-name=harbor-studio-preview" aria-label="Copy macOS Wrangler deploy command"><span class="ui-icon ui-icon--copy" aria-hidden="true"></span><span data-copy-label>Copy</span></button></div></td>
+                <td><div class="cmd-well"><code>npx wrangler pages deploy site-preview --project-name=harbor-studio-preview</code><button type="button" class="copy-btn" data-copy-text="npx wrangler pages deploy site-preview --project-name=harbor-studio-preview" aria-label="Copy Ubuntu Wrangler deploy command"><span class="ui-icon ui-icon--copy" aria-hidden="true"></span><span data-copy-label>Copy</span></button></div></td>
+                <td><a href="./chapters/chapter-06.html?t=136">Ch 6 &bull; 02:16</a> &mdash; Verify login first using wrangler whoami.</td>
+              </tr>
+              <tr data-chapter="6" data-scope="shared">
+                <th scope="row">Check DNS records &amp; Cloudflare cache headers</th>
+                <td><span class="os-badge os-badge--shared"><span class="ui-icon ui-icon--shared" aria-hidden="true"></span><span>Shared</span></span></td>
+                <td><div class="cmd-well"><code>dig +short cloudflare.com &amp;&amp; curl -sI https://cloudflare.com | grep -iE "http/|server:|cf-cache-status:|cf-ray:"</code><button type="button" class="copy-btn" data-copy-text='dig +short cloudflare.com && curl -sI https://cloudflare.com | grep -iE "http/|server:|cf-cache-status:|cf-ray:"' aria-label="Copy macOS DNS and Cloudflare cache check command"><span class="ui-icon ui-icon--copy" aria-hidden="true"></span><span data-copy-label>Copy</span></button></div></td>
+                <td><div class="cmd-well"><code>dig +short cloudflare.com &amp;&amp; curl -sI https://cloudflare.com | grep -iE "http/|server:|cf-cache-status:|cf-ray:"</code><button type="button" class="copy-btn" data-copy-text='dig +short cloudflare.com && curl -sI https://cloudflare.com | grep -iE "http/|server:|cf-cache-status:|cf-ray:"' aria-label="Copy Ubuntu DNS and Cloudflare cache check command"><span class="ui-icon ui-icon--copy" aria-hidden="true"></span><span data-copy-label>Copy</span></button></div></td>
+                <td><a href="./chapters/chapter-06.html?t=247">Ch 6 &bull; 04:07</a> &mdash; Inspects cf-cache-status and cf-ray edge headers directly.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p>Command Craft &mdash; macOS &amp; Ubuntu CLI Tutorial Series. Zero external CDNs; 100% local assets.</p>
+      <p><a href="./chapters/chapter-01.html">Start Chapter 1</a> &bull; <a href="#main-content">Back to top</a></p>
+    </div>
+  </footer>
+
+  <div id="sr-live" class="visually-hidden" aria-live="polite" aria-atomic="true"></div>
+</body>
+</html>

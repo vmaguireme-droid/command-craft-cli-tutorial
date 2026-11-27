@@ -1,0 +1,691 @@
+1
+00:00:00,150 --> 00:00:05,909
+Welcome to Chapter Two. Now we inspect
+live logs, search inside files, chain
+
+2
+00:00:05,909 --> 00:00:09,850
+commands with pipes, and demystify file
+permissions.
+
+3
+00:00:10,000 --> 00:00:14,353
+Dumping a five-thousand-line log file
+straight onto your screen scrolls past in
+
+4
+00:00:14,353 --> 00:00:18,376
+a blur, leaving you scrolling endlessly
+just to read the first few lines.
+
+5
+00:00:18,750 --> 00:00:23,557
+Instead of one blunt tool, Unix gives you
+four focused readers: one for short
+
+6
+00:00:23,557 --> 00:00:27,678
+postcards, one scrollable book viewer, and
+two quick edge peekers.
+
+7
+00:00:28,208 --> 00:00:32,710
+Use cat for short configs, head for the
+top lines, tail for the newest bottom
+
+8
+00:00:32,710 --> 00:00:35,984
+lines, and less to scroll or search large
+files cleanly.
+
+9
+00:00:36,500 --> 00:00:40,783
+Let us start with cat on configs slash
+app.conf, a concise nine-line
+
+10
+00:00:40,783 --> 00:00:45,380
+configuration file inside our sandbox that
+fits easily inside one screen.
+
+11
+00:00:45,833 --> 00:00:51,378
+All nine lines appear immediately, showing
+APP_NAME set to HarborStudioPreview and
+
+12
+00:00:51,378 --> 00:00:56,585
+LISTEN_PORT set to eighty-eight forty,
+followed right away by a fresh prompt.
+
+13
+00:00:57,083 --> 00:01:02,057
+When inspecting a data spreadsheet, you
+often only need the column headers and a
+
+14
+00:01:02,057 --> 00:01:06,035
+few sample rows. Let us run head dash n
+five on our summary CSV.
+
+15
+00:01:06,500 --> 00:01:11,598
+Head prints the exact header line—month,
+channel, views, minutes_watched, and
+
+16
+00:01:11,598 --> 00:01:16,100
+status—plus the first four data rows
+without flooding your terminal.
+
+17
+00:01:16,583 --> 00:01:21,366
+Log files grow at the bottom, so the
+newest events always live at the end. Let
+
+18
+00:01:21,366 --> 00:01:24,983
+us check the last eight lines of
+studio-web.log using tail.
+
+19
+00:01:25,417 --> 00:01:29,421
+Tail immediately reveals the latest
+timestamps from fourteen twenty-five
+
+20
+00:01:29,421 --> 00:01:33,869
+through fourteen thirty-one, including an
+ERROR line about a missing intro-draft
+
+21
+00:01:33,869 --> 00:01:34,537
+video asset.
+
+22
+00:01:35,042 --> 00:01:39,728
+To read and search an entire log calmly,
+open it with less logs slash
+
+23
+00:01:39,728 --> 00:01:45,026
+studio-web.log, type slash ERROR to jump
+between matches, and press q to quit.
+
+24
+00:01:45,458 --> 00:01:50,242
+Inside less, every screenful pauses
+patiently until you tap Space or search,
+
+25
+00:01:50,242 --> 00:01:54,458
+and pressing q restores your clean prompt
+on both macOS and Ubuntu.
+
+26
+00:01:54,792 --> 00:01:59,490
+When a web server or background script is
+actively running, reading a static log
+
+27
+00:01:59,490 --> 00:02:03,072
+snapshot only shows what happened before
+you ran the command.
+
+28
+00:02:03,625 --> 00:02:08,447
+Adding dash f, short for follow, turns
+tail into a live ticker tape. It stays
+
+29
+00:02:08,447 --> 00:02:13,081
+open, printing newly appended lines
+immediately until you press Control C.
+
+30
+00:02:13,583 --> 00:02:18,948
+Let us start our safe sandbox event writer
+in the background with dot slash logs
+
+31
+00:02:18,948 --> 00:02:22,367
+slash stream-generator.sh followed by an
+ampersand.
+
+32
+00:02:22,833 --> 00:02:27,638
+The ampersand tells the shell to run the
+helper in the background, printing job one
+
+33
+00:02:27,638 --> 00:02:30,705
+with process ID sixty thousand two hundred
+sixty-one.
+
+34
+00:02:31,208 --> 00:02:35,591
+Now let us watch logs slash
+live-events.log in real time by running
+
+35
+00:02:35,591 --> 00:02:40,496
+tail dash f logs slash live-events.log and
+observing new heartbeats arrive.
+
+36
+00:02:40,958 --> 00:02:45,909
+Fresh INFO heartbeat lines stream onto the
+screen once per second. Pressing Control C
+
+37
+00:02:45,909 --> 00:02:50,102
+detaches our viewer cleanly without
+touching or truncating the log file.
+
+38
+00:02:50,583 --> 00:02:55,867
+To stop our temporary sandbox stream
+generator and restore the initial log
+
+39
+00:02:55,867 --> 00:02:59,079
+state, let us run dot slash
+reset-sandbox.sh.
+
+40
+00:02:59,542 --> 00:03:04,111
+Reset finishes in under a second,
+confirming all twenty-nine seeded files
+
+41
+00:03:04,111 --> 00:03:07,366
+are tidy on both macOS and Ubuntu before
+we move on.
+
+42
+00:03:07,708 --> 00:03:12,184
+Trying to remember whether a document
+lives inside reports, reports slash
+
+43
+00:03:12,184 --> 00:03:16,660
+archive, or notes slows you down when
+projects grow beyond a few folders.
+
+44
+00:03:17,208 --> 00:03:22,348
+Inside a known folder, shell wildcards
+help: an asterisk matches any run of
+
+45
+00:03:22,348 --> 00:03:27,624
+characters, while a question mark matches
+any single character like q3 or q4.
+
+46
+00:03:28,000 --> 00:03:32,498
+When a file could sit in any nested
+subfolder, use find. Always wrap the
+
+47
+00:03:32,498 --> 00:03:36,496
+pattern in quotes so find itself searches
+every branch downward.
+
+48
+00:03:37,000 --> 00:03:42,295
+First, let us match all CSV files inside
+the reports directory by running ls
+
+49
+00:03:42,295 --> 00:03:44,176
+reports slash star dot csv.
+
+50
+00:03:44,625 --> 00:03:49,689
+The shell expands the asterisk before ls
+runs, listing both twenty twenty-six q3
+
+51
+00:03:49,689 --> 00:03:53,361
+summary and q4 forecast while skipping the
+archive folder.
+
+52
+00:03:53,875 --> 00:03:58,898
+Now let us search from dot, our current
+folder, across every nested directory for
+
+53
+00:03:58,898 --> 00:04:01,627
+files ending in dot log using find and
+sort.
+
+54
+00:04:02,083 --> 00:04:06,804
+Find walks every nested branch
+automatically and prints live-events.log,
+
+55
+00:04:06,804 --> 00:04:11,131
+studio-web.log, and worker-sync.log
+cleanly in alphabetical order.
+
+56
+00:04:11,625 --> 00:04:16,158
+If you are unsure about uppercase or
+lowercase letters, swap dash name for dash
+
+57
+00:04:16,158 --> 00:04:18,969
+i-name, like find dot dash iname star
+notes star.
+
+58
+00:04:19,417 --> 00:04:24,633
+It locates both the top-level notes folder
+and twenty twenty-five annual-notes.txt
+
+59
+00:04:24,633 --> 00:04:28,513
+tucked inside reports slash archive on
+both macOS and Ubuntu.
+
+60
+00:04:28,875 --> 00:04:33,797
+Knowing a file's name helps, yet often you
+only remember a phrase inside it—like an
+
+61
+00:04:33,797 --> 00:04:37,059
+error word or a port number such as
+eighty-eight forty.
+
+62
+00:04:37,625 --> 00:04:43,050
+While find checks filenames, grep scans
+lines of text inside files. Combine dash r
+
+63
+00:04:43,050 --> 00:04:47,417
+for recursive, dash n for line numbers,
+and dash i to ignore case.
+
+64
+00:04:47,917 --> 00:04:53,071
+Let us pull every line containing the word
+ERROR out of logs slash studio-web.log
+
+65
+00:04:53,071 --> 00:04:54,853
+using a single grep command.
+
+66
+00:04:55,292 --> 00:05:00,063
+Out of thirty-two log lines, grep prints
+solely the three matching errors: the
+
+67
+00:05:00,063 --> 00:05:04,957
+five-oh-two timeout, connection refused on
+eighty-eight ninety-nine, and missing
+
+68
+00:05:04,957 --> 00:05:05,324
+asset.
+
+69
+00:05:05,833 --> 00:05:10,238
+When you just want to know how often an
+event occurred, add dash c to count
+
+70
+00:05:10,238 --> 00:05:13,057
+matching lines, checking WARN in
+studio-web.log.
+
+71
+00:05:13,500 --> 00:05:17,709
+Grep prints the single number five,
+summarizing every warning across the file
+
+72
+00:05:17,709 --> 00:05:19,404
+without cluttering your screen.
+
+73
+00:05:19,917 --> 00:05:24,655
+Now let us hunt for port eighty-eight
+forty across three directories at
+
+74
+00:05:24,655 --> 00:05:28,125
+once—notes, configs, and logs—using grep
+dash r-n-i.
+
+75
+00:05:28,583 --> 00:05:33,791
+Grep pinpoints the exact file path and
+line number everywhere it appears, from
+
+76
+00:05:33,791 --> 00:05:38,063
+daily-standup line five to app.conf line
+six and studio-web.log.
+
+77
+00:05:38,583 --> 00:05:44,091
+Finally, adding dash E lets you search for
+more than one word separated by a vertical
+
+78
+00:05:44,091 --> 00:05:47,007
+bar, like ERROR or TIMEOUT inside logs
+slash.
+
+79
+00:05:47,458 --> 00:05:52,711
+Notice line ten of worker-sync.log appears
+right beside the three studio-web
+
+80
+00:05:52,711 --> 00:05:56,098
+errors—identical syntax on both macOS and
+Ubuntu.
+
+81
+00:05:56,458 --> 00:06:00,966
+Unix tools stay simple because each
+command handles one small task well.
+
+82
+00:06:00,966 --> 00:06:05,975
+Instead of writing custom code to filter,
+sort, and save text, you snap commands
+
+83
+00:06:05,975 --> 00:06:06,538
+together.
+
+84
+00:06:07,083 --> 00:06:11,442
+A pipe character sends the left command's
+output straight into the right command. A
+
+85
+00:06:11,442 --> 00:06:15,747
+single greater-than writes a fresh file,
+while double greater-than appends safely.
+
+86
+00:06:16,250 --> 00:06:21,381
+Let us count how many published items sit
+in our Q3 CSV by piping grep published
+
+87
+00:06:21,381 --> 00:06:23,882
+straight into wc dash l for line count.
+
+88
+00:06:24,333 --> 00:06:29,800
+Grep filters out the draft rows, hands
+only matching lines across the pipe, and
+
+89
+00:06:29,800 --> 00:06:32,637
+wc dash l prints the exact answer: seven.
+
+90
+00:06:33,125 --> 00:06:38,412
+Now let us chain grep ERROR into sort, and
+redirect the sorted result into a new file
+
+91
+00:06:38,412 --> 00:06:41,957
+called reports slash errors-found.txt
+using greater-than.
+
+92
+00:06:42,458 --> 00:06:47,110
+Because output went into the file instead
+of the screen, the prompt returned
+
+93
+00:06:47,110 --> 00:06:51,026
+quietly. Let us inspect reports slash
+errors-found.txt with cat.
+
+94
+00:06:51,458 --> 00:06:56,667
+All three sorted error entries sit cleanly
+inside errors-found.txt. Remember that a
+
+95
+00:06:56,667 --> 00:07:01,562
+single greater-than always replaces any
+previous contents in that target file.
+
+96
+00:07:02,042 --> 00:07:05,712
+To add a note at the bottom without
+erasing those lines, use double
+
+97
+00:07:05,712 --> 00:07:09,602
+greater-than. Let us append an audit
+footer and inspect the file again.
+
+98
+00:07:10,042 --> 00:07:14,732
+Every original error line remains intact,
+with End of audit appended cleanly
+
+99
+00:07:14,732 --> 00:07:19,114
+underneath. Pipes and redirection work
+identically on macOS and Ubuntu.
+
+100
+00:07:19,458 --> 00:07:24,275
+Sooner or later you download or write a
+helpful shell script, try to run it, and
+
+101
+00:07:24,275 --> 00:07:26,322
+immediately hit permission denied.
+
+102
+00:07:26,875 --> 00:07:32,309
+The permission string in ls dash l is a
+three-part rulebook: Owner, Group, and
+
+103
+00:07:32,309 --> 00:07:36,211
+Everyone Else, each with Read, Write, and
+Execute flags.
+
+104
+00:07:36,708 --> 00:07:42,398
+Let us see this firsthand by trying to run
+dot slash scripts slash hello-check.sh
+
+105
+00:07:42,398 --> 00:07:44,364
+directly inside our sandbox.
+
+106
+00:07:44,833 --> 00:07:49,554
+The shell refuses with permission denied.
+That is a safety guard preventing random
+
+107
+00:07:49,554 --> 00:07:52,777
+plain-text files from running like
+programs by accident.
+
+108
+00:07:53,292 --> 00:07:59,423
+Let us inspect the exact rulebook on
+hello-check.sh using ls dash l scripts
+
+109
+00:07:59,423 --> 00:08:01,140
+slash hello-check.sh.
+
+110
+00:08:01,583 --> 00:08:07,759
+Notice dash rw dash r dash dash r dash
+dash, also called six-forty-four: readable
+
+111
+00:08:07,759 --> 00:08:11,495
+and writable, with zero x execute flags
+anywhere.
+
+112
+00:08:12,000 --> 00:08:17,751
+To flip on the execute flag cleanly for
+this file, run chmod plus x scripts slash
+
+113
+00:08:17,751 --> 00:08:18,816
+hello-check.sh.
+
+114
+00:08:19,333 --> 00:08:24,517
+Let us verify the change with ls dash l
+scripts slash hello-check.sh before
+
+115
+00:08:24,517 --> 00:08:26,245
+running the script again.
+
+116
+00:08:26,708 --> 00:08:32,111
+Look at the permission column now: dash
+rwx r-x r-x, known as seven-fifty-five,
+
+117
+00:08:32,111 --> 00:08:34,436
+showing the execute x bits active.
+
+118
+00:08:34,917 --> 00:08:40,859
+Now let us run dot slash scripts slash
+hello-check.sh one more time and watch the
+
+119
+00:08:40,859 --> 00:08:41,373
+result.
+
+120
+00:08:41,833 --> 00:08:47,608
+It prints the date, the sandbox directory,
+and Sandbox check passed! This exact chmod
+
+121
+00:08:47,608 --> 00:08:51,073
+plus x habit works identically on macOS
+and Ubuntu.
+
+122
+00:08:51,417 --> 00:08:55,778
+Operating systems lock system-wide folders
+away from everyday accounts so one
+
+123
+00:08:55,778 --> 00:09:00,027
+accidental command cannot erase critical
+files or settings across the whole
+
+124
+00:09:00,027 --> 00:09:00,537
+computer.
+
+125
+00:09:01,083 --> 00:09:05,305
+Typing sudo asks for your password and
+grants administrator authority strictly
+
+126
+00:09:05,305 --> 00:09:09,363
+for that single command, dropping right
+back to your normal user afterward.
+
+127
+00:09:09,750 --> 00:09:14,888
+As a rule of thumb, never run sudo on
+everyday files, git, or macOS Homebrew;
+
+128
+00:09:14,888 --> 00:09:18,558
+save it for system directories and Ubuntu
+apt installs.
+
+129
+00:09:19,042 --> 00:09:23,513
+Let us check our current identity and
+group memberships inside the sandbox by
+
+130
+00:09:23,513 --> 00:09:25,546
+running whoami double-ampersand id.
+
+131
+00:09:26,000 --> 00:09:30,648
+It shows our regular user account,
+vincemaguire with uid five hundred one,
+
+132
+00:09:30,648 --> 00:09:34,856
+which owns everything inside our personal
+home and sandbox folders.
+
+133
+00:09:35,375 --> 00:09:40,804
+Now let us inspect a sample Ubuntu service
+definition stored safely in our sandbox at
+
+134
+00:09:40,804 --> 00:09:43,103
+configs slash studio-worker.service.
+
+135
+00:09:43,542 --> 00:09:48,665
+Reading it works without sudo, whereas
+placing or restarting a real system unit
+
+136
+00:09:48,665 --> 00:09:52,686
+under slash etc slash systemd would
+legitimately require sudo.
+
+137
+00:09:53,167 --> 00:09:58,311
+Let us compare folder ownership directly
+with ls dash l-d slash etc dot so the
+
+138
+00:09:58,311 --> 00:10:02,335
+boundary between user space and system
+space is unmistakable.
+
+139
+00:10:02,792 --> 00:10:07,593
+Our current sandbox folder belongs to
+vincemaguire, while slash etc belongs to
+
+140
+00:10:07,593 --> 00:10:11,840
+root. Knowing that boundary keeps both
+machines safe and predictable.
+
+141
+00:10:12,358 --> 00:10:18,652
+You can now read logs, filter results with
+pipes, and manage permissions confidently.
+
+142
+00:10:18,652 --> 00:10:22,058
+Next, Chapter Three compares macOS and
+Ubuntu.

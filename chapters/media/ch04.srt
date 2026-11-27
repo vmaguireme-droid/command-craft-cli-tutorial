@@ -1,0 +1,514 @@
+1
+00:00:00,150 --> 00:00:06,489
+Welcome to Chapter Four. Today we connect
+your Mac and Ubuntu workstation remotely,
+
+2
+00:00:06,489 --> 00:00:09,850
+keep tasks alive, and monitor system
+health.
+
+3
+00:00:10,000 --> 00:00:14,220
+Walking across the room or switching
+keyboards every time you want to check
+
+4
+00:00:14,220 --> 00:00:18,496
+your Ubuntu workstation breaks focus.
+Secure Shell solves that effortlessly.
+
+5
+00:00:19,042 --> 00:00:23,510
+SSH opens an encrypted tunnel straight
+from your Mac terminal into your Ubuntu
+
+6
+00:00:23,510 --> 00:00:26,890
+shell over port twenty-two, so every
+command runs remotely.
+
+7
+00:00:27,250 --> 00:00:32,797
+Instead of memorizing long IP addresses
+and usernames, a short block inside your
+
+8
+00:00:32,797 --> 00:00:35,986
+SSH config file lets you type simply ssh
+dell.
+
+9
+00:00:36,500 --> 00:00:42,001
+First, let us confirm that our Mac already
+ships with a modern SSH client built in by
+
+10
+00:00:42,001 --> 00:00:43,748
+running ssh dash capital V.
+
+11
+00:00:44,208 --> 00:00:49,559
+It reports OpenSSH ten point three p one
+with LibreSSL. Both macOS and Ubuntu
+
+12
+00:00:49,559 --> 00:00:53,520
+include OpenSSH out of the box with
+nothing extra to buy.
+
+13
+00:00:54,000 --> 00:00:58,923
+Now let us inspect the Host dell stanza
+inside our SSH configuration file using
+
+14
+00:00:58,923 --> 00:01:01,104
+grep to see how the shortcut works.
+
+15
+00:01:01,542 --> 00:01:07,203
+That small block maps dell to IP address
+one ninety-two dot one sixty-eight dot
+
+16
+00:01:07,203 --> 00:01:11,718
+four dot thirty-seven, username
+vmaguireme, and an ed25519 key.
+
+17
+00:01:12,208 --> 00:01:16,768
+Let us run a read-only check across the
+network with ssh dell asking for the
+
+18
+00:01:16,768 --> 00:01:19,888
+remote hostname and system details via
+uname dash a.
+
+19
+00:01:20,333 --> 00:01:26,479
+The Dell replies immediately with hostname
+promaxgb10-6378 running Ubuntu twenty-four
+
+20
+00:01:26,479 --> 00:01:31,757
+point zero four on aarch64, then drops us
+cleanly back to our Mac prompt.
+
+21
+00:01:32,125 --> 00:01:36,602
+Moving project folders between your Mac
+and Ubuntu machine with USB sticks or
+
+22
+00:01:36,602 --> 00:01:40,789
+cloud uploads wastes time and creates
+stale duplicate copies everywhere.
+
+23
+00:01:41,333 --> 00:01:47,165
+Use scp for one or two files, and rsync
+for entire folders because rsync compares
+
+24
+00:01:47,165 --> 00:01:50,621
+sizes and timestamps to send only changed
+bytes.
+
+25
+00:01:51,125 --> 00:01:56,122
+Before syncing any folder, add dash-dash
+dry-run to preview what will happen. Let
+
+26
+00:01:56,122 --> 00:02:00,317
+us test syncing site-preview into a
+sandbox backups directory first.
+
+27
+00:02:00,750 --> 00:02:05,617
+The dry run reports four
+entries—about.html, index.html, and
+
+28
+00:02:05,617 --> 00:02:11,863
+styles.css—plus projected byte totals
+without copying or overwriting a single
+
+29
+00:02:11,863 --> 00:02:12,918
+file on disk.
+
+30
+00:02:13,417 --> 00:02:19,166
+Once the preview matches what we expect,
+we simply remove dash-dash dry-run and run
+
+31
+00:02:19,166 --> 00:02:22,561
+rsync dash a-v to perform the actual
+folder copy.
+
+32
+00:02:23,000 --> 00:02:27,608
+Rsync transfers all twelve hundred
+eighty-six bytes cleanly and prints the
+
+33
+00:02:27,608 --> 00:02:31,904
+transfer speed. Running it again later
+sends only files that changed.
+
+34
+00:02:32,417 --> 00:02:37,736
+Now let us pull a single read-only system
+summary file straight from our Ubuntu
+
+35
+00:02:37,736 --> 00:02:41,777
+workstation using scp dell colon slash etc
+slash os-release.
+
+36
+00:02:42,208 --> 00:02:47,289
+Head immediately prints the copied file
+confirming Ubuntu twenty-four point zero
+
+37
+00:02:47,289 --> 00:02:52,432
+four point five LTS Noble Numbat landed
+safely inside our sandbox backups folder.
+
+38
+00:02:52,792 --> 00:02:57,292
+Starting a twenty-minute render or
+download over SSH has one hidden trap:
+
+39
+00:02:57,292 --> 00:03:02,224
+closing your laptop lid or dropping Wi-Fi
+terminates the remote job immediately.
+
+40
+00:03:02,792 --> 00:03:07,498
+Tmux creates a persistent workspace living
+on the host itself. You detach with
+
+41
+00:03:07,498 --> 00:03:11,240
+Control B then D, close your laptop, and
+reattach hours later.
+
+42
+00:03:11,750 --> 00:03:16,628
+Let us verify tmux three point four on our
+Dell Ubuntu workstation by spinning up a
+
+43
+00:03:16,628 --> 00:03:20,918
+named session lab-watch, capturing three
+heartbeats, and closing cleanly.
+
+44
+00:03:21,375 --> 00:03:26,424
+Tmux ls shows lab-watch with one active
+window while heartbeats zero, one, and two
+
+45
+00:03:26,424 --> 00:03:30,303
+keep printing even while detached, then
+exit closes it cleanly.
+
+46
+00:03:30,833 --> 00:03:35,693
+Whenever you reconnect later, simply run
+tmux ls to view active session names and
+
+47
+00:03:35,693 --> 00:03:38,753
+tmux attach dash t followed by that name
+to resume.
+
+48
+00:03:39,083 --> 00:03:44,430
+When a workstation feels sluggish or a
+build stalls, guessing wastes hours. Four
+
+49
+00:03:44,430 --> 00:03:49,643
+quick terminal checks pinpoint disk,
+memory, CPU, or GPU pressure immediately.
+
+50
+00:03:50,208 --> 00:03:56,013
+Disk free, written df dash h, measures
+whole drive capacity, while disk usage, du
+
+51
+00:03:56,013 --> 00:04:00,528
+dash s-h, reveals which specific folders
+occupy the most space.
+
+52
+00:04:01,042 --> 00:04:06,350
+Let us compare disk capacity side by side
+right now with df dash h on both our Mac
+
+53
+00:04:06,350 --> 00:04:08,746
+drive and the Ubuntu root filesystem.
+
+54
+00:04:09,208 --> 00:04:14,054
+Mac shows four hundred sixty gigabytes
+total with fifteen gigabytes available,
+
+55
+00:04:14,054 --> 00:04:19,085
+while the Dell Ubuntu NVMe drive reports
+three point six terabytes with two point
+
+56
+00:04:19,085 --> 00:04:19,768
+eight free.
+
+57
+00:04:20,250 --> 00:04:25,009
+Next, let us measure individual folder
+weights using du dash s-h across our
+
+58
+00:04:25,009 --> 00:04:28,626
+sandbox folders on Mac and project
+directories on Ubuntu.
+
+59
+00:04:29,083 --> 00:04:34,191
+Inside the sandbox, practice-repo weighs
+one hundred sixty kilobytes and logs takes
+
+60
+00:04:34,191 --> 00:04:38,744
+sixteen kilobytes, while on Ubuntu
+generator-site stands out at four point
+
+61
+00:04:38,744 --> 00:04:39,667
+nine gigabytes.
+
+62
+00:04:40,167 --> 00:04:46,067
+Now look at CPU and memory side by side:
+macOS uses top dash l one for a single
+
+63
+00:04:46,067 --> 00:04:49,503
+snapshot, whereas Ubuntu gives us free
+dash h.
+
+64
+00:04:49,958 --> 00:04:54,935
+On Mac we see CPU percentages and
+twenty-three gigabytes of PhysMem used; on
+
+65
+00:04:54,935 --> 00:04:59,780
+Ubuntu free dash h neatly shows one
+hundred twenty-one gigabytes total and
+
+66
+00:04:59,780 --> 00:05:01,286
+eighty-three available.
+
+67
+00:05:01,792 --> 00:05:07,517
+Finally, let us pair Mac hardware memory
+stats via sysctl and vm_stat against
+
+68
+00:05:07,517 --> 00:05:12,424
+nvidia-smi on our Ubuntu workstation to
+inspect live GPU activity.
+
+69
+00:05:12,875 --> 00:05:18,048
+Mac prints twenty-four gigabytes in bytes
+and memory page counts, while nvidia-smi
+
+70
+00:05:18,048 --> 00:05:22,779
+reports driver five eighty, CUDA thirteen,
+thirty-nine degrees Celsius, and
+
+71
+00:05:22,779 --> 00:05:24,419
+llama-server memory usage.
+
+72
+00:05:24,750 --> 00:05:29,246
+Occasionally a background script freezes
+or keeps running silently. Rebooting the
+
+73
+00:05:29,246 --> 00:05:33,630
+whole workstation disrupts everything else
+when you only need to stop one task.
+
+74
+00:05:34,167 --> 00:05:39,903
+Every running program holds a unique
+Process ID, or PID. You locate that PID
+
+75
+00:05:39,903 --> 00:05:44,055
+with pgrep or ps, then send a polite kill
+signal first.
+
+76
+00:05:44,542 --> 00:05:49,522
+Let us launch our harmless sandbox script
+slow-worker.py in the background on port
+
+77
+00:05:49,522 --> 00:05:53,470
+eighteen thousand eight hundred forty
+using a trailing ampersand.
+
+78
+00:05:53,917 --> 00:05:59,129
+The shell prints job one and PID sixty-one
+thousand two hundred thirty-seven, and
+
+79
+00:05:59,129 --> 00:06:03,827
+slow-worker confirms it is listening
+quietly on local port eighteen eight
+
+80
+00:06:03,827 --> 00:06:04,213
+forty.
+
+81
+00:06:04,708 --> 00:06:09,719
+Now suppose we opened a new tab and need
+to find that worker's PID. Running pgrep
+
+82
+00:06:09,719 --> 00:06:13,492
+dash f-l slow-worker searches running
+command lines directly.
+
+83
+00:06:14,000 --> 00:06:18,704
+We can also check CPU and memory details
+with ps aux piped to grep, putting
+
+84
+00:06:18,704 --> 00:06:22,592
+brackets around the first letter so grep
+never matches itself.
+
+85
+00:06:23,083 --> 00:06:28,036
+With PID sixty-one thousand two hundred
+thirty-seven confirmed, we run plain kill
+
+86
+00:06:28,036 --> 00:06:32,683
+sixty-one two three seven to send SIGTERM,
+letting the worker close cleanly.
+
+87
+00:06:33,167 --> 00:06:37,870
+Finally, always verify the stop by
+re-running pgrep dash f-l slow-worker.
+
+88
+00:06:37,870 --> 00:06:42,961
+Printing No matching process proves zero
+leftover tasks remain—and reserve kill
+
+89
+00:06:42,961 --> 00:06:45,023
+dash nine for truly frozen apps.
+
+90
+00:06:45,375 --> 00:06:49,313
+Hitting Address already in use or
+Connection refused when starting a local
+
+91
+00:06:49,313 --> 00:06:53,463
+preview server feels mysterious until you
+look straight at who owns that port.
+
+92
+00:06:54,000 --> 00:06:59,537
+Think of an IP address as a building and a
+port number as a mailbox. Both systems
+
+93
+00:06:59,537 --> 00:07:02,544
+support lsof, while Ubuntu also provides
+ss.
+
+94
+00:07:03,042 --> 00:07:07,966
+While slow-worker runs on port eighteen
+eight forty, let us inspect lsof dash i
+
+95
+00:07:07,966 --> 00:07:12,018
+colon eighteen eight forty on Mac beside
+ss dash tulpn on Ubuntu.
+
+96
+00:07:12,458 --> 00:07:18,437
+Mac identifies Python PID sixty-one two
+three seven in LISTEN state on localhost
+
+97
+00:07:18,437 --> 00:07:23,594
+eighteen eight forty, while Ubuntu ss
+lists open UDP and TCP sockets.
+
+98
+00:07:24,083 --> 00:07:28,832
+Next, let us fetch just the HTTP headers
+with curl dash s-I against our local
+
+99
+00:07:28,832 --> 00:07:33,827
+worker while checking listening TCP ports
+twenty-two and eighty-eighty on Ubuntu.
+
+100
+00:07:34,292 --> 00:07:39,636
+Curl returns HTTP two hundred OK from
+Python's server, and Ubuntu ss confirms
+
+101
+00:07:39,636 --> 00:07:44,564
+port twenty-two for SSH plus port
+eighty-eighty are actively listening.
+
+102
+00:07:45,083 --> 00:07:50,251
+After stopping slow-worker, running lsof
+dash i colon eighteen eight forty prints
+
+103
+00:07:50,251 --> 00:07:55,163
+Port eighteen eight forty is free,
+confirming the mailbox is ready for reuse.
+
+104
+00:07:55,650 --> 00:08:01,409
+You now command both machines smoothly
+over SSH and tmux. Next, Chapter Five
+
+105
+00:08:01,409 --> 00:08:05,350
+brings version tracking and GitHub to your
+terminal.

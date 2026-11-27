@@ -1,0 +1,358 @@
+1
+00:00:00,150 --> 00:00:06,078
+Welcome to Chapter Six. Today we connect
+local servers safely with Cloudflare
+
+2
+00:00:06,078 --> 00:00:09,850
+Tunnels, deploy edge sites, and inspect
+live DNS.
+
+3
+00:00:10,000 --> 00:00:14,742
+Sharing a web app running on your Mac or
+Ubuntu workstation usually means wrestling
+
+4
+00:00:14,742 --> 00:00:19,312
+with router port-forwarding, changing home
+addresses, and security certificates.
+
+5
+00:00:19,875 --> 00:00:24,710
+DNS acts as the internet's address book.
+When proxied through Cloudflare, visitors
+
+6
+00:00:24,710 --> 00:00:28,779
+meet a protective global edge front desk
+before reaching your origin.
+
+7
+00:00:29,292 --> 00:00:33,900
+Let us ask DNS directly where
+cloudflare.com points right now by running
+
+8
+00:00:33,900 --> 00:00:36,972
+dig plus short cloudflare.com from our
+terminal.
+
+9
+00:00:37,417 --> 00:00:43,029
+Dig returns two crisp IPv4 edge addresses
+in the one-oh-four dot sixteen range,
+
+10
+00:00:43,029 --> 00:00:46,297
+bypassing browser caches to query DNS
+cleanly.
+
+11
+00:00:46,792 --> 00:00:51,475
+Now let us run curl dash s-I against
+cloudflare.com and filter with grep to
+
+12
+00:00:51,475 --> 00:00:53,536
+reveal the edge response headers.
+
+13
+00:00:54,000 --> 00:00:59,213
+Look at those two lines: server cloudflare
+confirms the edge answered, and cf-ray
+
+14
+00:00:59,213 --> 00:01:02,496
+ends in BOS, naming the exact Boston edge
+location.
+
+15
+00:01:02,833 --> 00:01:07,904
+Suppose a local preview server listens on
+localhost port eighty-eight forty and you
+
+16
+00:01:07,904 --> 00:01:12,241
+want secure HTTPS access without opening
+firewall ports on your router.
+
+17
+00:01:12,792 --> 00:01:17,454
+Cloudflared opens an encrypted
+outbound-only connection from your Mac or
+
+18
+00:01:17,454 --> 00:01:22,764
+Ubuntu workstation. A short YAML config
+maps hostnames to local ports, ending with
+
+19
+00:01:22,764 --> 00:01:23,736
+a 404 fallback.
+
+20
+00:01:24,250 --> 00:01:28,639
+Let us inspect our safe sandbox
+tunnel-config.yml on Mac beside checking
+
+21
+00:01:28,639 --> 00:01:32,602
+the installed cloudflared version on our
+Dell Ubuntu workstation.
+
+22
+00:01:33,042 --> 00:01:38,308
+Our YAML routes preview.example.invalid to
+local port eighty-eight forty,
+
+23
+00:01:38,308 --> 00:01:43,574
+status.example.invalid to eighteen eight
+forty, and finishes cleanly with
+
+24
+00:01:43,574 --> 00:01:45,378
+http_status four-oh-four.
+
+25
+00:01:45,875 --> 00:01:50,621
+Now let us validate that YAML locally on
+Mac while inspecting the live read-only
+
+26
+00:01:50,621 --> 00:01:53,291
+systemd cloudflared service status on
+Ubuntu.
+
+27
+00:01:53,750 --> 00:01:58,592
+Mac prints OK confirming valid syntax,
+while Ubuntu shows cloudflared.service
+
+28
+00:01:58,592 --> 00:02:03,246
+active and running continuously under
+systemd with thirty-one megabytes of
+
+29
+00:02:03,246 --> 00:02:03,686
+memory.
+
+30
+00:02:04,167 --> 00:02:09,032
+Before running a tunnel, test exact URL
+routing offline with ingress rule against
+
+31
+00:02:09,032 --> 00:02:14,017
+preview.example.invalid. It prints Matched
+rule zero pointing straight to localhost
+
+32
+00:02:14,017 --> 00:02:15,159
+eighty-eight forty.
+
+33
+00:02:15,500 --> 00:02:20,381
+For a static site like site-preview
+containing plain HTML and CSS, keeping
+
+34
+00:02:20,381 --> 00:02:24,932
+your Mac or Ubuntu machine powered on
+twenty-four seven is completely
+
+35
+00:02:24,932 --> 00:02:25,724
+unnecessary.
+
+36
+00:02:26,292 --> 00:02:30,972
+Wrangler is Cloudflare's command-line
+tool. After signing in once with wrangler
+
+37
+00:02:30,972 --> 00:02:35,178
+login, a single pages deploy command
+uploads your folder to global edge
+
+38
+00:02:35,178 --> 00:02:35,652
+storage.
+
+39
+00:02:36,167 --> 00:02:41,195
+First, let us list site-preview slash
+inside our sandbox to confirm the exact
+
+40
+00:02:41,195 --> 00:02:43,415
+static files ready for deployment.
+
+41
+00:02:43,875 --> 00:02:50,669
+There are three concise files—about.html,
+index.html, and styles.css—under thirteen
+
+42
+00:02:50,669 --> 00:02:54,843
+hundred bytes total, ideal for fast static
+hosting.
+
+43
+00:02:55,333 --> 00:02:59,533
+When ready to publish to your own
+Cloudflare account, you run npx wrangler
+
+44
+00:02:59,533 --> 00:03:03,733
+pages deploy site-preview dash-dash
+project-name equals your project name.
+
+45
+00:03:04,167 --> 00:03:08,849
+Because we keep live Cloudflare zones
+untouched in this lab, the command reminds
+
+46
+00:03:08,849 --> 00:03:12,303
+us of the exact deploy syntax without
+uploading demo files.
+
+47
+00:03:12,667 --> 00:03:16,614
+When a tunnelled site returns an error,
+you need to tell immediately whether
+
+48
+00:03:16,614 --> 00:03:19,939
+Cloudflare's edge dropped the request or
+your local app stopped.
+
+49
+00:03:20,500 --> 00:03:24,786
+Pair cloudflared tunnel list and wrangler
+tail on the edge side with tail on your
+
+50
+00:03:24,786 --> 00:03:27,220
+local server log to trace requests end to
+end.
+
+51
+00:03:27,708 --> 00:03:32,040
+Let us run cloudflared tunnel list as a
+safe read-only check to inspect live
+
+52
+00:03:32,040 --> 00:03:34,548
+tunnels and active edge connector
+locations.
+
+53
+00:03:35,000 --> 00:03:40,054
+Active tunnels like dell-generator display
+live edge connections such as bos-zero-one
+
+54
+00:03:40,054 --> 00:03:44,930
+and ewr-fourteen, while stopped tunnels
+show blank connections so you spot offline
+
+55
+00:03:44,930 --> 00:03:45,584
+hosts fast.
+
+56
+00:03:46,083 --> 00:03:51,047
+Now let us inspect the last six lines of
+logs slash studio-web.log inside our
+
+57
+00:03:51,047 --> 00:03:55,107
+sandbox to confirm how healthy origin
+responses appear locally.
+
+58
+00:03:55,542 --> 00:04:00,967
+Those clean two-hundred responses for
+styles.css, index.html, and about.html
+
+59
+00:04:00,967 --> 00:04:06,606
+prove our local server received traffic
+and answered in under ten milliseconds.
+
+60
+00:04:06,958 --> 00:04:12,180
+You push a fresh CSS update, refresh your
+browser, and still see yesterday's layout.
+
+61
+00:04:12,180 --> 00:04:16,966
+Terminal checks immediately separate DNS
+delays from edge or browser caching.
+
+62
+00:04:17,500 --> 00:04:23,087
+Dig verifies the DNS IP record, curl dash
+s-I reveals headers like cf-cache-status
+
+63
+00:04:23,087 --> 00:04:28,060
+HIT or MISS, and checking localhost
+confirms whether your origin updated.
+
+64
+00:04:28,542 --> 00:04:33,447
+Let us chain dig plus short and curl dash
+s-I together against cloudflare.com to
+
+65
+00:04:33,447 --> 00:04:36,942
+inspect both DNS resolution and edge
+headers in one step.
+
+66
+00:04:37,375 --> 00:04:43,594
+Within half a second we verify both edge
+IP addresses, the HTTP status code, server
+
+67
+00:04:43,594 --> 00:04:46,591
+cloudflare, and the current cf-ray code.
+
+68
+00:04:47,083 --> 00:04:51,398
+Finally, let us test our local
+site-preview server directly with curl
+
+69
+00:04:51,398 --> 00:04:56,275
+dash s-I on ephemeral port eighteen eight
+forty-one to verify the origin copy.
+
+70
+00:04:56,708 --> 00:05:01,540
+HTTP two hundred OK confirms the local
+origin serves all four hundred
+
+71
+00:05:01,540 --> 00:05:07,352
+eighty-seven bytes of index.html; if edge
+still serves stale assets, purge the zone
+
+72
+00:05:07,352 --> 00:05:07,772
+cache.
+
+73
+00:05:08,275 --> 00:05:13,560
+Congratulations on completing all six
+chapters. You now have lasting, practical
+
+74
+00:05:13,560 --> 00:05:17,975
+command-line fluency across macOS, Ubuntu,
+GitHub, and Cloudflare.

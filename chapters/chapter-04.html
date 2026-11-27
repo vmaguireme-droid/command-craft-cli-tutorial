@@ -1,0 +1,525 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="color-scheme" content="light dark">
+  <script>
+    try {
+      var savedTheme = localStorage.getItem("cli-tutorial-theme");
+      if (savedTheme === "light" || savedTheme === "dark") {
+        document.querySelector('meta[name="color-scheme"]').content = savedTheme;
+      }
+    } catch (e) {}
+  </script>
+  <title>Chapter 4: Working Across Your Mac &amp; Ubuntu Workstation + System Control | Command Craft</title>
+  <link rel="stylesheet" href="../assets/css/styles.css">
+  <script defer src="../assets/data/series-data.js"></script>
+  <script defer src="../assets/js/app.js"></script>
+</head>
+<body>
+  <a href="#main-content" class="skip-link visually-hidden">Skip to main content</a>
+
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="../index.html">
+        <span class="crest" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect x="2" y="4" width="20" height="16" rx="3"/>
+            <polyline points="7 10 10 13 7 16"/>
+            <line x1="12" y1="16" x2="17" y2="16"/>
+          </svg>
+        </span>
+        <span>
+          <span class="brand-eyebrow">macOS &amp; Ubuntu Field Guide</span>
+          <span class="brand-name">Command Craft</span>
+        </span>
+      </a>
+
+      <div class="header-controls">
+        <nav class="site-nav" aria-label="Primary">
+          <button
+            class="menu-button"
+            type="button"
+            popovertarget="site-menu"
+            popovertargetaction="toggle"
+            aria-controls="site-menu"
+          >
+            <span class="ui-icon ui-icon--menu" aria-hidden="true"></span>
+            <span>Menu</span>
+          </button>
+
+          <ul id="site-menu" class="site-menu" popover="auto">
+            <li><a href="../index.html">Overview</a></li>
+            <li class="nav-dropdown">
+              <button
+                class="dropdown-trigger"
+                type="button"
+                aria-expanded="false"
+                aria-controls="chapters-menu"
+                popovertarget="chapters-menu"
+              >
+                <span>Chapters</span>
+                <span class="ui-icon ui-icon--chevron" aria-hidden="true"></span>
+              </button>
+              <ul id="chapters-menu" class="dropdown-list">
+                <li><a href="./chapter-01.html"><span>01. Navigation &amp; Files</span><span class="nav-queue-tag">Ch 01</span></a></li>
+                <li><a href="./chapter-02.html"><span>02. Logs, Search &amp; Pipes</span><span class="nav-queue-tag">Ch 02</span></a></li>
+                <li><a href="./chapter-03.html"><span>03. macOS vs. Ubuntu</span><span class="nav-queue-tag">Ch 03</span></a></li>
+                <li><a href="./chapter-04.html" aria-current="page"><span>04. SSH, rsync &amp; tmux</span><span class="nav-queue-tag">Ch 04</span></a></li>
+                <li><a href="./chapter-05.html"><span>05. GitHub from CLI</span><span class="nav-queue-tag">Ch 05</span></a></li>
+                <li><a href="./chapter-06.html"><span>06. Cloudflare from CLI</span><span class="nav-queue-tag">Ch 06</span></a></li>
+              </ul>
+            </li>
+            <li><a href="../index.html#quick-reference">Quick Reference</a></li>
+          </ul>
+        </nav>
+
+        <button id="theme-toggle" class="theme-toggle" type="button">
+          <span class="theme-opt-dark">
+            <span class="ui-icon ui-icon--moon" aria-hidden="true"></span>
+            <span>Dark <span class="visually-hidden">theme (switch from light)</span></span>
+          </span>
+          <span class="theme-opt-light">
+            <span class="ui-icon ui-icon--sun" aria-hidden="true"></span>
+            <span>Light <span class="visually-hidden">theme (switch from dark)</span></span>
+          </span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="chapter-hero" aria-labelledby="main-content">
+      <div class="container">
+        <nav class="breadcrumb" aria-label="Breadcrumb">
+          <ol>
+            <li><a href="../index.html">Overview</a></li>
+            <li aria-hidden="true">/</li>
+            <li aria-current="page">Chapter 04</li>
+
+            <li class="segment-item" data-start="475.5" data-end="487.5" data-title="Outro: Chapter Wrap-Up">
+              <div class="segment-header">
+                <button type="button" class="segment-jump" data-start="476">
+                  <span class="segment-time">07:56</span>
+                  <span>Outro: Chapter Wrap-Up</span>
+                </button>
+                <span class="os-badge os-badge--shared"><span class="ui-icon ui-icon--shared" aria-hidden="true"></span><span>Shared</span></span>
+              </div>
+              <p class="segment-desc">Recap Chapter 4 milestones and preview the next chapter.</p>
+            </li>
+          </ol>
+        </nav>
+
+        <div class="chapter-hero-top">
+          <div class="chapter-meta-badges">
+            <span class="status-pill status-pill--live">
+              <span class="ui-icon ui-icon--check" aria-hidden="true"></span>
+              <span>Chapter 04</span>
+            </span>
+            <span class="os-badge os-badge--compare">
+              <span class="ui-icon ui-icon--compare" aria-hidden="true"></span>
+              <span>Cross-Machine &amp; System Control</span>
+            </span>
+            <span class="status-pill" id="chapter-runtime-pill">Runtime: 08:06</span>
+          </div>
+
+          <button type="button" id="completion-toggle" class="completion-toggle" aria-pressed="false">
+            <span class="ui-icon ui-icon--check" aria-hidden="true"></span>
+            <span data-completion-label>Mark chapter complete</span>
+          </button>
+        </div>
+
+        <h1 id="main-content" tabindex="-1" class="section-title">Chapter 4: Working Across Your Mac &amp; Ubuntu Workstation + System Control</h1>
+        <p class="section-subtitle">
+          Link your Mac and Ubuntu workstation into one smooth workflow: log in remotely over encrypted SSH, transfer folders cleanly with scp and rsync, keep long jobs alive in tmux, inspect CPU/RAM/disk/NVIDIA GPU health, stop runaway processes safely, and check listening ports.
+        </p>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="player-heading">
+      <div class="container studio-layout">
+        <div>
+          <h2 id="player-heading" class="visually-hidden">Chapter 4 Video Player and Transcript</h2>
+          <div class="video-shell">
+            <video
+              id="chapter-video"
+              class="video-player"
+              data-chapter-id="04"
+              controls
+              preload="metadata"
+              width="1920"
+              height="1080"
+              poster="./media/ch04-poster.webp"
+              playsinline
+            >
+              <source src="./media/ch04.mp4" type="video/mp4">
+              <track src="./media/ch04.vtt" kind="captions" srclang="en" label="English" default>
+              <p>Your browser cannot play embedded MP4 video. <a href="./media/ch04.mp4">Download Chapter 4 video (MP4)</a>.</p>
+            </video>
+          </div>
+
+          <div class="player-controls-bar">
+            <span id="player-status">Ready &mdash; press Play or choose any timestamped section.</span>
+            <button type="button" id="resume-btn" class="btn btn--secondary" hidden>Resume</button>
+          </div>
+
+          <details class="disclosure" id="transcript-accordion">
+            <summary>Expand verbatim transcript (synced to video)</summary>
+            <div class="disclosure-body">
+              <p>Select any timestamp below to jump directly to that spoken explanation in the video.</p>
+              <div id="transcript-cues" class="transcript-list" data-vtt-src="./media/ch04.vtt">
+                                <div class="cue-row" data-cue-start="0.150" data-cue-end="6.489"><button type="button" class="cue-jump" aria-label="Seek video to 00:00">00:00</button><span>Welcome to Chapter Four. Today we connect your Mac and Ubuntu workstation remotely,</span></div>
+                <div class="cue-row" data-cue-start="6.489" data-cue-end="9.850"><button type="button" class="cue-jump" aria-label="Seek video to 00:06">00:06</button><span>keep tasks alive, and monitor system health.</span></div>
+                <div class="cue-row" data-cue-start="10.000" data-cue-end="14.220"><button type="button" class="cue-jump" aria-label="Seek video to 00:10">00:10</button><span>Walking across the room or switching keyboards every time you want to check</span></div>
+                <div class="cue-row" data-cue-start="14.220" data-cue-end="18.496"><button type="button" class="cue-jump" aria-label="Seek video to 00:14">00:14</button><span>your Ubuntu workstation breaks focus. Secure Shell solves that effortlessly.</span></div>
+                <div class="cue-row" data-cue-start="19.042" data-cue-end="23.510"><button type="button" class="cue-jump" aria-label="Seek video to 00:19">00:19</button><span>SSH opens an encrypted tunnel straight from your Mac terminal into your Ubuntu</span></div>
+                <div class="cue-row" data-cue-start="23.510" data-cue-end="26.890"><button type="button" class="cue-jump" aria-label="Seek video to 00:23">00:23</button><span>shell over port twenty-two, so every command runs remotely.</span></div>
+                <div class="cue-row" data-cue-start="27.250" data-cue-end="32.797"><button type="button" class="cue-jump" aria-label="Seek video to 00:27">00:27</button><span>Instead of memorizing long IP addresses and usernames, a short block inside your</span></div>
+                <div class="cue-row" data-cue-start="32.797" data-cue-end="35.986"><button type="button" class="cue-jump" aria-label="Seek video to 00:32">00:32</button><span>SSH config file lets you type simply ssh dell.</span></div>
+                <div class="cue-row" data-cue-start="36.500" data-cue-end="42.001"><button type="button" class="cue-jump" aria-label="Seek video to 00:36">00:36</button><span>First, let us confirm that our Mac already ships with a modern SSH client built in by</span></div>
+                <div class="cue-row" data-cue-start="42.001" data-cue-end="43.748"><button type="button" class="cue-jump" aria-label="Seek video to 00:42">00:42</button><span>running ssh dash capital V.</span></div>
+                <div class="cue-row" data-cue-start="44.208" data-cue-end="49.559"><button type="button" class="cue-jump" aria-label="Seek video to 00:44">00:44</button><span>It reports OpenSSH ten point three p one with LibreSSL. Both macOS and Ubuntu</span></div>
+                <div class="cue-row" data-cue-start="49.559" data-cue-end="53.520"><button type="button" class="cue-jump" aria-label="Seek video to 00:49">00:49</button><span>include OpenSSH out of the box with nothing extra to buy.</span></div>
+                <div class="cue-row" data-cue-start="54.000" data-cue-end="58.923"><button type="button" class="cue-jump" aria-label="Seek video to 00:54">00:54</button><span>Now let us inspect the Host dell stanza inside our SSH configuration file using</span></div>
+                <div class="cue-row" data-cue-start="58.923" data-cue-end="61.104"><button type="button" class="cue-jump" aria-label="Seek video to 00:58">00:58</button><span>grep to see how the shortcut works.</span></div>
+                <div class="cue-row" data-cue-start="61.542" data-cue-end="67.203"><button type="button" class="cue-jump" aria-label="Seek video to 01:01">01:01</button><span>That small block maps dell to IP address one ninety-two dot one sixty-eight dot</span></div>
+                <div class="cue-row" data-cue-start="67.203" data-cue-end="71.718"><button type="button" class="cue-jump" aria-label="Seek video to 01:07">01:07</button><span>four dot thirty-seven, username vmaguireme, and an ed25519 key.</span></div>
+                <div class="cue-row" data-cue-start="72.208" data-cue-end="76.768"><button type="button" class="cue-jump" aria-label="Seek video to 01:12">01:12</button><span>Let us run a read-only check across the network with ssh dell asking for the</span></div>
+                <div class="cue-row" data-cue-start="76.768" data-cue-end="79.888"><button type="button" class="cue-jump" aria-label="Seek video to 01:16">01:16</button><span>remote hostname and system details via uname dash a.</span></div>
+                <div class="cue-row" data-cue-start="80.333" data-cue-end="86.479"><button type="button" class="cue-jump" aria-label="Seek video to 01:20">01:20</button><span>The Dell replies immediately with hostname promaxgb10-6378 running Ubuntu twenty-four</span></div>
+                <div class="cue-row" data-cue-start="86.479" data-cue-end="91.757"><button type="button" class="cue-jump" aria-label="Seek video to 01:26">01:26</button><span>point zero four on aarch64, then drops us cleanly back to our Mac prompt.</span></div>
+                <div class="cue-row" data-cue-start="92.125" data-cue-end="96.602"><button type="button" class="cue-jump" aria-label="Seek video to 01:32">01:32</button><span>Moving project folders between your Mac and Ubuntu machine with USB sticks or</span></div>
+                <div class="cue-row" data-cue-start="96.602" data-cue-end="100.789"><button type="button" class="cue-jump" aria-label="Seek video to 01:36">01:36</button><span>cloud uploads wastes time and creates stale duplicate copies everywhere.</span></div>
+                <div class="cue-row" data-cue-start="101.333" data-cue-end="107.165"><button type="button" class="cue-jump" aria-label="Seek video to 01:41">01:41</button><span>Use scp for one or two files, and rsync for entire folders because rsync compares</span></div>
+                <div class="cue-row" data-cue-start="107.165" data-cue-end="110.621"><button type="button" class="cue-jump" aria-label="Seek video to 01:47">01:47</button><span>sizes and timestamps to send only changed bytes.</span></div>
+                <div class="cue-row" data-cue-start="111.125" data-cue-end="116.122"><button type="button" class="cue-jump" aria-label="Seek video to 01:51">01:51</button><span>Before syncing any folder, add dash-dash dry-run to preview what will happen. Let</span></div>
+                <div class="cue-row" data-cue-start="116.122" data-cue-end="120.317"><button type="button" class="cue-jump" aria-label="Seek video to 01:56">01:56</button><span>us test syncing site-preview into a sandbox backups directory first.</span></div>
+                <div class="cue-row" data-cue-start="120.750" data-cue-end="125.617"><button type="button" class="cue-jump" aria-label="Seek video to 02:00">02:00</button><span>The dry run reports four entries—about.html, index.html, and</span></div>
+                <div class="cue-row" data-cue-start="125.617" data-cue-end="131.863"><button type="button" class="cue-jump" aria-label="Seek video to 02:05">02:05</button><span>styles.css—plus projected byte totals without copying or overwriting a single</span></div>
+                <div class="cue-row" data-cue-start="131.863" data-cue-end="132.918"><button type="button" class="cue-jump" aria-label="Seek video to 02:11">02:11</button><span>file on disk.</span></div>
+                <div class="cue-row" data-cue-start="133.417" data-cue-end="139.166"><button type="button" class="cue-jump" aria-label="Seek video to 02:13">02:13</button><span>Once the preview matches what we expect, we simply remove dash-dash dry-run and run</span></div>
+                <div class="cue-row" data-cue-start="139.166" data-cue-end="142.561"><button type="button" class="cue-jump" aria-label="Seek video to 02:19">02:19</button><span>rsync dash a-v to perform the actual folder copy.</span></div>
+                <div class="cue-row" data-cue-start="143.000" data-cue-end="147.608"><button type="button" class="cue-jump" aria-label="Seek video to 02:23">02:23</button><span>Rsync transfers all twelve hundred eighty-six bytes cleanly and prints the</span></div>
+                <div class="cue-row" data-cue-start="147.608" data-cue-end="151.904"><button type="button" class="cue-jump" aria-label="Seek video to 02:27">02:27</button><span>transfer speed. Running it again later sends only files that changed.</span></div>
+                <div class="cue-row" data-cue-start="152.417" data-cue-end="157.736"><button type="button" class="cue-jump" aria-label="Seek video to 02:32">02:32</button><span>Now let us pull a single read-only system summary file straight from our Ubuntu</span></div>
+                <div class="cue-row" data-cue-start="157.736" data-cue-end="161.777"><button type="button" class="cue-jump" aria-label="Seek video to 02:37">02:37</button><span>workstation using scp dell colon slash etc slash os-release.</span></div>
+                <div class="cue-row" data-cue-start="162.208" data-cue-end="167.289"><button type="button" class="cue-jump" aria-label="Seek video to 02:42">02:42</button><span>Head immediately prints the copied file confirming Ubuntu twenty-four point zero</span></div>
+                <div class="cue-row" data-cue-start="167.289" data-cue-end="172.432"><button type="button" class="cue-jump" aria-label="Seek video to 02:47">02:47</button><span>four point five LTS Noble Numbat landed safely inside our sandbox backups folder.</span></div>
+                <div class="cue-row" data-cue-start="172.792" data-cue-end="177.292"><button type="button" class="cue-jump" aria-label="Seek video to 02:52">02:52</button><span>Starting a twenty-minute render or download over SSH has one hidden trap:</span></div>
+                <div class="cue-row" data-cue-start="177.292" data-cue-end="182.224"><button type="button" class="cue-jump" aria-label="Seek video to 02:57">02:57</button><span>closing your laptop lid or dropping Wi-Fi terminates the remote job immediately.</span></div>
+                <div class="cue-row" data-cue-start="182.792" data-cue-end="187.498"><button type="button" class="cue-jump" aria-label="Seek video to 03:02">03:02</button><span>Tmux creates a persistent workspace living on the host itself. You detach with</span></div>
+                <div class="cue-row" data-cue-start="187.498" data-cue-end="191.240"><button type="button" class="cue-jump" aria-label="Seek video to 03:07">03:07</button><span>Control B then D, close your laptop, and reattach hours later.</span></div>
+                <div class="cue-row" data-cue-start="191.750" data-cue-end="196.628"><button type="button" class="cue-jump" aria-label="Seek video to 03:11">03:11</button><span>Let us verify tmux three point four on our Dell Ubuntu workstation by spinning up a</span></div>
+                <div class="cue-row" data-cue-start="196.628" data-cue-end="200.918"><button type="button" class="cue-jump" aria-label="Seek video to 03:16">03:16</button><span>named session lab-watch, capturing three heartbeats, and closing cleanly.</span></div>
+                <div class="cue-row" data-cue-start="201.375" data-cue-end="206.424"><button type="button" class="cue-jump" aria-label="Seek video to 03:21">03:21</button><span>Tmux ls shows lab-watch with one active window while heartbeats zero, one, and two</span></div>
+                <div class="cue-row" data-cue-start="206.424" data-cue-end="210.303"><button type="button" class="cue-jump" aria-label="Seek video to 03:26">03:26</button><span>keep printing even while detached, then exit closes it cleanly.</span></div>
+                <div class="cue-row" data-cue-start="210.833" data-cue-end="215.693"><button type="button" class="cue-jump" aria-label="Seek video to 03:30">03:30</button><span>Whenever you reconnect later, simply run tmux ls to view active session names and</span></div>
+                <div class="cue-row" data-cue-start="215.693" data-cue-end="218.753"><button type="button" class="cue-jump" aria-label="Seek video to 03:35">03:35</button><span>tmux attach dash t followed by that name to resume.</span></div>
+                <div class="cue-row" data-cue-start="219.083" data-cue-end="224.430"><button type="button" class="cue-jump" aria-label="Seek video to 03:39">03:39</button><span>When a workstation feels sluggish or a build stalls, guessing wastes hours. Four</span></div>
+                <div class="cue-row" data-cue-start="224.430" data-cue-end="229.643"><button type="button" class="cue-jump" aria-label="Seek video to 03:44">03:44</button><span>quick terminal checks pinpoint disk, memory, CPU, or GPU pressure immediately.</span></div>
+                <div class="cue-row" data-cue-start="230.208" data-cue-end="236.013"><button type="button" class="cue-jump" aria-label="Seek video to 03:50">03:50</button><span>Disk free, written df dash h, measures whole drive capacity, while disk usage, du</span></div>
+                <div class="cue-row" data-cue-start="236.013" data-cue-end="240.528"><button type="button" class="cue-jump" aria-label="Seek video to 03:56">03:56</button><span>dash s-h, reveals which specific folders occupy the most space.</span></div>
+                <div class="cue-row" data-cue-start="241.042" data-cue-end="246.350"><button type="button" class="cue-jump" aria-label="Seek video to 04:01">04:01</button><span>Let us compare disk capacity side by side right now with df dash h on both our Mac</span></div>
+                <div class="cue-row" data-cue-start="246.350" data-cue-end="248.746"><button type="button" class="cue-jump" aria-label="Seek video to 04:06">04:06</button><span>drive and the Ubuntu root filesystem.</span></div>
+                <div class="cue-row" data-cue-start="249.208" data-cue-end="254.054"><button type="button" class="cue-jump" aria-label="Seek video to 04:09">04:09</button><span>Mac shows four hundred sixty gigabytes total with fifteen gigabytes available,</span></div>
+                <div class="cue-row" data-cue-start="254.054" data-cue-end="259.085"><button type="button" class="cue-jump" aria-label="Seek video to 04:14">04:14</button><span>while the Dell Ubuntu NVMe drive reports three point six terabytes with two point</span></div>
+                <div class="cue-row" data-cue-start="259.085" data-cue-end="259.768"><button type="button" class="cue-jump" aria-label="Seek video to 04:19">04:19</button><span>eight free.</span></div>
+                <div class="cue-row" data-cue-start="260.250" data-cue-end="265.009"><button type="button" class="cue-jump" aria-label="Seek video to 04:20">04:20</button><span>Next, let us measure individual folder weights using du dash s-h across our</span></div>
+                <div class="cue-row" data-cue-start="265.009" data-cue-end="268.626"><button type="button" class="cue-jump" aria-label="Seek video to 04:25">04:25</button><span>sandbox folders on Mac and project directories on Ubuntu.</span></div>
+                <div class="cue-row" data-cue-start="269.083" data-cue-end="274.191"><button type="button" class="cue-jump" aria-label="Seek video to 04:29">04:29</button><span>Inside the sandbox, practice-repo weighs one hundred sixty kilobytes and logs takes</span></div>
+                <div class="cue-row" data-cue-start="274.191" data-cue-end="278.744"><button type="button" class="cue-jump" aria-label="Seek video to 04:34">04:34</button><span>sixteen kilobytes, while on Ubuntu generator-site stands out at four point</span></div>
+                <div class="cue-row" data-cue-start="278.744" data-cue-end="279.667"><button type="button" class="cue-jump" aria-label="Seek video to 04:38">04:38</button><span>nine gigabytes.</span></div>
+                <div class="cue-row" data-cue-start="280.167" data-cue-end="286.067"><button type="button" class="cue-jump" aria-label="Seek video to 04:40">04:40</button><span>Now look at CPU and memory side by side: macOS uses top dash l one for a single</span></div>
+                <div class="cue-row" data-cue-start="286.067" data-cue-end="289.503"><button type="button" class="cue-jump" aria-label="Seek video to 04:46">04:46</button><span>snapshot, whereas Ubuntu gives us free dash h.</span></div>
+                <div class="cue-row" data-cue-start="289.958" data-cue-end="294.935"><button type="button" class="cue-jump" aria-label="Seek video to 04:49">04:49</button><span>On Mac we see CPU percentages and twenty-three gigabytes of PhysMem used; on</span></div>
+                <div class="cue-row" data-cue-start="294.935" data-cue-end="299.780"><button type="button" class="cue-jump" aria-label="Seek video to 04:54">04:54</button><span>Ubuntu free dash h neatly shows one hundred twenty-one gigabytes total and</span></div>
+                <div class="cue-row" data-cue-start="299.780" data-cue-end="301.286"><button type="button" class="cue-jump" aria-label="Seek video to 04:59">04:59</button><span>eighty-three available.</span></div>
+                <div class="cue-row" data-cue-start="301.792" data-cue-end="307.517"><button type="button" class="cue-jump" aria-label="Seek video to 05:01">05:01</button><span>Finally, let us pair Mac hardware memory stats via sysctl and vm_stat against</span></div>
+                <div class="cue-row" data-cue-start="307.517" data-cue-end="312.424"><button type="button" class="cue-jump" aria-label="Seek video to 05:07">05:07</button><span>nvidia-smi on our Ubuntu workstation to inspect live GPU activity.</span></div>
+                <div class="cue-row" data-cue-start="312.875" data-cue-end="318.048"><button type="button" class="cue-jump" aria-label="Seek video to 05:12">05:12</button><span>Mac prints twenty-four gigabytes in bytes and memory page counts, while nvidia-smi</span></div>
+                <div class="cue-row" data-cue-start="318.048" data-cue-end="322.779"><button type="button" class="cue-jump" aria-label="Seek video to 05:18">05:18</button><span>reports driver five eighty, CUDA thirteen, thirty-nine degrees Celsius, and</span></div>
+                <div class="cue-row" data-cue-start="322.779" data-cue-end="324.419"><button type="button" class="cue-jump" aria-label="Seek video to 05:22">05:22</button><span>llama-server memory usage.</span></div>
+                <div class="cue-row" data-cue-start="324.750" data-cue-end="329.246"><button type="button" class="cue-jump" aria-label="Seek video to 05:24">05:24</button><span>Occasionally a background script freezes or keeps running silently. Rebooting the</span></div>
+                <div class="cue-row" data-cue-start="329.246" data-cue-end="333.630"><button type="button" class="cue-jump" aria-label="Seek video to 05:29">05:29</button><span>whole workstation disrupts everything else when you only need to stop one task.</span></div>
+                <div class="cue-row" data-cue-start="334.167" data-cue-end="339.903"><button type="button" class="cue-jump" aria-label="Seek video to 05:34">05:34</button><span>Every running program holds a unique Process ID, or PID. You locate that PID</span></div>
+                <div class="cue-row" data-cue-start="339.903" data-cue-end="344.055"><button type="button" class="cue-jump" aria-label="Seek video to 05:39">05:39</button><span>with pgrep or ps, then send a polite kill signal first.</span></div>
+                <div class="cue-row" data-cue-start="344.542" data-cue-end="349.522"><button type="button" class="cue-jump" aria-label="Seek video to 05:44">05:44</button><span>Let us launch our harmless sandbox script slow-worker.py in the background on port</span></div>
+                <div class="cue-row" data-cue-start="349.522" data-cue-end="353.470"><button type="button" class="cue-jump" aria-label="Seek video to 05:49">05:49</button><span>eighteen thousand eight hundred forty using a trailing ampersand.</span></div>
+                <div class="cue-row" data-cue-start="353.917" data-cue-end="359.129"><button type="button" class="cue-jump" aria-label="Seek video to 05:53">05:53</button><span>The shell prints job one and PID sixty-one thousand two hundred thirty-seven, and</span></div>
+                <div class="cue-row" data-cue-start="359.129" data-cue-end="363.827"><button type="button" class="cue-jump" aria-label="Seek video to 05:59">05:59</button><span>slow-worker confirms it is listening quietly on local port eighteen eight</span></div>
+                <div class="cue-row" data-cue-start="363.827" data-cue-end="364.213"><button type="button" class="cue-jump" aria-label="Seek video to 06:03">06:03</button><span>forty.</span></div>
+                <div class="cue-row" data-cue-start="364.708" data-cue-end="369.719"><button type="button" class="cue-jump" aria-label="Seek video to 06:04">06:04</button><span>Now suppose we opened a new tab and need to find that worker&#x27;s PID. Running pgrep</span></div>
+                <div class="cue-row" data-cue-start="369.719" data-cue-end="373.492"><button type="button" class="cue-jump" aria-label="Seek video to 06:09">06:09</button><span>dash f-l slow-worker searches running command lines directly.</span></div>
+                <div class="cue-row" data-cue-start="374.000" data-cue-end="378.704"><button type="button" class="cue-jump" aria-label="Seek video to 06:14">06:14</button><span>We can also check CPU and memory details with ps aux piped to grep, putting</span></div>
+                <div class="cue-row" data-cue-start="378.704" data-cue-end="382.592"><button type="button" class="cue-jump" aria-label="Seek video to 06:18">06:18</button><span>brackets around the first letter so grep never matches itself.</span></div>
+                <div class="cue-row" data-cue-start="383.083" data-cue-end="388.036"><button type="button" class="cue-jump" aria-label="Seek video to 06:23">06:23</button><span>With PID sixty-one thousand two hundred thirty-seven confirmed, we run plain kill</span></div>
+                <div class="cue-row" data-cue-start="388.036" data-cue-end="392.683"><button type="button" class="cue-jump" aria-label="Seek video to 06:28">06:28</button><span>sixty-one two three seven to send SIGTERM, letting the worker close cleanly.</span></div>
+                <div class="cue-row" data-cue-start="393.167" data-cue-end="397.870"><button type="button" class="cue-jump" aria-label="Seek video to 06:33">06:33</button><span>Finally, always verify the stop by re-running pgrep dash f-l slow-worker.</span></div>
+                <div class="cue-row" data-cue-start="397.870" data-cue-end="402.961"><button type="button" class="cue-jump" aria-label="Seek video to 06:37">06:37</button><span>Printing No matching process proves zero leftover tasks remain—and reserve kill</span></div>
+                <div class="cue-row" data-cue-start="402.961" data-cue-end="405.023"><button type="button" class="cue-jump" aria-label="Seek video to 06:42">06:42</button><span>dash nine for truly frozen apps.</span></div>
+                <div class="cue-row" data-cue-start="405.375" data-cue-end="409.313"><button type="button" class="cue-jump" aria-label="Seek video to 06:45">06:45</button><span>Hitting Address already in use or Connection refused when starting a local</span></div>
+                <div class="cue-row" data-cue-start="409.313" data-cue-end="413.463"><button type="button" class="cue-jump" aria-label="Seek video to 06:49">06:49</button><span>preview server feels mysterious until you look straight at who owns that port.</span></div>
+                <div class="cue-row" data-cue-start="414.000" data-cue-end="419.537"><button type="button" class="cue-jump" aria-label="Seek video to 06:54">06:54</button><span>Think of an IP address as a building and a port number as a mailbox. Both systems</span></div>
+                <div class="cue-row" data-cue-start="419.537" data-cue-end="422.544"><button type="button" class="cue-jump" aria-label="Seek video to 06:59">06:59</button><span>support lsof, while Ubuntu also provides ss.</span></div>
+                <div class="cue-row" data-cue-start="423.042" data-cue-end="427.966"><button type="button" class="cue-jump" aria-label="Seek video to 07:03">07:03</button><span>While slow-worker runs on port eighteen eight forty, let us inspect lsof dash i</span></div>
+                <div class="cue-row" data-cue-start="427.966" data-cue-end="432.018"><button type="button" class="cue-jump" aria-label="Seek video to 07:07">07:07</button><span>colon eighteen eight forty on Mac beside ss dash tulpn on Ubuntu.</span></div>
+                <div class="cue-row" data-cue-start="432.458" data-cue-end="438.437"><button type="button" class="cue-jump" aria-label="Seek video to 07:12">07:12</button><span>Mac identifies Python PID sixty-one two three seven in LISTEN state on localhost</span></div>
+                <div class="cue-row" data-cue-start="438.437" data-cue-end="443.594"><button type="button" class="cue-jump" aria-label="Seek video to 07:18">07:18</button><span>eighteen eight forty, while Ubuntu ss lists open UDP and TCP sockets.</span></div>
+                <div class="cue-row" data-cue-start="444.083" data-cue-end="448.832"><button type="button" class="cue-jump" aria-label="Seek video to 07:24">07:24</button><span>Next, let us fetch just the HTTP headers with curl dash s-I against our local</span></div>
+                <div class="cue-row" data-cue-start="448.832" data-cue-end="453.827"><button type="button" class="cue-jump" aria-label="Seek video to 07:28">07:28</button><span>worker while checking listening TCP ports twenty-two and eighty-eighty on Ubuntu.</span></div>
+                <div class="cue-row" data-cue-start="454.292" data-cue-end="459.636"><button type="button" class="cue-jump" aria-label="Seek video to 07:34">07:34</button><span>Curl returns HTTP two hundred OK from Python&#x27;s server, and Ubuntu ss confirms</span></div>
+                <div class="cue-row" data-cue-start="459.636" data-cue-end="464.564"><button type="button" class="cue-jump" aria-label="Seek video to 07:39">07:39</button><span>port twenty-two for SSH plus port eighty-eighty are actively listening.</span></div>
+                <div class="cue-row" data-cue-start="465.083" data-cue-end="470.251"><button type="button" class="cue-jump" aria-label="Seek video to 07:45">07:45</button><span>After stopping slow-worker, running lsof dash i colon eighteen eight forty prints</span></div>
+                <div class="cue-row" data-cue-start="470.251" data-cue-end="475.163"><button type="button" class="cue-jump" aria-label="Seek video to 07:50">07:50</button><span>Port eighteen eight forty is free, confirming the mailbox is ready for reuse.</span></div>
+                <div class="cue-row" data-cue-start="475.650" data-cue-end="481.409"><button type="button" class="cue-jump" aria-label="Seek video to 07:55">07:55</button><span>You now command both machines smoothly over SSH and tmux. Next, Chapter Five</span></div>
+                <div class="cue-row" data-cue-start="481.409" data-cue-end="485.350"><button type="button" class="cue-jump" aria-label="Seek video to 08:01">08:01</button><span>brings version tracking and GitHub to your terminal.</span></div>
+              </div>
+            </div>
+          </details>
+        </div>
+
+        <aside class="timeline-rail" aria-labelledby="timeline-heading">
+          <h2 id="timeline-heading" class="subsection-title">Interactive Section Breakdown</h2>
+          <p class="section-subtitle">Click a timestamp to seek the video, or copy any command directly.</p>
+
+          <ol class="segment-list" id="segment-list">
+            <li class="segment-item" data-start="0.0" data-end="10.0" data-title="Intro: Introduction">
+              <div class="segment-header">
+                <button type="button" class="segment-jump" data-start="0">
+                  <span class="segment-time">00:00</span>
+                  <span>Intro: Series Welcome</span>
+                </button>
+                <span class="os-badge os-badge--shared"><span class="ui-icon ui-icon--shared" aria-hidden="true"></span><span>Shared</span></span>
+              </div>
+              <p class="segment-desc">Bridge your Mac and Ubuntu workstation from one terminal window.</p>
+            </li>
+
+            <li class="segment-item" data-start="10.0" data-end="92.125" data-title="4.1 Secure Remote Login with ssh">
+              <div class="segment-header">
+                <button type="button" class="segment-jump" data-start="10">
+                  <span class="segment-time">00:10</span>
+                  <span>4.1 Secure Remote Login (ssh &amp; Host Aliases)</span>
+                </button>
+                <span class="os-badge os-badge--shared"><span class="ui-icon ui-icon--shared" aria-hidden="true"></span><span>Shared</span></span>
+              </div>
+              <p class="segment-desc">Connect securely to your Ubuntu workstation and simplify addresses in ~/.ssh/config.</p>
+              <div class="segment-cmds">
+                <div class="cmd-well"><code>ssh &lt;user&gt;@&lt;ubuntu-ip&gt;</code><button type="button" class="copy-btn" data-copy-text="ssh <user>@<ubuntu-ip>" aria-label="Copy Section 4.1 SSH command"><span class="ui-icon ui-icon--copy" aria-hidden="true"></span><span data-copy-label>Copy</span></button></div>
+              </div>
+            </li>
+
+            <li class="segment-item" data-start="92.125" data-end="172.792" data-title="4.2 Transferring Files Back & Forth">
+              <div class="segment-header">
+                <button type="button" class="segment-jump" data-start="92">
+                  <span class="segment-time">01:32</span>
+                  <span>4.2 Transferring Files (scp &amp; rsync)</span>
+                </button>
+                <span class="os-badge os-badge--shared"><span class="ui-icon ui-icon--shared" aria-hidden="true"></span><span>Shared</span></span>
+              </div>
+              <p class="segment-desc">Preview folder syncs safely with --dry-run and transfer only changed bytes.</p>
+              <div class="segment-cmds">
+                <div class="cmd-well"><code>rsync -av --dry-run site-preview/ notes/site-sync-test/</code><button type="button" class="copy-btn" data-copy-text="rsync -av --dry-run site-preview/ notes/site-sync-test/" aria-label="Copy Section 4.2 rsync dry-run command"><span class="ui-icon ui-icon--copy" aria-hidden="true"></span><span data-copy-label>Copy</span></button></div>
+              </div>
+            </li>
+
+            <li class="segment-item" data-start="172.792" data-end="219.083" data-title="4.3 Keeping Long Tasks Alive Across Disconnects">
+              <div class="segment-header">
+                <button type="button" class="segment-jump" data-start="173">
+                  <span class="segment-time">02:53</span>
+                  <span>4.3 Persistent Sessions (tmux)</span>
+                </button>
+                <span class="os-badge os-badge--shared"><span class="ui-icon ui-icon--shared" aria-hidden="true"></span><span>Shared</span></span>
+              </div>
+              <p class="segment-desc">Detach with Ctrl+B then D so jobs survive Wi-Fi drops, and reattach later.</p>
+              <div class="segment-cmds">
+                <div class="cmd-well"><code>tmux new -s lab-watch</code><button type="button" class="copy-btn" data-copy-text="tmux new -s lab-watch" aria-label="Copy Section 4.3 tmux new command"><span class="ui-icon ui-icon--copy" aria-hidden="true"></span><span data-copy-label>Copy</span></button></div>
+              </div>
+            </li>
+
+            <li class="segment-item" data-start="219.083" data-end="324.75" data-title="4.4 Monitoring CPU, Memory, Disk & NVIDIA GPU">
+              <div class="segment-header">
+                <button type="button" class="segment-jump" data-start="219">
+                  <span class="segment-time">03:39</span>
+                  <span>4.4 Monitoring Disk, RAM &amp; GPU (nvidia-smi)</span>
+                </button>
+                <span class="os-badge os-badge--compare"><span class="ui-icon ui-icon--compare" aria-hidden="true"></span><span>Compare</span></span>
+              </div>
+              <p class="segment-desc">Check drive capacity, folder sizes, memory usage, and NVIDIA GPU VRAM telemetry.</p>
+              <div class="segment-cmds">
+                <div class="cmd-well"><code>df -h . &amp;&amp; du -sh *</code><button type="button" class="copy-btn" data-copy-text="df -h . && du -sh *" aria-label="Copy Section 4.4 disk usage command"><span class="ui-icon ui-icon--copy" aria-hidden="true"></span><span data-copy-label>Copy</span></button></div>
+              </div>
+            </li>
+
+            <li class="segment-item" data-start="324.75" data-end="405.375" data-title="4.5 Finding & Stopping Runaway Processes Safely">
+              <div class="segment-header">
+                <button type="button" class="segment-jump" data-start="325">
+                  <span class="segment-time">05:25</span>
+                  <span>4.5 Finding &amp; Stopping Processes (ps, kill)</span>
+                </button>
+                <span class="os-badge os-badge--shared"><span class="ui-icon ui-icon--shared" aria-hidden="true"></span><span>Shared</span></span>
+              </div>
+              <p class="segment-desc">Look up a program's PID with pgrep and ask it to shut down cleanly with kill.</p>
+              <div class="segment-cmds">
+                <div class="cmd-well"><code>pgrep -fl slow-worker</code><button type="button" class="copy-btn" data-copy-text="pgrep -fl slow-worker" aria-label="Copy Section 4.5 pgrep command"><span class="ui-icon ui-icon--copy" aria-hidden="true"></span><span data-copy-label>Copy</span></button></div>
+              </div>
+            </li>
+
+            <li class="segment-item" data-start="405.375" data-end="475.5" data-title="4.6 Quick Network & Port Checks">
+              <div class="segment-header">
+                <button type="button" class="segment-jump" data-start="405">
+                  <span class="segment-time">06:45</span>
+                  <span>4.6 Network &amp; Port Checks (lsof, ss, curl)</span>
+                </button>
+                <span class="os-badge os-badge--compare"><span class="ui-icon ui-icon--compare" aria-hidden="true"></span><span>Compare</span></span>
+              </div>
+              <p class="segment-desc">See which process owns a TCP port and verify HTTP 200 headers with curl -I.</p>
+              <div class="segment-cmds">
+                <div class="cmd-well"><code>lsof -i :18840 &amp;&amp; curl -I http://127.0.0.1:18840</code><button type="button" class="copy-btn" data-copy-text="lsof -i :18840 && curl -I http://127.0.0.1:18840" aria-label="Copy Section 4.6 port and curl check command"><span class="ui-icon ui-icon--copy" aria-hidden="true"></span><span data-copy-label>Copy</span></button></div>
+              </div>
+            </li>
+          </ol>
+        </aside>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="why-heading">
+      <div class="container">
+        <div class="why-card">
+          <p class="section-eyebrow">Core Concept</p>
+          <h2 id="why-heading" class="section-title">Why It Matters</h2>
+
+          <div class="why-grid">
+            <div class="why-panel">
+              <h3>The Problem It Solves</h3>
+              <p>
+                Shuffling files over USB drives, losing long builds when Wi-Fi blips, or rebooting a whole workstation because one script stalled costs hours. Remote shells, incremental syncs, and process inspection let you manage both machines calmly from one desk.
+              </p>
+            </div>
+            <div class="why-panel">
+              <h3>The Mental Model</h3>
+              <p>
+                Think of an IP address as a street building and a port number like <code class="cmd-inline">8840</code> as an apartment mailbox. <code class="cmd-inline">ssh</code> opens an encrypted hallway into the remote building, while <code class="cmd-inline">tmux</code> keeps a desk lamp on even when you step out.
+              </p>
+            </div>
+          </div>
+
+          <section class="accordion" aria-label="Cross-machine safety notes">
+            <details class="disclosure">
+              <summary>Trailing slashes in rsync source paths</summary>
+              <div class="disclosure-body">
+                Writing <code class="cmd-inline">rsync -av site-preview/ dest/</code> (with the trailing slash) copies the contents inside <code class="cmd-inline">site-preview</code> directly into <code class="cmd-inline">dest/</code>. Always run <code class="cmd-inline">--dry-run</code> first so you see the exact file plan before any bytes move.
+              </div>
+            </details>
+            <details class="disclosure">
+              <summary>Polite SIGTERM (kill) vs. immediate SIGKILL (kill -9)</summary>
+              <div class="disclosure-body">
+                Plain <code class="cmd-inline">kill &lt;PID&gt;</code> sends <code class="cmd-inline">SIGTERM</code>, giving a process a chance to flush files and close sockets cleanly. Reserve <code class="cmd-inline">kill -9 &lt;PID&gt;</code> strictly for frozen tasks that ignore <code class="cmd-inline">SIGTERM</code>.
+              </div>
+            </details>
+            <details class="disclosure">
+              <summary>Harmless sandbox target: scripts/slow-worker.py</summary>
+              <div class="disclosure-body">
+                Practice process lookup, port checks, and <code class="cmd-inline">kill</code> against <code class="cmd-inline">scripts/slow-worker.py --port 18840</code> inside <code class="cmd-inline">cli-lab-sandbox/</code>—never against live desktop or system services.
+              </div>
+            </details>
+          </section>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="ref-table-heading">
+      <div class="container">
+        <div class="section-header">
+          <p class="section-eyebrow">Side-by-Side Reference</p>
+          <h2 id="ref-table-heading" class="section-title">Chapter 4 Commands: macOS vs. Ubuntu</h2>
+          <p class="section-subtitle">Remote sessions, incremental transfers, resource telemetry, process control, and port checks.</p>
+        </div>
+
+        <div tabindex="0" role="region" aria-labelledby="ref-table-heading" class="table-wrapper">
+          <table class="cmd-table cmd-table--chapter">
+            <caption>Chapter 4 cross-machine workflow and system control commands compared across macOS and Ubuntu</caption>
+            <thead>
+              <tr>
+                <th scope="col">What You Want to Do</th>
+                <th scope="col">Scope</th>
+                <th scope="col">macOS</th>
+                <th scope="col">Ubuntu</th>
+                <th scope="col">Notes &amp; Safety</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th scope="row">Open encrypted remote shell</th>
+                <td><span class="os-badge os-badge--shared"><span class="ui-icon ui-icon--shared" aria-hidden="true"></span><span>Shared</span></span></td>
+                <td><div class="cmd-well"><code>ssh &lt;user&gt;@&lt;ubuntu-ip&gt;</code><button type="button" class="copy-btn" data-copy-text="ssh <user>@<ubuntu-ip>" aria-label="Copy macOS ssh command"><span class="ui-icon ui-icon--copy" aria-hidden="true"></span><span data-copy-label>Copy</span></button></div></td>
+                <td><div class="cmd-well"><code>ssh &lt;user&gt;@&lt;remote-ip&gt;</code><button type="button" class="copy-btn" data-copy-text="ssh <user>@<remote-ip>" aria-label="Copy Ubuntu ssh command"><span class="ui-icon ui-icon--copy" aria-hidden="true"></span><span data-copy-label>Copy</span></button></div></td>
+                <td>Type <code class="cmd-inline">exit</code> to close the remote connection cleanly.</td>
+              </tr>
+              <tr>
+                <th scope="row">Preview and sync a folder with rsync</th>
+                <td><span class="os-badge os-badge--shared"><span class="ui-icon ui-icon--shared" aria-hidden="true"></span><span>Shared</span></span></td>
+                <td><div class="cmd-well"><code>rsync -avz --dry-run site-preview/ &lt;host&gt;:~/Tutorials/cli-lab-sandbox/site-preview/</code><button type="button" class="copy-btn" data-copy-text="rsync -avz --dry-run site-preview/ <host>:~/Tutorials/cli-lab-sandbox/site-preview/" aria-label="Copy macOS rsync dry-run command"><span class="ui-icon ui-icon--copy" aria-hidden="true"></span><span data-copy-label>Copy</span></button></div></td>
+                <td><div class="cmd-well"><code>rsync -avz --dry-run site-preview/ &lt;host&gt;:~/Tutorials/cli-lab-sandbox/site-preview/</code><button type="button" class="copy-btn" data-copy-text="rsync -avz --dry-run site-preview/ <host>:~/Tutorials/cli-lab-sandbox/site-preview/" aria-label="Copy Ubuntu rsync dry-run command"><span class="ui-icon ui-icon--copy" aria-hidden="true"></span><span data-copy-label>Copy</span></button></div></td>
+                <td>Drop <code class="cmd-inline">--dry-run</code> once verified; transfers changed bytes only.</td>
+              </tr>
+              <tr>
+                <th scope="row">Detach &amp; reattach persistent tmux session</th>
+                <td><span class="os-badge os-badge--shared"><span class="ui-icon ui-icon--shared" aria-hidden="true"></span><span>Shared</span></span></td>
+                <td><div class="cmd-well"><code>tmux new -s lab-watch &amp;&amp; tmux attach -t lab-watch</code><button type="button" class="copy-btn" data-copy-text="tmux new -s lab-watch" aria-label="Copy macOS tmux command"><span class="ui-icon ui-icon--copy" aria-hidden="true"></span><span data-copy-label>Copy</span></button></div></td>
+                <td><div class="cmd-well"><code>tmux new -s lab-watch &amp;&amp; tmux attach -t lab-watch</code><button type="button" class="copy-btn" data-copy-text="tmux new -s lab-watch" aria-label="Copy Ubuntu tmux command"><span class="ui-icon ui-icon--copy" aria-hidden="true"></span><span data-copy-label>Copy</span></button></div></td>
+                <td>Press <code class="cmd-inline">Ctrl+B</code> then <code class="cmd-inline">D</code> to detach; <code class="cmd-inline">tmux ls</code> lists sessions.</td>
+              </tr>
+              <tr>
+                <th scope="row">Check disk, RAM &amp; NVIDIA GPU</th>
+                <td><span class="os-badge os-badge--compare"><span class="ui-icon ui-icon--compare" aria-hidden="true"></span><span>Compare</span></span></td>
+                <td><div class="cmd-well"><code>df -h . &amp;&amp; du -sh * &amp;&amp; top -l 1 | head -n 10</code><button type="button" class="copy-btn" data-copy-text="df -h . && du -sh * && top -l 1 | head -n 10" aria-label="Copy macOS resource monitor command"><span class="ui-icon ui-icon--copy" aria-hidden="true"></span><span data-copy-label>Copy</span></button></div></td>
+                <td><div class="cmd-well"><code>df -h . &amp;&amp; du -sh * &amp;&amp; free -h &amp;&amp; nvidia-smi</code><button type="button" class="copy-btn" data-copy-text="df -h . && du -sh * && free -h && nvidia-smi" aria-label="Copy Ubuntu resource and GPU monitor command"><span class="ui-icon ui-icon--copy" aria-hidden="true"></span><span data-copy-label>Copy</span></button></div></td>
+                <td><code class="cmd-inline">free -h</code> and <code class="cmd-inline">nvidia-smi</code> report Ubuntu RAM and GPU VRAM.</td>
+              </tr>
+              <tr>
+                <th scope="row">Find a PID &amp; stop it cleanly</th>
+                <td><span class="os-badge os-badge--shared"><span class="ui-icon ui-icon--shared" aria-hidden="true"></span><span>Shared</span></span></td>
+                <td><div class="cmd-well"><code>pgrep -fl slow-worker &amp;&amp; kill &lt;PID&gt;</code><button type="button" class="copy-btn" data-copy-text="pgrep -fl slow-worker" aria-label="Copy macOS pgrep command"><span class="ui-icon ui-icon--copy" aria-hidden="true"></span><span data-copy-label>Copy</span></button></div></td>
+                <td><div class="cmd-well"><code>pgrep -fl slow-worker &amp;&amp; kill &lt;PID&gt;</code><button type="button" class="copy-btn" data-copy-text="pgrep -fl slow-worker" aria-label="Copy Ubuntu pgrep command"><span class="ui-icon ui-icon--copy" aria-hidden="true"></span><span data-copy-label>Copy</span></button></div></td>
+                <td>Re-run <code class="cmd-inline">pgrep</code> afterward to confirm the process exited.</td>
+              </tr>
+              <tr>
+                <th scope="row">Check port owner &amp; HTTP status</th>
+                <td><span class="os-badge os-badge--compare"><span class="ui-icon ui-icon--compare" aria-hidden="true"></span><span>Compare</span></span></td>
+                <td><div class="cmd-well"><code>lsof -i :18840 &amp;&amp; curl -I http://127.0.0.1:18840</code><button type="button" class="copy-btn" data-copy-text="lsof -i :18840 && curl -I http://127.0.0.1:18840" aria-label="Copy macOS port check command"><span class="ui-icon ui-icon--copy" aria-hidden="true"></span><span data-copy-label>Copy</span></button></div></td>
+                <td><div class="cmd-well"><code>ss -tulpn | grep 18840 &amp;&amp; curl -I http://127.0.0.1:18840</code><button type="button" class="copy-btn" data-copy-text="ss -tulpn | grep 18840 && curl -I http://127.0.0.1:18840" aria-label="Copy Ubuntu port check command"><span class="ui-icon ui-icon--copy" aria-hidden="true"></span><span data-copy-label>Copy</span></button></div></td>
+                <td>Solves "Address already in use" errors in seconds.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <nav class="chapter-pager" aria-label="Chapter pagination">
+          <a class="pager-card" href="./chapter-03.html">
+            <span class="pager-kicker">Previous Chapter</span>
+            <strong>Chapter 3: macOS vs. Ubuntu &mdash; Where They Actually Differ</strong>
+          </a>
+          <a class="pager-card" href="../index.html#chapters">
+            <span class="pager-kicker">Series Hub</span>
+            <strong>Return to Overview</strong>
+          </a>
+          <a class="pager-card" href="./chapter-05.html">
+            <span class="pager-kicker">Next Chapter</span>
+            <strong>Chapter 5: Interacting with GitHub from the CLI</strong>
+          </a>
+        </nav>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p>Command Craft &mdash; Chapter 4. All video, captions, styles, and scripts load locally.</p>
+      <p><a href="../index.html">Back to Series Overview</a> &bull; <a href="#main-content">Back to top</a></p>
+    </div>
+  </footer>
+
+  <div id="sr-live" class="visually-hidden" aria-live="polite" aria-atomic="true"></div>
+</body>
+</html>

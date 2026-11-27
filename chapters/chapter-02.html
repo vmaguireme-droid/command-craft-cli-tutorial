@@ -1,0 +1,576 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="color-scheme" content="light dark">
+  <script>
+    try {
+      var savedTheme = localStorage.getItem("cli-tutorial-theme");
+      if (savedTheme === "light" || savedTheme === "dark") {
+        document.querySelector('meta[name="color-scheme"]').content = savedTheme;
+      }
+    } catch (e) {}
+  </script>
+  <title>Chapter 2: Reading Files &amp; Logs, Searching, Chaining Tools &amp; Permissions | Command Craft</title>
+  <link rel="stylesheet" href="../assets/css/styles.css">
+  <script defer src="../assets/data/series-data.js"></script>
+  <script defer src="../assets/js/app.js"></script>
+</head>
+<body>
+  <a href="#main-content" class="skip-link visually-hidden">Skip to main content</a>
+
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="../index.html">
+        <span class="crest" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect x="2" y="4" width="20" height="16" rx="3"/>
+            <polyline points="7 10 10 13 7 16"/>
+            <line x1="12" y1="16" x2="17" y2="16"/>
+          </svg>
+        </span>
+        <span>
+          <span class="brand-eyebrow">macOS &amp; Ubuntu Field Guide</span>
+          <span class="brand-name">Command Craft</span>
+        </span>
+      </a>
+
+      <div class="header-controls">
+        <nav class="site-nav" aria-label="Primary">
+          <button
+            class="menu-button"
+            type="button"
+            popovertarget="site-menu"
+            popovertargetaction="toggle"
+            aria-controls="site-menu"
+          >
+            <span class="ui-icon ui-icon--menu" aria-hidden="true"></span>
+            <span>Menu</span>
+          </button>
+
+          <ul id="site-menu" class="site-menu" popover="auto">
+            <li><a href="../index.html">Overview</a></li>
+            <li class="nav-dropdown">
+              <button
+                class="dropdown-trigger"
+                type="button"
+                aria-expanded="false"
+                aria-controls="chapters-menu"
+                popovertarget="chapters-menu"
+              >
+                <span>Chapters</span>
+                <span class="ui-icon ui-icon--chevron" aria-hidden="true"></span>
+              </button>
+              <ul id="chapters-menu" class="dropdown-list">
+                <li><a href="./chapter-01.html"><span>01. Navigation &amp; Files</span><span class="nav-queue-tag">Ch 01</span></a></li>
+                <li><a href="./chapter-02.html" aria-current="page"><span>02. Logs, Search &amp; Pipes</span><span class="nav-queue-tag">Ch 02</span></a></li>
+                <li><a href="./chapter-03.html"><span>03. macOS vs. Ubuntu</span><span class="nav-queue-tag">Ch 03</span></a></li>
+                <li><a href="./chapter-04.html"><span>04. SSH, rsync &amp; tmux</span><span class="nav-queue-tag">Ch 04</span></a></li>
+                <li><a href="./chapter-05.html"><span>05. GitHub from CLI</span><span class="nav-queue-tag">Ch 05</span></a></li>
+                <li><a href="./chapter-06.html"><span>06. Cloudflare from CLI</span><span class="nav-queue-tag">Ch 06</span></a></li>
+              </ul>
+            </li>
+            <li><a href="../index.html#quick-reference">Quick Reference</a></li>
+          </ul>
+        </nav>
+
+        <button id="theme-toggle" class="theme-toggle" type="button">
+          <span class="theme-opt-dark">
+            <span class="ui-icon ui-icon--moon" aria-hidden="true"></span>
+            <span>Dark <span class="visually-hidden">theme (switch from light)</span></span>
+          </span>
+          <span class="theme-opt-light">
+            <span class="ui-icon ui-icon--sun" aria-hidden="true"></span>
+            <span>Light <span class="visually-hidden">theme (switch from dark)</span></span>
+          </span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="chapter-hero" aria-labelledby="main-content">
+      <div class="container">
+        <nav class="breadcrumb" aria-label="Breadcrumb">
+          <ol>
+            <li><a href="../index.html">Overview</a></li>
+            <li aria-hidden="true">/</li>
+            <li aria-current="page">Chapter 02</li>
+
+            <li class="segment-item" data-start="612.208" data-end="624.208" data-title="Outro: Chapter Wrap-Up">
+              <div class="segment-header">
+                <button type="button" class="segment-jump" data-start="612">
+                  <span class="segment-time">10:12</span>
+                  <span>Outro: Chapter Wrap-Up</span>
+                </button>
+                <span class="os-badge os-badge--shared"><span class="ui-icon ui-icon--shared" aria-hidden="true"></span><span>Shared</span></span>
+              </div>
+              <p class="segment-desc">Recap Chapter 2 milestones and preview the next chapter.</p>
+            </li>
+          </ol>
+        </nav>
+
+        <div class="chapter-hero-top">
+          <div class="chapter-meta-badges">
+            <span class="status-pill status-pill--live">
+              <span class="ui-icon ui-icon--check" aria-hidden="true"></span>
+              <span>Chapter 02</span>
+            </span>
+            <span class="os-badge os-badge--shared">
+              <span class="ui-icon ui-icon--shared" aria-hidden="true"></span>
+              <span>Shared Unix Core + sudo</span>
+            </span>
+            <span class="status-pill" id="chapter-runtime-pill">Runtime: 10:22</span>
+          </div>
+
+          <button type="button" id="completion-toggle" class="completion-toggle" aria-pressed="false">
+            <span class="ui-icon ui-icon--check" aria-hidden="true"></span>
+            <span data-completion-label>Mark chapter complete</span>
+          </button>
+        </div>
+
+        <h1 id="main-content" tabindex="-1" class="section-title">Chapter 2: Reading Files &amp; Logs, Searching, Chaining Tools &amp; Permissions</h1>
+        <p class="section-subtitle">
+          Inspect short configs and live streaming logs without cluttering your screen, locate files with find and text with grep, compose small commands with pipes and output redirection, and demystify rwx permissions and sudo.
+        </p>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="player-heading">
+      <div class="container studio-layout">
+        <div>
+          <h2 id="player-heading" class="visually-hidden">Chapter 2 Video Player and Transcript</h2>
+          <div class="video-shell">
+            <video
+              id="chapter-video"
+              class="video-player"
+              data-chapter-id="02"
+              controls
+              preload="metadata"
+              width="1920"
+              height="1080"
+              poster="./media/ch02-poster.webp"
+              playsinline
+            >
+              <source src="./media/ch02.mp4" type="video/mp4">
+              <track src="./media/ch02.vtt" kind="captions" srclang="en" label="English" default>
+              <p>Your browser cannot play embedded MP4 video. <a href="./media/ch02.mp4">Download Chapter 2 video (MP4)</a>.</p>
+            </video>
+          </div>
+
+          <div class="player-controls-bar">
+            <span id="player-status">Ready &mdash; press Play or choose any timestamped section.</span>
+            <button type="button" id="resume-btn" class="btn btn--secondary" hidden>Resume</button>
+          </div>
+
+          <details class="disclosure" id="transcript-accordion">
+            <summary>Expand verbatim transcript (synced to video)</summary>
+            <div class="disclosure-body">
+              <p>Select any timestamp below to jump directly to that spoken explanation in the video.</p>
+              <div id="transcript-cues" class="transcript-list" data-vtt-src="./media/ch02.vtt">
+                                <div class="cue-row" data-cue-start="0.150" data-cue-end="5.909"><button type="button" class="cue-jump" aria-label="Seek video to 00:00">00:00</button><span>Welcome to Chapter Two. Now we inspect live logs, search inside files, chain</span></div>
+                <div class="cue-row" data-cue-start="5.909" data-cue-end="9.850"><button type="button" class="cue-jump" aria-label="Seek video to 00:05">00:05</button><span>commands with pipes, and demystify file permissions.</span></div>
+                <div class="cue-row" data-cue-start="10.000" data-cue-end="14.353"><button type="button" class="cue-jump" aria-label="Seek video to 00:10">00:10</button><span>Dumping a five-thousand-line log file straight onto your screen scrolls past in</span></div>
+                <div class="cue-row" data-cue-start="14.353" data-cue-end="18.376"><button type="button" class="cue-jump" aria-label="Seek video to 00:14">00:14</button><span>a blur, leaving you scrolling endlessly just to read the first few lines.</span></div>
+                <div class="cue-row" data-cue-start="18.750" data-cue-end="23.557"><button type="button" class="cue-jump" aria-label="Seek video to 00:18">00:18</button><span>Instead of one blunt tool, Unix gives you four focused readers: one for short</span></div>
+                <div class="cue-row" data-cue-start="23.557" data-cue-end="27.678"><button type="button" class="cue-jump" aria-label="Seek video to 00:23">00:23</button><span>postcards, one scrollable book viewer, and two quick edge peekers.</span></div>
+                <div class="cue-row" data-cue-start="28.208" data-cue-end="32.710"><button type="button" class="cue-jump" aria-label="Seek video to 00:28">00:28</button><span>Use cat for short configs, head for the top lines, tail for the newest bottom</span></div>
+                <div class="cue-row" data-cue-start="32.710" data-cue-end="35.984"><button type="button" class="cue-jump" aria-label="Seek video to 00:32">00:32</button><span>lines, and less to scroll or search large files cleanly.</span></div>
+                <div class="cue-row" data-cue-start="36.500" data-cue-end="40.783"><button type="button" class="cue-jump" aria-label="Seek video to 00:36">00:36</button><span>Let us start with cat on configs slash app.conf, a concise nine-line</span></div>
+                <div class="cue-row" data-cue-start="40.783" data-cue-end="45.380"><button type="button" class="cue-jump" aria-label="Seek video to 00:40">00:40</button><span>configuration file inside our sandbox that fits easily inside one screen.</span></div>
+                <div class="cue-row" data-cue-start="45.833" data-cue-end="51.378"><button type="button" class="cue-jump" aria-label="Seek video to 00:45">00:45</button><span>All nine lines appear immediately, showing APP_NAME set to HarborStudioPreview and</span></div>
+                <div class="cue-row" data-cue-start="51.378" data-cue-end="56.585"><button type="button" class="cue-jump" aria-label="Seek video to 00:51">00:51</button><span>LISTEN_PORT set to eighty-eight forty, followed right away by a fresh prompt.</span></div>
+                <div class="cue-row" data-cue-start="57.083" data-cue-end="62.057"><button type="button" class="cue-jump" aria-label="Seek video to 00:57">00:57</button><span>When inspecting a data spreadsheet, you often only need the column headers and a</span></div>
+                <div class="cue-row" data-cue-start="62.057" data-cue-end="66.035"><button type="button" class="cue-jump" aria-label="Seek video to 01:02">01:02</button><span>few sample rows. Let us run head dash n five on our summary CSV.</span></div>
+                <div class="cue-row" data-cue-start="66.500" data-cue-end="71.598"><button type="button" class="cue-jump" aria-label="Seek video to 01:06">01:06</button><span>Head prints the exact header line—month, channel, views, minutes_watched, and</span></div>
+                <div class="cue-row" data-cue-start="71.598" data-cue-end="76.100"><button type="button" class="cue-jump" aria-label="Seek video to 01:11">01:11</button><span>status—plus the first four data rows without flooding your terminal.</span></div>
+                <div class="cue-row" data-cue-start="76.583" data-cue-end="81.366"><button type="button" class="cue-jump" aria-label="Seek video to 01:16">01:16</button><span>Log files grow at the bottom, so the newest events always live at the end. Let</span></div>
+                <div class="cue-row" data-cue-start="81.366" data-cue-end="84.983"><button type="button" class="cue-jump" aria-label="Seek video to 01:21">01:21</button><span>us check the last eight lines of studio-web.log using tail.</span></div>
+                <div class="cue-row" data-cue-start="85.417" data-cue-end="89.421"><button type="button" class="cue-jump" aria-label="Seek video to 01:25">01:25</button><span>Tail immediately reveals the latest timestamps from fourteen twenty-five</span></div>
+                <div class="cue-row" data-cue-start="89.421" data-cue-end="93.869"><button type="button" class="cue-jump" aria-label="Seek video to 01:29">01:29</button><span>through fourteen thirty-one, including an ERROR line about a missing intro-draft</span></div>
+                <div class="cue-row" data-cue-start="93.869" data-cue-end="94.537"><button type="button" class="cue-jump" aria-label="Seek video to 01:33">01:33</button><span>video asset.</span></div>
+                <div class="cue-row" data-cue-start="95.042" data-cue-end="99.728"><button type="button" class="cue-jump" aria-label="Seek video to 01:35">01:35</button><span>To read and search an entire log calmly, open it with less logs slash</span></div>
+                <div class="cue-row" data-cue-start="99.728" data-cue-end="105.026"><button type="button" class="cue-jump" aria-label="Seek video to 01:39">01:39</button><span>studio-web.log, type slash ERROR to jump between matches, and press q to quit.</span></div>
+                <div class="cue-row" data-cue-start="105.458" data-cue-end="110.242"><button type="button" class="cue-jump" aria-label="Seek video to 01:45">01:45</button><span>Inside less, every screenful pauses patiently until you tap Space or search,</span></div>
+                <div class="cue-row" data-cue-start="110.242" data-cue-end="114.458"><button type="button" class="cue-jump" aria-label="Seek video to 01:50">01:50</button><span>and pressing q restores your clean prompt on both macOS and Ubuntu.</span></div>
+                <div class="cue-row" data-cue-start="114.792" data-cue-end="119.490"><button type="button" class="cue-jump" aria-label="Seek video to 01:54">01:54</button><span>When a web server or background script is actively running, reading a static log</span></div>
+                <div class="cue-row" data-cue-start="119.490" data-cue-end="123.072"><button type="button" class="cue-jump" aria-label="Seek video to 01:59">01:59</button><span>snapshot only shows what happened before you ran the command.</span></div>
+                <div class="cue-row" data-cue-start="123.625" data-cue-end="128.447"><button type="button" class="cue-jump" aria-label="Seek video to 02:03">02:03</button><span>Adding dash f, short for follow, turns tail into a live ticker tape. It stays</span></div>
+                <div class="cue-row" data-cue-start="128.447" data-cue-end="133.081"><button type="button" class="cue-jump" aria-label="Seek video to 02:08">02:08</button><span>open, printing newly appended lines immediately until you press Control C.</span></div>
+                <div class="cue-row" data-cue-start="133.583" data-cue-end="138.948"><button type="button" class="cue-jump" aria-label="Seek video to 02:13">02:13</button><span>Let us start our safe sandbox event writer in the background with dot slash logs</span></div>
+                <div class="cue-row" data-cue-start="138.948" data-cue-end="142.367"><button type="button" class="cue-jump" aria-label="Seek video to 02:18">02:18</button><span>slash stream-generator.sh followed by an ampersand.</span></div>
+                <div class="cue-row" data-cue-start="142.833" data-cue-end="147.638"><button type="button" class="cue-jump" aria-label="Seek video to 02:22">02:22</button><span>The ampersand tells the shell to run the helper in the background, printing job one</span></div>
+                <div class="cue-row" data-cue-start="147.638" data-cue-end="150.705"><button type="button" class="cue-jump" aria-label="Seek video to 02:27">02:27</button><span>with process ID sixty thousand two hundred sixty-one.</span></div>
+                <div class="cue-row" data-cue-start="151.208" data-cue-end="155.591"><button type="button" class="cue-jump" aria-label="Seek video to 02:31">02:31</button><span>Now let us watch logs slash live-events.log in real time by running</span></div>
+                <div class="cue-row" data-cue-start="155.591" data-cue-end="160.496"><button type="button" class="cue-jump" aria-label="Seek video to 02:35">02:35</button><span>tail dash f logs slash live-events.log and observing new heartbeats arrive.</span></div>
+                <div class="cue-row" data-cue-start="160.958" data-cue-end="165.909"><button type="button" class="cue-jump" aria-label="Seek video to 02:40">02:40</button><span>Fresh INFO heartbeat lines stream onto the screen once per second. Pressing Control C</span></div>
+                <div class="cue-row" data-cue-start="165.909" data-cue-end="170.102"><button type="button" class="cue-jump" aria-label="Seek video to 02:45">02:45</button><span>detaches our viewer cleanly without touching or truncating the log file.</span></div>
+                <div class="cue-row" data-cue-start="170.583" data-cue-end="175.867"><button type="button" class="cue-jump" aria-label="Seek video to 02:50">02:50</button><span>To stop our temporary sandbox stream generator and restore the initial log</span></div>
+                <div class="cue-row" data-cue-start="175.867" data-cue-end="179.079"><button type="button" class="cue-jump" aria-label="Seek video to 02:55">02:55</button><span>state, let us run dot slash reset-sandbox.sh.</span></div>
+                <div class="cue-row" data-cue-start="179.542" data-cue-end="184.111"><button type="button" class="cue-jump" aria-label="Seek video to 02:59">02:59</button><span>Reset finishes in under a second, confirming all twenty-nine seeded files</span></div>
+                <div class="cue-row" data-cue-start="184.111" data-cue-end="187.366"><button type="button" class="cue-jump" aria-label="Seek video to 03:04">03:04</button><span>are tidy on both macOS and Ubuntu before we move on.</span></div>
+                <div class="cue-row" data-cue-start="187.708" data-cue-end="192.184"><button type="button" class="cue-jump" aria-label="Seek video to 03:07">03:07</button><span>Trying to remember whether a document lives inside reports, reports slash</span></div>
+                <div class="cue-row" data-cue-start="192.184" data-cue-end="196.660"><button type="button" class="cue-jump" aria-label="Seek video to 03:12">03:12</button><span>archive, or notes slows you down when projects grow beyond a few folders.</span></div>
+                <div class="cue-row" data-cue-start="197.208" data-cue-end="202.348"><button type="button" class="cue-jump" aria-label="Seek video to 03:17">03:17</button><span>Inside a known folder, shell wildcards help: an asterisk matches any run of</span></div>
+                <div class="cue-row" data-cue-start="202.348" data-cue-end="207.624"><button type="button" class="cue-jump" aria-label="Seek video to 03:22">03:22</button><span>characters, while a question mark matches any single character like q3 or q4.</span></div>
+                <div class="cue-row" data-cue-start="208.000" data-cue-end="212.498"><button type="button" class="cue-jump" aria-label="Seek video to 03:28">03:28</button><span>When a file could sit in any nested subfolder, use find. Always wrap the</span></div>
+                <div class="cue-row" data-cue-start="212.498" data-cue-end="216.496"><button type="button" class="cue-jump" aria-label="Seek video to 03:32">03:32</button><span>pattern in quotes so find itself searches every branch downward.</span></div>
+                <div class="cue-row" data-cue-start="217.000" data-cue-end="222.295"><button type="button" class="cue-jump" aria-label="Seek video to 03:37">03:37</button><span>First, let us match all CSV files inside the reports directory by running ls</span></div>
+                <div class="cue-row" data-cue-start="222.295" data-cue-end="224.176"><button type="button" class="cue-jump" aria-label="Seek video to 03:42">03:42</button><span>reports slash star dot csv.</span></div>
+                <div class="cue-row" data-cue-start="224.625" data-cue-end="229.689"><button type="button" class="cue-jump" aria-label="Seek video to 03:44">03:44</button><span>The shell expands the asterisk before ls runs, listing both twenty twenty-six q3</span></div>
+                <div class="cue-row" data-cue-start="229.689" data-cue-end="233.361"><button type="button" class="cue-jump" aria-label="Seek video to 03:49">03:49</button><span>summary and q4 forecast while skipping the archive folder.</span></div>
+                <div class="cue-row" data-cue-start="233.875" data-cue-end="238.898"><button type="button" class="cue-jump" aria-label="Seek video to 03:53">03:53</button><span>Now let us search from dot, our current folder, across every nested directory for</span></div>
+                <div class="cue-row" data-cue-start="238.898" data-cue-end="241.627"><button type="button" class="cue-jump" aria-label="Seek video to 03:58">03:58</button><span>files ending in dot log using find and sort.</span></div>
+                <div class="cue-row" data-cue-start="242.083" data-cue-end="246.804"><button type="button" class="cue-jump" aria-label="Seek video to 04:02">04:02</button><span>Find walks every nested branch automatically and prints live-events.log,</span></div>
+                <div class="cue-row" data-cue-start="246.804" data-cue-end="251.131"><button type="button" class="cue-jump" aria-label="Seek video to 04:06">04:06</button><span>studio-web.log, and worker-sync.log cleanly in alphabetical order.</span></div>
+                <div class="cue-row" data-cue-start="251.625" data-cue-end="256.158"><button type="button" class="cue-jump" aria-label="Seek video to 04:11">04:11</button><span>If you are unsure about uppercase or lowercase letters, swap dash name for dash</span></div>
+                <div class="cue-row" data-cue-start="256.158" data-cue-end="258.969"><button type="button" class="cue-jump" aria-label="Seek video to 04:16">04:16</button><span>i-name, like find dot dash iname star notes star.</span></div>
+                <div class="cue-row" data-cue-start="259.417" data-cue-end="264.633"><button type="button" class="cue-jump" aria-label="Seek video to 04:19">04:19</button><span>It locates both the top-level notes folder and twenty twenty-five annual-notes.txt</span></div>
+                <div class="cue-row" data-cue-start="264.633" data-cue-end="268.513"><button type="button" class="cue-jump" aria-label="Seek video to 04:24">04:24</button><span>tucked inside reports slash archive on both macOS and Ubuntu.</span></div>
+                <div class="cue-row" data-cue-start="268.875" data-cue-end="273.797"><button type="button" class="cue-jump" aria-label="Seek video to 04:28">04:28</button><span>Knowing a file&#x27;s name helps, yet often you only remember a phrase inside it—like an</span></div>
+                <div class="cue-row" data-cue-start="273.797" data-cue-end="277.059"><button type="button" class="cue-jump" aria-label="Seek video to 04:33">04:33</button><span>error word or a port number such as eighty-eight forty.</span></div>
+                <div class="cue-row" data-cue-start="277.625" data-cue-end="283.050"><button type="button" class="cue-jump" aria-label="Seek video to 04:37">04:37</button><span>While find checks filenames, grep scans lines of text inside files. Combine dash r</span></div>
+                <div class="cue-row" data-cue-start="283.050" data-cue-end="287.417"><button type="button" class="cue-jump" aria-label="Seek video to 04:43">04:43</button><span>for recursive, dash n for line numbers, and dash i to ignore case.</span></div>
+                <div class="cue-row" data-cue-start="287.917" data-cue-end="293.071"><button type="button" class="cue-jump" aria-label="Seek video to 04:47">04:47</button><span>Let us pull every line containing the word ERROR out of logs slash studio-web.log</span></div>
+                <div class="cue-row" data-cue-start="293.071" data-cue-end="294.853"><button type="button" class="cue-jump" aria-label="Seek video to 04:53">04:53</button><span>using a single grep command.</span></div>
+                <div class="cue-row" data-cue-start="295.292" data-cue-end="300.063"><button type="button" class="cue-jump" aria-label="Seek video to 04:55">04:55</button><span>Out of thirty-two log lines, grep prints solely the three matching errors: the</span></div>
+                <div class="cue-row" data-cue-start="300.063" data-cue-end="304.957"><button type="button" class="cue-jump" aria-label="Seek video to 05:00">05:00</button><span>five-oh-two timeout, connection refused on eighty-eight ninety-nine, and missing</span></div>
+                <div class="cue-row" data-cue-start="304.957" data-cue-end="305.324"><button type="button" class="cue-jump" aria-label="Seek video to 05:04">05:04</button><span>asset.</span></div>
+                <div class="cue-row" data-cue-start="305.833" data-cue-end="310.238"><button type="button" class="cue-jump" aria-label="Seek video to 05:05">05:05</button><span>When you just want to know how often an event occurred, add dash c to count</span></div>
+                <div class="cue-row" data-cue-start="310.238" data-cue-end="313.057"><button type="button" class="cue-jump" aria-label="Seek video to 05:10">05:10</button><span>matching lines, checking WARN in studio-web.log.</span></div>
+                <div class="cue-row" data-cue-start="313.500" data-cue-end="317.709"><button type="button" class="cue-jump" aria-label="Seek video to 05:13">05:13</button><span>Grep prints the single number five, summarizing every warning across the file</span></div>
+                <div class="cue-row" data-cue-start="317.709" data-cue-end="319.404"><button type="button" class="cue-jump" aria-label="Seek video to 05:17">05:17</button><span>without cluttering your screen.</span></div>
+                <div class="cue-row" data-cue-start="319.917" data-cue-end="324.655"><button type="button" class="cue-jump" aria-label="Seek video to 05:19">05:19</button><span>Now let us hunt for port eighty-eight forty across three directories at</span></div>
+                <div class="cue-row" data-cue-start="324.655" data-cue-end="328.125"><button type="button" class="cue-jump" aria-label="Seek video to 05:24">05:24</button><span>once—notes, configs, and logs—using grep dash r-n-i.</span></div>
+                <div class="cue-row" data-cue-start="328.583" data-cue-end="333.791"><button type="button" class="cue-jump" aria-label="Seek video to 05:28">05:28</button><span>Grep pinpoints the exact file path and line number everywhere it appears, from</span></div>
+                <div class="cue-row" data-cue-start="333.791" data-cue-end="338.063"><button type="button" class="cue-jump" aria-label="Seek video to 05:33">05:33</button><span>daily-standup line five to app.conf line six and studio-web.log.</span></div>
+                <div class="cue-row" data-cue-start="338.583" data-cue-end="344.091"><button type="button" class="cue-jump" aria-label="Seek video to 05:38">05:38</button><span>Finally, adding dash E lets you search for more than one word separated by a vertical</span></div>
+                <div class="cue-row" data-cue-start="344.091" data-cue-end="347.007"><button type="button" class="cue-jump" aria-label="Seek video to 05:44">05:44</button><span>bar, like ERROR or TIMEOUT inside logs slash.</span></div>
+                <div class="cue-row" data-cue-start="347.458" data-cue-end="352.711"><button type="button" class="cue-jump" aria-label="Seek video to 05:47">05:47</button><span>Notice line ten of worker-sync.log appears right beside the three studio-web</span></div>
+                <div class="cue-row" data-cue-start="352.711" data-cue-end="356.098"><button type="button" class="cue-jump" aria-label="Seek video to 05:52">05:52</button><span>errors—identical syntax on both macOS and Ubuntu.</span></div>
+                <div class="cue-row" data-cue-start="356.458" data-cue-end="360.966"><button type="button" class="cue-jump" aria-label="Seek video to 05:56">05:56</button><span>Unix tools stay simple because each command handles one small task well.</span></div>
+                <div class="cue-row" data-cue-start="360.966" data-cue-end="365.975"><button type="button" class="cue-jump" aria-label="Seek video to 06:00">06:00</button><span>Instead of writing custom code to filter, sort, and save text, you snap commands</span></div>
+                <div class="cue-row" data-cue-start="365.975" data-cue-end="366.538"><button type="button" class="cue-jump" aria-label="Seek video to 06:05">06:05</button><span>together.</span></div>
+                <div class="cue-row" data-cue-start="367.083" data-cue-end="371.442"><button type="button" class="cue-jump" aria-label="Seek video to 06:07">06:07</button><span>A pipe character sends the left command&#x27;s output straight into the right command. A</span></div>
+                <div class="cue-row" data-cue-start="371.442" data-cue-end="375.747"><button type="button" class="cue-jump" aria-label="Seek video to 06:11">06:11</button><span>single greater-than writes a fresh file, while double greater-than appends safely.</span></div>
+                <div class="cue-row" data-cue-start="376.250" data-cue-end="381.381"><button type="button" class="cue-jump" aria-label="Seek video to 06:16">06:16</button><span>Let us count how many published items sit in our Q3 CSV by piping grep published</span></div>
+                <div class="cue-row" data-cue-start="381.381" data-cue-end="383.882"><button type="button" class="cue-jump" aria-label="Seek video to 06:21">06:21</button><span>straight into wc dash l for line count.</span></div>
+                <div class="cue-row" data-cue-start="384.333" data-cue-end="389.800"><button type="button" class="cue-jump" aria-label="Seek video to 06:24">06:24</button><span>Grep filters out the draft rows, hands only matching lines across the pipe, and</span></div>
+                <div class="cue-row" data-cue-start="389.800" data-cue-end="392.637"><button type="button" class="cue-jump" aria-label="Seek video to 06:29">06:29</button><span>wc dash l prints the exact answer: seven.</span></div>
+                <div class="cue-row" data-cue-start="393.125" data-cue-end="398.412"><button type="button" class="cue-jump" aria-label="Seek video to 06:33">06:33</button><span>Now let us chain grep ERROR into sort, and redirect the sorted result into a new file</span></div>
+                <div class="cue-row" data-cue-start="398.412" data-cue-end="401.957"><button type="button" class="cue-jump" aria-label="Seek video to 06:38">06:38</button><span>called reports slash errors-found.txt using greater-than.</span></div>
+                <div class="cue-row" data-cue-start="402.458" data-cue-end="407.110"><button type="button" class="cue-jump" aria-label="Seek video to 06:42">06:42</button><span>Because output went into the file instead of the screen, the prompt returned</span></div>
+                <div class="cue-row" data-cue-start="407.110" data-cue-end="411.026"><button type="button" class="cue-jump" aria-label="Seek video to 06:47">06:47</button><span>quietly. Let us inspect reports slash errors-found.txt with cat.</span></div>
+                <div class="cue-row" data-cue-start="411.458" data-cue-end="416.667"><button type="button" class="cue-jump" aria-label="Seek video to 06:51">06:51</button><span>All three sorted error entries sit cleanly inside errors-found.txt. Remember that a</span></div>
+                <div class="cue-row" data-cue-start="416.667" data-cue-end="421.562"><button type="button" class="cue-jump" aria-label="Seek video to 06:56">06:56</button><span>single greater-than always replaces any previous contents in that target file.</span></div>
+                <div class="cue-row" data-cue-start="422.042" data-cue-end="425.712"><button type="button" class="cue-jump" aria-label="Seek video to 07:02">07:02</button><span>To add a note at the bottom without erasing those lines, use double</span></div>
+                <div class="cue-row" data-cue-start="425.712" data-cue-end="429.602"><button type="button" class="cue-jump" aria-label="Seek video to 07:05">07:05</button><span>greater-than. Let us append an audit footer and inspect the file again.</span></div>
+                <div class="cue-row" data-cue-start="430.042" data-cue-end="434.732"><button type="button" class="cue-jump" aria-label="Seek video to 07:10">07:10</button><span>Every original error line remains intact, with End of audit appended cleanly</span></div>
+                <div class="cue-row" data-cue-start="434.732" data-cue-end="439.114"><button type="button" class="cue-jump" aria-label="Seek video to 07:14">07:14</button><span>underneath. Pipes and redirection work identically on macOS and Ubuntu.</span></div>
+                <div class="cue-row" data-cue-start="439.458" data-cue-end="444.275"><button type="button" class="cue-jump" aria-label="Seek video to 07:19">07:19</button><span>Sooner or later you download or write a helpful shell script, try to run it, and</span></div>
+                <div class="cue-row" data-cue-start="444.275" data-cue-end="446.322"><button type="button" class="cue-jump" aria-label="Seek video to 07:24">07:24</button><span>immediately hit permission denied.</span></div>
+                <div class="cue-row" data-cue-start="446.875" data-cue-end="452.309"><button type="button" class="cue-jump" aria-label="Seek video to 07:26">07:26</button><span>The permission string in ls dash l is a three-part rulebook: Owner, Group, and</span></div>
+                <div class="cue-row" data-cue-start="452.309" data-cue-end="456.211"><button type="button" class="cue-jump" aria-label="Seek video to 07:32">07:32</button><span>Everyone Else, each with Read, Write, and Execute flags.</span></div>
+                <div class="cue-row" data-cue-start="456.708" data-cue-end="462.398"><button type="button" class="cue-jump" aria-label="Seek video to 07:36">07:36</button><span>Let us see this firsthand by trying to run dot slash scripts slash hello-check.sh</span></div>
+                <div class="cue-row" data-cue-start="462.398" data-cue-end="464.364"><button type="button" class="cue-jump" aria-label="Seek video to 07:42">07:42</button><span>directly inside our sandbox.</span></div>
+                <div class="cue-row" data-cue-start="464.833" data-cue-end="469.554"><button type="button" class="cue-jump" aria-label="Seek video to 07:44">07:44</button><span>The shell refuses with permission denied. That is a safety guard preventing random</span></div>
+                <div class="cue-row" data-cue-start="469.554" data-cue-end="472.777"><button type="button" class="cue-jump" aria-label="Seek video to 07:49">07:49</button><span>plain-text files from running like programs by accident.</span></div>
+                <div class="cue-row" data-cue-start="473.292" data-cue-end="479.423"><button type="button" class="cue-jump" aria-label="Seek video to 07:53">07:53</button><span>Let us inspect the exact rulebook on hello-check.sh using ls dash l scripts</span></div>
+                <div class="cue-row" data-cue-start="479.423" data-cue-end="481.140"><button type="button" class="cue-jump" aria-label="Seek video to 07:59">07:59</button><span>slash hello-check.sh.</span></div>
+                <div class="cue-row" data-cue-start="481.583" data-cue-end="487.759"><button type="button" class="cue-jump" aria-label="Seek video to 08:01">08:01</button><span>Notice dash rw dash r dash dash r dash dash, also called six-forty-four: readable</span></div>
+                <div class="cue-row" data-cue-start="487.759" data-cue-end="491.495"><button type="button" class="cue-jump" aria-label="Seek video to 08:07">08:07</button><span>and writable, with zero x execute flags anywhere.</span></div>
+                <div class="cue-row" data-cue-start="492.000" data-cue-end="497.751"><button type="button" class="cue-jump" aria-label="Seek video to 08:12">08:12</button><span>To flip on the execute flag cleanly for this file, run chmod plus x scripts slash</span></div>
+                <div class="cue-row" data-cue-start="497.751" data-cue-end="498.816"><button type="button" class="cue-jump" aria-label="Seek video to 08:17">08:17</button><span>hello-check.sh.</span></div>
+                <div class="cue-row" data-cue-start="499.333" data-cue-end="504.517"><button type="button" class="cue-jump" aria-label="Seek video to 08:19">08:19</button><span>Let us verify the change with ls dash l scripts slash hello-check.sh before</span></div>
+                <div class="cue-row" data-cue-start="504.517" data-cue-end="506.245"><button type="button" class="cue-jump" aria-label="Seek video to 08:24">08:24</button><span>running the script again.</span></div>
+                <div class="cue-row" data-cue-start="506.708" data-cue-end="512.111"><button type="button" class="cue-jump" aria-label="Seek video to 08:26">08:26</button><span>Look at the permission column now: dash rwx r-x r-x, known as seven-fifty-five,</span></div>
+                <div class="cue-row" data-cue-start="512.111" data-cue-end="514.436"><button type="button" class="cue-jump" aria-label="Seek video to 08:32">08:32</button><span>showing the execute x bits active.</span></div>
+                <div class="cue-row" data-cue-start="514.917" data-cue-end="520.859"><button type="button" class="cue-jump" aria-label="Seek video to 08:34">08:34</button><span>Now let us run dot slash scripts slash hello-check.sh one more time and watch the</span></div>
+                <div class="cue-row" data-cue-start="520.859" data-cue-end="521.373"><button type="button" class="cue-jump" aria-label="Seek video to 08:40">08:40</button><span>result.</span></div>
+                <div class="cue-row" data-cue-start="521.833" data-cue-end="527.608"><button type="button" class="cue-jump" aria-label="Seek video to 08:41">08:41</button><span>It prints the date, the sandbox directory, and Sandbox check passed! This exact chmod</span></div>
+                <div class="cue-row" data-cue-start="527.608" data-cue-end="531.073"><button type="button" class="cue-jump" aria-label="Seek video to 08:47">08:47</button><span>plus x habit works identically on macOS and Ubuntu.</span></div>
+                <div class="cue-row" data-cue-start="531.417" data-cue-end="535.778"><button type="button" class="cue-jump" aria-label="Seek video to 08:51">08:51</button><span>Operating systems lock system-wide folders away from everyday accounts so one</span></div>
+                <div class="cue-row" data-cue-start="535.778" data-cue-end="540.027"><button type="button" class="cue-jump" aria-label="Seek video to 08:55">08:55</button><span>accidental command cannot erase critical files or settings across the whole</span></div>
+                <div class="cue-row" data-cue-start="540.027" data-cue-end="540.537"><button type="button" class="cue-jump" aria-label="Seek video to 09:00">09:00</button><span>computer.</span></div>
+                <div class="cue-row" data-cue-start="541.083" data-cue-end="545.305"><button type="button" class="cue-jump" aria-label="Seek video to 09:01">09:01</button><span>Typing sudo asks for your password and grants administrator authority strictly</span></div>
+                <div class="cue-row" data-cue-start="545.305" data-cue-end="549.363"><button type="button" class="cue-jump" aria-label="Seek video to 09:05">09:05</button><span>for that single command, dropping right back to your normal user afterward.</span></div>
+                <div class="cue-row" data-cue-start="549.750" data-cue-end="554.888"><button type="button" class="cue-jump" aria-label="Seek video to 09:09">09:09</button><span>As a rule of thumb, never run sudo on everyday files, git, or macOS Homebrew;</span></div>
+                <div class="cue-row" data-cue-start="554.888" data-cue-end="558.558"><button type="button" class="cue-jump" aria-label="Seek video to 09:14">09:14</button><span>save it for system directories and Ubuntu apt installs.</span></div>
+                <div class="cue-row" data-cue-start="559.042" data-cue-end="563.513"><button type="button" class="cue-jump" aria-label="Seek video to 09:19">09:19</button><span>Let us check our current identity and group memberships inside the sandbox by</span></div>
+                <div class="cue-row" data-cue-start="563.513" data-cue-end="565.546"><button type="button" class="cue-jump" aria-label="Seek video to 09:23">09:23</button><span>running whoami double-ampersand id.</span></div>
+                <div class="cue-row" data-cue-start="566.000" data-cue-end="570.648"><button type="button" class="cue-jump" aria-label="Seek video to 09:26">09:26</button><span>It shows our regular user account, vincemaguire with uid five hundred one,</span></div>
+                <div class="cue-row" data-cue-start="570.648" data-cue-end="574.856"><button type="button" class="cue-jump" aria-label="Seek video to 09:30">09:30</button><span>which owns everything inside our personal home and sandbox folders.</span></div>
+                <div class="cue-row" data-cue-start="575.375" data-cue-end="580.804"><button type="button" class="cue-jump" aria-label="Seek video to 09:35">09:35</button><span>Now let us inspect a sample Ubuntu service definition stored safely in our sandbox at</span></div>
+                <div class="cue-row" data-cue-start="580.804" data-cue-end="583.103"><button type="button" class="cue-jump" aria-label="Seek video to 09:40">09:40</button><span>configs slash studio-worker.service.</span></div>
+                <div class="cue-row" data-cue-start="583.542" data-cue-end="588.665"><button type="button" class="cue-jump" aria-label="Seek video to 09:43">09:43</button><span>Reading it works without sudo, whereas placing or restarting a real system unit</span></div>
+                <div class="cue-row" data-cue-start="588.665" data-cue-end="592.686"><button type="button" class="cue-jump" aria-label="Seek video to 09:48">09:48</button><span>under slash etc slash systemd would legitimately require sudo.</span></div>
+                <div class="cue-row" data-cue-start="593.167" data-cue-end="598.311"><button type="button" class="cue-jump" aria-label="Seek video to 09:53">09:53</button><span>Let us compare folder ownership directly with ls dash l-d slash etc dot so the</span></div>
+                <div class="cue-row" data-cue-start="598.311" data-cue-end="602.335"><button type="button" class="cue-jump" aria-label="Seek video to 09:58">09:58</button><span>boundary between user space and system space is unmistakable.</span></div>
+                <div class="cue-row" data-cue-start="602.792" data-cue-end="607.593"><button type="button" class="cue-jump" aria-label="Seek video to 10:02">10:02</button><span>Our current sandbox folder belongs to vincemaguire, while slash etc belongs to</span></div>
+                <div class="cue-row" data-cue-start="607.593" data-cue-end="611.840"><button type="button" class="cue-jump" aria-label="Seek video to 10:07">10:07</button><span>root. Knowing that boundary keeps both machines safe and predictable.</span></div>
+                <div class="cue-row" data-cue-start="612.358" data-cue-end="618.652"><button type="button" class="cue-jump" aria-label="Seek video to 10:12">10:12</button><span>You can now read logs, filter results with pipes, and manage permissions confidently.</span></div>
+                <div class="cue-row" data-cue-start="618.652" data-cue-end="622.058"><button type="button" class="cue-jump" aria-label="Seek video to 10:18">10:18</button><span>Next, Chapter Three compares macOS and Ubuntu.</span></div>
+              </div>
+            </div>
+          </details>
+        </div>
+
+        <aside class="timeline-rail" aria-labelledby="timeline-heading">
+          <h2 id="timeline-heading" class="subsection-title">Interactive Section Breakdown</h2>
+          <p class="section-subtitle">Click a timestamp to seek the video, or copy any command directly.</p>
+
+          <ol class="segment-list" id="segment-list">
+            <li class="segment-item" data-start="0.0" data-end="10.0" data-title="Intro: Introduction">
+              <div class="segment-header">
+                <button type="button" class="segment-jump" data-start="0">
+                  <span class="segment-time">00:00</span>
+                  <span>Intro: Series Welcome</span>
+                </button>
+                <span class="os-badge os-badge--shared"><span class="ui-icon ui-icon--shared" aria-hidden="true"></span><span>Shared</span></span>
+              </div>
+              <p class="segment-desc">Transition from navigation into reading logs, searching files, pipes, and permissions.</p>
+            </li>
+
+            <li class="segment-item" data-start="10.0" data-end="114.792" data-title="2.1 Reading Short & Long Files">
+              <div class="segment-header">
+                <button type="button" class="segment-jump" data-start="10">
+                  <span class="segment-time">00:10</span>
+                  <span>2.1 Reading Short &amp; Long Files (cat, less, head, tail)</span>
+                </button>
+                <span class="os-badge os-badge--shared"><span class="ui-icon ui-icon--shared" aria-hidden="true"></span><span>Shared</span></span>
+              </div>
+              <p class="segment-desc">Pick the right reader for configs, CSV headers, recent log lines, or full scrollable files.</p>
+              <div class="segment-cmds">
+                <div class="cmd-well"><code>cat configs/app.conf &amp;&amp; head -n 5 reports/2026-q3-summary.csv</code><button type="button" class="copy-btn" data-copy-text="cat configs/app.conf && head -n 5 reports/2026-q3-summary.csv" aria-label="Copy Section 2.1 cat and head command"><span class="ui-icon ui-icon--copy" aria-hidden="true"></span><span data-copy-label>Copy</span></button></div>
+              </div>
+            </li>
+
+            <li class="segment-item" data-start="114.792" data-end="187.708" data-title="2.2 Watching Live Streaming Logs">
+              <div class="segment-header">
+                <button type="button" class="segment-jump" data-start="115">
+                  <span class="segment-time">01:55</span>
+                  <span>2.2 Watching Live Streaming Logs (tail -f)</span>
+                </button>
+                <span class="os-badge os-badge--shared"><span class="ui-icon ui-icon--shared" aria-hidden="true"></span><span>Shared</span></span>
+              </div>
+              <p class="segment-desc">Follow appended log lines live in real time and exit cleanly with Ctrl+C.</p>
+              <div class="segment-cmds">
+                <div class="cmd-well"><code>tail -f logs/live-events.log</code><button type="button" class="copy-btn" data-copy-text="tail -f logs/live-events.log" aria-label="Copy Section 2.2 tail -f command"><span class="ui-icon ui-icon--copy" aria-hidden="true"></span><span data-copy-label>Copy</span></button></div>
+              </div>
+            </li>
+
+            <li class="segment-item" data-start="187.708" data-end="268.875" data-title="2.3 Finding Files by Name & Wildcards">
+              <div class="segment-header">
+                <button type="button" class="segment-jump" data-start="188">
+                  <span class="segment-time">03:08</span>
+                  <span>2.3 Finding Files &amp; Wildcards (find, *, ?)</span>
+                </button>
+                <span class="os-badge os-badge--shared"><span class="ui-icon ui-icon--shared" aria-hidden="true"></span><span>Shared</span></span>
+              </div>
+              <p class="segment-desc">Match filenames in one folder using * or walk nested directory trees with find.</p>
+              <div class="segment-cmds">
+                <div class="cmd-well"><code>find . -name "*.log" &amp;&amp; find . -iname "*notes*"</code><button type="button" class="copy-btn" data-copy-text='find . -name "*.log" && find . -iname "*notes*"' aria-label="Copy Section 2.3 find command"><span class="ui-icon ui-icon--copy" aria-hidden="true"></span><span data-copy-label>Copy</span></button></div>
+              </div>
+            </li>
+
+            <li class="segment-item" data-start="268.875" data-end="356.458" data-title="2.4 Searching Text Inside Files">
+              <div class="segment-header">
+                <button type="button" class="segment-jump" data-start="269">
+                  <span class="segment-time">04:29</span>
+                  <span>2.4 Searching Text Inside Files (grep, grep -rn)</span>
+                </button>
+                <span class="os-badge os-badge--shared"><span class="ui-icon ui-icon--shared" aria-hidden="true"></span><span>Shared</span></span>
+              </div>
+              <p class="segment-desc">Pinpoint lines matching ERROR or port 8840 across logs, notes, and configs.</p>
+              <div class="segment-cmds">
+                <div class="cmd-well"><code>grep -rni "8840" notes/ configs/ logs/</code><button type="button" class="copy-btn" data-copy-text='grep -rni "8840" notes/ configs/ logs/' aria-label="Copy Section 2.4 recursive grep command"><span class="ui-icon ui-icon--copy" aria-hidden="true"></span><span data-copy-label>Copy</span></button></div>
+              </div>
+            </li>
+
+            <li class="segment-item" data-start="356.458" data-end="439.458" data-title="2.5 Chaining Tools with Pipes & Saving Output">
+              <div class="segment-header">
+                <button type="button" class="segment-jump" data-start="356">
+                  <span class="segment-time">05:56</span>
+                  <span>2.5 Pipes (|) &amp; Redirection (&gt;, &gt;&gt;)</span>
+                </button>
+                <span class="os-badge os-badge--shared"><span class="ui-icon ui-icon--shared" aria-hidden="true"></span><span>Shared</span></span>
+              </div>
+              <p class="segment-desc">Connect small single-purpose tools into an assembly line and save clean reports to disk.</p>
+              <div class="segment-cmds">
+                <div class="cmd-well"><code>grep "ERROR" logs/studio-web.log | sort &gt; reports/errors-found.txt</code><button type="button" class="copy-btn" data-copy-text='grep "ERROR" logs/studio-web.log | sort > reports/errors-found.txt' aria-label="Copy Section 2.5 pipe and redirect command"><span class="ui-icon ui-icon--copy" aria-hidden="true"></span><span data-copy-label>Copy</span></button></div>
+              </div>
+            </li>
+
+            <li class="segment-item" data-start="439.458" data-end="531.417" data-title="2.6 Plain-English File Permissions & chmod +x">
+              <div class="segment-header">
+                <button type="button" class="segment-jump" data-start="439">
+                  <span class="segment-time">07:19</span>
+                  <span>2.6 File Permissions &amp; chmod +x</span>
+                </button>
+                <span class="os-badge os-badge--shared"><span class="ui-icon ui-icon--shared" aria-hidden="true"></span><span>Shared</span></span>
+              </div>
+              <p class="segment-desc">Decode Owner/Group/Other and rwx flags, and resolve Permission denied cleanly.</p>
+              <div class="segment-cmds">
+                <div class="cmd-well"><code>chmod +x scripts/hello-check.sh &amp;&amp; ./scripts/hello-check.sh</code><button type="button" class="copy-btn" data-copy-text="chmod +x scripts/hello-check.sh && ./scripts/hello-check.sh" aria-label="Copy Section 2.6 chmod +x command"><span class="ui-icon ui-icon--copy" aria-hidden="true"></span><span data-copy-label>Copy</span></button></div>
+              </div>
+            </li>
+
+            <li class="segment-item" data-start="531.417" data-end="612.208" data-title="2.7 Administrator Privileges (sudo)">
+              <div class="segment-header">
+                <button type="button" class="segment-jump" data-start="531">
+                  <span class="segment-time">08:51</span>
+                  <span>2.7 Administrator Privileges (sudo)</span>
+                </button>
+                <span class="os-badge os-badge--shared"><span class="ui-icon ui-icon--shared" aria-hidden="true"></span><span>Shared</span></span>
+              </div>
+              <p class="segment-desc">Verify identity with whoami and id, and understand when sudo is appropriate versus unnecessary.</p>
+              <div class="segment-cmds">
+                <div class="cmd-well"><code>whoami &amp;&amp; id</code><button type="button" class="copy-btn" data-copy-text="whoami && id" aria-label="Copy Section 2.7 whoami and id command"><span class="ui-icon ui-icon--copy" aria-hidden="true"></span><span data-copy-label>Copy</span></button></div>
+              </div>
+            </li>
+          </ol>
+        </aside>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="why-heading">
+      <div class="container">
+        <div class="why-card">
+          <p class="section-eyebrow">Core Concept</p>
+          <h2 id="why-heading" class="section-title">Why It Matters</h2>
+
+          <div class="why-grid">
+            <div class="why-panel">
+              <h3>The Problem It Solves</h3>
+              <p>
+                Opening a 5,000-line log file in a plain editor or guessing which config mentions port 8840 wastes time. Learning how to peek, follow live streams, search patterns, and compose commands with pipes gives you instant clarity.
+              </p>
+            </div>
+            <div class="why-panel">
+              <h3>The Mental Model</h3>
+              <p>
+                Think of Unix commands as small assembly-line stations: <code class="cmd-inline">grep</code> filters lines, <code class="cmd-inline">sort</code> arranges them, <code class="cmd-inline">wc -l</code> counts them, and the pipe (<code class="cmd-inline">|</code>) passes text smoothly from one station to the next.
+              </p>
+            </div>
+          </div>
+
+          <section class="accordion" aria-label="Safety notes and common misunderstandings">
+            <details class="disclosure">
+              <summary>Redirect safety: &gt; replaces vs. &gt;&gt; appends</summary>
+              <div class="disclosure-body">
+                A single <code class="cmd-inline">&gt;</code> creates a new file or overwrites an existing file from line 1. Use double <code class="cmd-inline">&gt;&gt;</code> whenever you want to add new lines safely onto the bottom of an existing file.
+              </div>
+            </details>
+            <details class="disclosure">
+              <summary>Decoding rwx permission triplets</summary>
+              <div class="disclosure-body">
+                In <code class="cmd-inline">-rwxr-xr-x</code>, the first character (<code class="cmd-inline">-</code> or <code class="cmd-inline">d</code>) marks file vs. directory, followed by three <code class="cmd-inline">rwx</code> groups for Owner, Group, and Everyone Else. Running <code class="cmd-inline">chmod +x</code> turns on execute permission so a script can run.
+              </div>
+            </details>
+            <details class="disclosure">
+              <summary>When never to use sudo</summary>
+              <div class="disclosure-body">
+                Never prefix everyday file edits, <code class="cmd-inline">git</code>, <code class="cmd-inline">brew</code>, or sandbox scripts with <code class="cmd-inline">sudo</code>. Reserve <code class="cmd-inline">sudo</code> strictly for system-wide directories and system package managers like Ubuntu <code class="cmd-inline">apt</code>.
+              </div>
+            </details>
+          </section>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="ref-table-heading">
+      <div class="container">
+        <div class="section-header">
+          <p class="section-eyebrow">Side-by-Side Reference</p>
+          <h2 id="ref-table-heading" class="section-title">Chapter 2 Commands: macOS vs. Ubuntu</h2>
+          <p class="section-subtitle">Every Chapter 2 inspection, search, pipe, and permission command runs identically on both systems.</p>
+        </div>
+
+        <div tabindex="0" role="region" aria-labelledby="ref-table-heading" class="table-wrapper">
+          <table class="cmd-table cmd-table--chapter">
+            <caption>Chapter 2 reading, searching, piping, and permission commands compared across macOS and Ubuntu</caption>
+            <thead>
+              <tr>
+                <th scope="col">What You Want to Do</th>
+                <th scope="col">Scope</th>
+                <th scope="col">macOS</th>
+                <th scope="col">Ubuntu</th>
+                <th scope="col">Notes &amp; Safety</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th scope="row">View config, CSV header &amp; recent logs</th>
+                <td><span class="os-badge os-badge--shared"><span class="ui-icon ui-icon--shared" aria-hidden="true"></span><span>Shared</span></span></td>
+                <td><div class="cmd-well"><code>head -n 5 reports/2026-q3-summary.csv &amp;&amp; tail -n 8 logs/studio-web.log</code><button type="button" class="copy-btn" data-copy-text="head -n 5 reports/2026-q3-summary.csv && tail -n 8 logs/studio-web.log" aria-label="Copy macOS head and tail command"><span class="ui-icon ui-icon--copy" aria-hidden="true"></span><span data-copy-label>Copy</span></button></div></td>
+                <td><div class="cmd-well"><code>head -n 5 reports/2026-q3-summary.csv &amp;&amp; tail -n 8 logs/studio-web.log</code><button type="button" class="copy-btn" data-copy-text="head -n 5 reports/2026-q3-summary.csv && tail -n 8 logs/studio-web.log" aria-label="Copy Ubuntu head and tail command"><span class="ui-icon ui-icon--copy" aria-hidden="true"></span><span data-copy-label>Copy</span></button></div></td>
+                <td>Use <code class="cmd-inline">less</code> for huge files; press <code class="cmd-inline">/word</code> to search and <code class="cmd-inline">q</code> to exit.</td>
+              </tr>
+              <tr>
+                <th scope="row">Stream new log entries live</th>
+                <td><span class="os-badge os-badge--shared"><span class="ui-icon ui-icon--shared" aria-hidden="true"></span><span>Shared</span></span></td>
+                <td><div class="cmd-well"><code>tail -f logs/live-events.log</code><button type="button" class="copy-btn" data-copy-text="tail -f logs/live-events.log" aria-label="Copy macOS tail -f command"><span class="ui-icon ui-icon--copy" aria-hidden="true"></span><span data-copy-label>Copy</span></button></div></td>
+                <td><div class="cmd-well"><code>tail -f logs/live-events.log</code><button type="button" class="copy-btn" data-copy-text="tail -f logs/live-events.log" aria-label="Copy Ubuntu tail -f command"><span class="ui-icon ui-icon--copy" aria-hidden="true"></span><span data-copy-label>Copy</span></button></div></td>
+                <td>Press <code class="cmd-inline">Ctrl+C</code> to stop following without altering the file.</td>
+              </tr>
+              <tr>
+                <th scope="row">Find files across nested folders</th>
+                <td><span class="os-badge os-badge--shared"><span class="ui-icon ui-icon--shared" aria-hidden="true"></span><span>Shared</span></span></td>
+                <td><div class="cmd-well"><code>find . -iname "*notes*"</code><button type="button" class="copy-btn" data-copy-text='find . -iname "*notes*"' aria-label="Copy macOS find command"><span class="ui-icon ui-icon--copy" aria-hidden="true"></span><span data-copy-label>Copy</span></button></div></td>
+                <td><div class="cmd-well"><code>find . -iname "*notes*"</code><button type="button" class="copy-btn" data-copy-text='find . -iname "*notes*"' aria-label="Copy Ubuntu find command"><span class="ui-icon ui-icon--copy" aria-hidden="true"></span><span data-copy-label>Copy</span></button></div></td>
+                <td>Always quote patterns like <code class="cmd-inline">"*.log"</code> so the shell passes them to <code class="cmd-inline">find</code>.</td>
+              </tr>
+              <tr>
+                <th scope="row">Search text inside files recursively</th>
+                <td><span class="os-badge os-badge--shared"><span class="ui-icon ui-icon--shared" aria-hidden="true"></span><span>Shared</span></span></td>
+                <td><div class="cmd-well"><code>grep -rni "8840" notes/ configs/ logs/</code><button type="button" class="copy-btn" data-copy-text='grep -rni "8840" notes/ configs/ logs/' aria-label="Copy macOS grep -rni command"><span class="ui-icon ui-icon--copy" aria-hidden="true"></span><span data-copy-label>Copy</span></button></div></td>
+                <td><div class="cmd-well"><code>grep -rni "8840" notes/ configs/ logs/</code><button type="button" class="copy-btn" data-copy-text='grep -rni "8840" notes/ configs/ logs/' aria-label="Copy Ubuntu grep -rni command"><span class="ui-icon ui-icon--copy" aria-hidden="true"></span><span data-copy-label>Copy</span></button></div></td>
+                <td>Add <code class="cmd-inline">-c</code> to count matching lines per file.</td>
+              </tr>
+              <tr>
+                <th scope="row">Chain filter, sort &amp; save to file</th>
+                <td><span class="os-badge os-badge--shared"><span class="ui-icon ui-icon--shared" aria-hidden="true"></span><span>Shared</span></span></td>
+                <td><div class="cmd-well"><code>grep "ERROR" logs/studio-web.log | sort &gt; reports/errors-found.txt</code><button type="button" class="copy-btn" data-copy-text='grep "ERROR" logs/studio-web.log | sort > reports/errors-found.txt' aria-label="Copy macOS pipe and save command"><span class="ui-icon ui-icon--copy" aria-hidden="true"></span><span data-copy-label>Copy</span></button></div></td>
+                <td><div class="cmd-well"><code>grep "ERROR" logs/studio-web.log | sort &gt; reports/errors-found.txt</code><button type="button" class="copy-btn" data-copy-text='grep "ERROR" logs/studio-web.log | sort > reports/errors-found.txt' aria-label="Copy Ubuntu pipe and save command"><span class="ui-icon ui-icon--copy" aria-hidden="true"></span><span data-copy-label>Copy</span></button></div></td>
+                <td>Use <code class="cmd-inline">| wc -l</code> to count matched lines; <code class="cmd-inline">&gt;&gt;</code> appends without overwriting.</td>
+              </tr>
+              <tr>
+                <th scope="row">Make a script executable &amp; check user</th>
+                <td><span class="os-badge os-badge--shared"><span class="ui-icon ui-icon--shared" aria-hidden="true"></span><span>Shared</span></span></td>
+                <td><div class="cmd-well"><code>chmod +x scripts/hello-check.sh &amp;&amp; whoami &amp;&amp; id</code><button type="button" class="copy-btn" data-copy-text="chmod +x scripts/hello-check.sh && whoami && id" aria-label="Copy macOS chmod and identity command"><span class="ui-icon ui-icon--copy" aria-hidden="true"></span><span data-copy-label>Copy</span></button></div></td>
+                <td><div class="cmd-well"><code>chmod +x scripts/hello-check.sh &amp;&amp; whoami &amp;&amp; id</code><button type="button" class="copy-btn" data-copy-text="chmod +x scripts/hello-check.sh && whoami && id" aria-label="Copy Ubuntu chmod and identity command"><span class="ui-icon ui-icon--copy" aria-hidden="true"></span><span data-copy-label>Copy</span></button></div></td>
+                <td>Regular workspace scripts run cleanly without <code class="cmd-inline">sudo</code>.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <nav class="chapter-pager" aria-label="Chapter pagination">
+          <a class="pager-card" href="./chapter-01.html">
+            <span class="pager-kicker">Previous Chapter</span>
+            <strong>Chapter 1: Mental Model, Navigation &amp; Managing Files</strong>
+          </a>
+          <a class="pager-card" href="../index.html#chapters">
+            <span class="pager-kicker">Series Hub</span>
+            <strong>Return to Overview</strong>
+          </a>
+          <a class="pager-card" href="./chapter-03.html">
+            <span class="pager-kicker">Next Chapter</span>
+            <strong>Chapter 3: macOS vs. Ubuntu &mdash; Where They Actually Differ</strong>
+          </a>
+        </nav>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p>Command Craft &mdash; Chapter 2. All video, captions, styles, and scripts load locally.</p>
+      <p><a href="../index.html">Back to Series Overview</a> &bull; <a href="#main-content">Back to top</a></p>
+    </div>
+  </footer>
+
+  <div id="sr-live" class="visually-hidden" aria-live="polite" aria-atomic="true"></div>
+</body>
+</html>

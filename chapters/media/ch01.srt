@@ -1,0 +1,726 @@
+1
+00:00:00,150 --> 00:00:06,466
+Welcome to Chapter One. Today, we build a
+clear mental model for navigating folders,
+
+2
+00:00:06,466 --> 00:00:09,850
+files, and shortcuts across macOS and
+Ubuntu.
+
+3
+00:00:10,000 --> 00:00:14,298
+Opening a plain text window can feel
+unfamiliar when you are used to clicking
+
+4
+00:00:14,298 --> 00:00:17,536
+icons, yet the core idea behind it is
+surprisingly simple.
+
+5
+00:00:17,917 --> 00:00:22,470
+Think of the terminal as just the window
+frame on your screen, very much like a web
+
+6
+00:00:22,470 --> 00:00:24,445
+browser frame holding a page inside.
+
+7
+00:00:25,000 --> 00:00:29,651
+Inside that window lives the shell, a
+patient assistant that reads one line from
+
+8
+00:00:29,651 --> 00:00:32,848
+you, runs that instruction, and returns a
+fresh prompt.
+
+9
+00:00:33,208 --> 00:00:38,049
+When you press Return, the shell splits
+your line into a verb and its targets.
+
+10
+00:00:38,049 --> 00:00:41,152
+That rhythm works identically on macOS and
+Ubuntu.
+
+11
+00:00:41,667 --> 00:00:46,086
+Let us test that conversation inside our
+safe practice folder by typing echo
+
+12
+00:00:46,086 --> 00:00:48,819
+followed by a short message in quotation
+marks.
+
+13
+00:00:49,250 --> 00:00:53,517
+The shell prints Terminal window ready
+right below our line, then immediately
+
+14
+00:00:53,517 --> 00:00:56,786
+shows a new prompt waiting calmly for
+whatever we ask next.
+
+15
+00:00:57,292 --> 00:01:01,793
+Now let us run a single-word command with
+no extra options by typing date and
+
+16
+00:01:01,793 --> 00:01:04,132
+pressing Return to ask the system clock.
+
+17
+00:01:04,583 --> 00:01:10,084
+It replies with the local day, date, and
+time in plain text. Every command follows
+
+18
+00:01:10,084 --> 00:01:12,767
+this exact ask, answer, and prompt loop.
+
+19
+00:01:13,125 --> 00:01:18,085
+In Finder or Ubuntu Files, breadcrumbs at
+the top show which folder is open. In a
+
+20
+00:01:18,085 --> 00:01:21,453
+text shell, losing your bearings causes
+most confusion.
+
+21
+00:01:22,000 --> 00:01:26,551
+Picture your drive as an upside-down tree
+starting at one root trunk written as a
+
+22
+00:01:26,551 --> 00:01:29,416
+single slash, branching down into your
+home folder.
+
+23
+00:01:29,792 --> 00:01:35,172
+Both macOS and Ubuntu share this identical
+tree layout. The main difference is where
+
+24
+00:01:35,172 --> 00:01:38,888
+personal accounts sit: Users on Mac versus
+home on Ubuntu.
+
+25
+00:01:39,375 --> 00:01:44,606
+Let us ask where we are standing on both
+machines side by side using pwd, short for
+
+26
+00:01:44,606 --> 00:01:46,119
+print working directory.
+
+27
+00:01:46,583 --> 00:01:52,160
+On the Mac pane, pwd prints the full path
+ending in cli-lab-sandbox. On the live
+
+28
+00:01:52,160 --> 00:01:56,063
+Dell Ubuntu pane, it prints slash home
+slash vmaguireme.
+
+29
+00:01:56,583 --> 00:02:01,652
+The tilde symbol is a universal shortcut
+for your personal home folder. Let us jump
+
+30
+00:02:01,652 --> 00:02:04,095
+home on Mac and inspect tilde on Ubuntu.
+
+31
+00:02:04,542 --> 00:02:10,097
+Notice how tilde expands to slash Users
+slash vincemaguire on macOS and slash home
+
+32
+00:02:10,097 --> 00:02:14,094
+slash vmaguireme on Ubuntu without typing
+either long path.
+
+33
+00:02:14,583 --> 00:02:19,586
+Now type cd followed by a single dash to
+hop straight back to your previous folder,
+
+34
+00:02:19,586 --> 00:02:22,479
+while listing Ubuntu home dotfiles on the
+right.
+
+35
+00:02:22,917 --> 00:02:28,071
+The Mac shell prints the sandbox path and
+drops us right back inside. Meanwhile,
+
+36
+00:02:28,071 --> 00:02:32,517
+Ubuntu home shows bashrc and profile
+startup files alongside folders.
+
+37
+00:02:33,000 --> 00:02:37,373
+Finally, let us compare listing our Mac
+home folder beside checking the version of
+
+38
+00:02:37,373 --> 00:02:40,200
+the listing tool installed on our Ubuntu
+workstation.
+
+39
+00:02:40,667 --> 00:02:45,909
+Mac shows zshrc and dot Trash, while
+Ubuntu reports GNU coreutils nine point
+
+40
+00:02:45,909 --> 00:02:50,531
+four. The navigation commands work
+identically across both systems.
+
+41
+00:02:50,875 --> 00:02:55,183
+Typing a sixty-character path starting
+from root every single time quickly gets
+
+42
+00:02:55,183 --> 00:02:58,891
+tiring. That is why the shell gives you
+two ways to give directions.
+
+43
+00:02:59,458 --> 00:03:04,355
+An absolute path starts with a slash or
+tilde and works from anywhere. A relative
+
+44
+00:03:04,355 --> 00:03:07,378
+path starts from the exact folder where
+you stand.
+
+45
+00:03:07,750 --> 00:03:12,149
+Every folder holds two built-in
+shorthands: a single dot means this exact
+
+46
+00:03:12,149 --> 00:03:15,886
+folder, and two dots always means one step
+up toward the root.
+
+47
+00:03:16,375 --> 00:03:21,363
+From our sandbox root, let us walk down
+two branches using a relative path into
+
+48
+00:03:21,363 --> 00:03:24,583
+notes slash drafts and check our location
+with pwd.
+
+49
+00:03:25,042 --> 00:03:29,193
+Notice there was no leading slash before
+notes. Because we stood in
+
+50
+00:03:29,193 --> 00:03:33,778
+cli-lab-sandbox, the shell walked cleanly
+down into notes and then drafts.
+
+51
+00:03:34,292 --> 00:03:38,860
+Now suppose we want the reports folder
+across the tree. We can climb two levels
+
+52
+00:03:38,860 --> 00:03:41,636
+up with dot-dot slash dot-dot and enter
+reports.
+
+53
+00:03:42,083 --> 00:03:47,027
+One step up leaves drafts for notes, the
+second step returns to cli-lab-sandbox,
+
+54
+00:03:47,027 --> 00:03:50,363
+and reports drops us straight onto the
+sibling branch.
+
+55
+00:03:50,875 --> 00:03:56,275
+Finally, running cd dot-dot climbs one
+level back up, returning us cleanly to the
+
+56
+00:03:56,275 --> 00:03:59,275
+main sandbox folder on both macOS and
+Ubuntu.
+
+57
+00:03:59,625 --> 00:04:03,890
+Stepping into a room without turning on
+the lights leaves you guessing. Even
+
+58
+00:04:03,890 --> 00:04:07,593
+trickier, settings files whose names begin
+with a dot stay hidden.
+
+59
+00:04:08,125 --> 00:04:13,687
+The ls command lists visible items. Adding
+dash l shows details, dash a reveals
+
+60
+00:04:13,687 --> 00:04:17,629
+hidden dotfiles, and dash h formats file
+sizes readably.
+
+61
+00:04:18,125 --> 00:04:23,181
+Let us run plain ls inside cli-lab-sandbox
+first so we see what the default view
+
+62
+00:04:23,181 --> 00:04:25,709
+shows versus what it quietly leaves out.
+
+63
+00:04:26,167 --> 00:04:32,481
+Plain ls shows nine familiar names:
+configs, logs, notes, practice-repo,
+
+64
+00:04:32,481 --> 00:04:38,971
+README.md, reports, reset-sandbox.sh,
+scripts, and site-preview, with zero
+
+65
+00:04:38,971 --> 00:04:40,111
+hidden items.
+
+66
+00:04:40,625 --> 00:04:45,822
+Now let us combine all three flags into ls
+dash l-a-h to turn on full details,
+
+67
+00:04:45,822 --> 00:04:48,953
+human-readable sizes, and every hidden
+dotfile.
+
+68
+00:04:49,417 --> 00:04:55,611
+Right away, three hidden entries appear:
+dot lab_env at seventy-three bytes, dot
+
+69
+00:04:55,611 --> 00:05:00,954
+remotes, and dot sandbox.pids, while
+reset-sandbox.sh shows seventeen
+
+70
+00:05:00,954 --> 00:05:01,729
+kilobytes.
+
+71
+00:05:02,208 --> 00:05:06,771
+You can also inspect another folder
+without leaving where you stand by passing
+
+72
+00:05:06,771 --> 00:05:09,696
+its path directly, like ls dash l-a
+configs slash.
+
+73
+00:05:10,167 --> 00:05:14,891
+That reveals hidden dot secrets.sample
+sitting alongside app.conf and
+
+74
+00:05:14,891 --> 00:05:19,959
+tunnel-config.yml. This habit works the
+same way on both macOS and Ubuntu.
+
+75
+00:05:20,292 --> 00:05:24,815
+Building nested folders through a
+graphical dialog takes repeated clicks and
+
+76
+00:05:24,815 --> 00:05:29,220
+renames. In the terminal, one short line
+creates the whole branch cleanly.
+
+77
+00:05:29,750 --> 00:05:33,913
+The mkdir command makes a directory.
+Adding dash p, short for parents,
+
+78
+00:05:33,913 --> 00:05:37,958
+automatically builds any missing middle
+folders without complaining.
+
+79
+00:05:38,333 --> 00:05:43,355
+Meanwhile, touch creates a brand-new empty
+file if none exists, or gently refreshes
+
+80
+00:05:43,355 --> 00:05:47,045
+its modified timestamp without ever
+erasing existing content.
+
+81
+00:05:47,542 --> 00:05:53,711
+Let us create archive-2026 and its q4
+subfolder inside notes at the same time
+
+82
+00:05:53,711 --> 00:05:57,958
+using mkdir dash p notes slash
+archive-2026 slash q4.
+
+83
+00:05:58,417 --> 00:06:03,804
+Notice the prompt returns silently with
+zero printed text. In Unix shells on macOS
+
+84
+00:06:03,804 --> 00:06:07,417
+and Ubuntu, silence after a command means
+it succeeded.
+
+85
+00:06:07,917 --> 00:06:14,540
+Next, let us place an empty placeholder
+file inside that new q4 folder using touch
+
+86
+00:06:14,540 --> 00:06:18,741
+notes slash archive-2026 slash q4 slash
+summary.txt.
+
+87
+00:06:19,250 --> 00:06:24,256
+Now let us confirm our new file is really
+there by running ls dash l on that q4
+
+88
+00:06:24,256 --> 00:06:24,890
+directory.
+
+89
+00:06:25,333 --> 00:06:29,896
+Sure enough, ls dash l displays
+summary.txt with a size of zero bytes and
+
+90
+00:06:29,896 --> 00:06:33,709
+today's timestamp, ready whenever we want
+to write inside it.
+
+91
+00:06:34,042 --> 00:06:38,351
+Making a quick backup before editing a
+note protects your work. And in the
+
+92
+00:06:38,351 --> 00:06:41,962
+terminal, moving a file and renaming it
+are identical actions.
+
+93
+00:06:42,500 --> 00:06:47,789
+The cp command copies a source file to a
+destination. To duplicate a whole folder
+
+94
+00:06:47,789 --> 00:06:50,924
+and everything inside, add dash r for
+recursive.
+
+95
+00:06:51,292 --> 00:06:56,057
+The mv command changes an item's address
+on the tree. Give it a folder destination
+
+96
+00:06:56,057 --> 00:06:58,324
+to move it, or a new name to rename it.
+
+97
+00:06:58,833 --> 00:07:04,487
+First, let us duplicate outline-v1.txt
+inside notes slash drafts as
+
+98
+00:07:04,487 --> 00:07:09,465
+outline-v2.txt so our original draft stays
+completely safe.
+
+99
+00:07:09,958 --> 00:07:16,125
+Next, let us move that new copy
+outline-v2.txt out of drafts and into our
+
+100
+00:07:16,125 --> 00:07:18,574
+archive-2026 folder using mv.
+
+101
+00:07:19,083 --> 00:07:25,100
+Now let us copy the entire site-preview
+folder into archive-2026 as site-backup by
+
+102
+00:07:25,100 --> 00:07:28,035
+passing the recursive dash r flag to cp.
+
+103
+00:07:28,542 --> 00:07:33,962
+Let us list notes slash archive-2026 slash
+to verify both the moved file and the
+
+104
+00:07:33,962 --> 00:07:36,198
+backed-up folder arrived cleanly.
+
+105
+00:07:36,667 --> 00:07:43,622
+Everything is right where we expect:
+outline-v2.txt, q4, and site-backup all
+
+106
+00:07:43,622 --> 00:07:46,459
+sit neatly inside archive-2026.
+
+107
+00:07:46,958 --> 00:07:53,505
+And checking notes slash drafts confirms
+outline-v1.txt and scratch-pad.txt stayed
+
+108
+00:07:53,505 --> 00:07:58,694
+untouched. Adding dash i before mv or cp
+asks before overwriting.
+
+109
+00:07:59,042 --> 00:08:04,164
+When you delete a file in Finder or Ubuntu
+Files, it lands in Trash. The standard
+
+110
+00:08:04,164 --> 00:08:07,706
+terminal rm command skips Trash and
+unlinks immediately.
+
+111
+00:08:08,250 --> 00:08:13,881
+Build two protective habits: inspect your
+exact target with ls before deleting, and
+
+112
+00:08:13,881 --> 00:08:16,866
+pass dash i so rm pauses and asks yes or
+no.
+
+113
+00:08:17,375 --> 00:08:22,799
+Let us practice safely on our disposable
+scratch-pad.txt inside the sandbox by
+
+114
+00:08:22,799 --> 00:08:25,511
+verifying its exact path with ls first.
+
+115
+00:08:26,000 --> 00:08:31,946
+Now we run rm dash i on scratch-pad.txt.
+Notice how the shell stops to ask remove
+
+116
+00:08:31,946 --> 00:08:35,984
+notes slash drafts slash scratch-pad.txt
+before acting.
+
+117
+00:08:36,500 --> 00:08:41,513
+For folders, rmdir only deletes empty
+directories. Let us watch what happens
+
+118
+00:08:41,513 --> 00:08:45,140
+when we aim rmdir at q4, which still holds
+summary.txt.
+
+119
+00:08:45,583 --> 00:08:50,870
+It refuses and prints Directory not empty.
+That built-in safety brake prevents wiping
+
+120
+00:08:50,870 --> 00:08:52,735
+a populated folder by mistake.
+
+121
+00:08:53,250 --> 00:08:57,979
+When you genuinely want to remove a
+practice folder and its contents, rm dash
+
+122
+00:08:57,979 --> 00:09:01,602
+r walks inside recursively after you
+double-check the path.
+
+123
+00:09:02,083 --> 00:09:07,636
+Even better, both systems offer real Trash
+commands side by side: macOS includes
+
+124
+00:09:07,636 --> 00:09:11,731
+trash backed by dot Trash, while Ubuntu
+provides gio trash.
+
+125
+00:09:12,167 --> 00:09:18,045
+On our Mac, which trash resolves cleanly
+to slash usr slash bin slash trash, and on
+
+126
+00:09:18,045 --> 00:09:22,295
+Ubuntu, which gio resolves to slash usr
+slash bin slash gio.
+
+127
+00:09:22,792 --> 00:09:27,397
+And because we practice inside
+cli-lab-sandbox, running dot slash
+
+128
+00:09:27,397 --> 00:09:33,348
+reset-sandbox.sh restores all twenty-nine
+starting files, including scratch-pad.txt,
+
+129
+00:09:33,348 --> 00:09:34,624
+in under a second.
+
+130
+00:09:34,958 --> 00:09:39,470
+People who feel effortless in the terminal
+rarely type long filenames letter by
+
+131
+00:09:39,470 --> 00:09:43,238
+letter. Shell shortcuts prevent typos and
+keep your hands relaxed.
+
+132
+00:09:43,792 --> 00:09:48,378
+Pressing Tab asks the shell to complete
+the folder or filename you started. When
+
+133
+00:09:48,378 --> 00:09:51,760
+multiple names match, pressing Tab again
+lists the choices.
+
+134
+00:09:52,250 --> 00:09:58,895
+Watch how typing cat r-e-p then Tab
+expands reports slash, and typing 2026-q3
+
+135
+00:09:58,895 --> 00:10:04,418
+then Tab finishes 2026-q3-summary.csv with
+zero spelling errors.
+
+136
+00:10:04,875 --> 00:10:10,251
+Pressing Return prints all eleven lines of
+the CSV report cleanly, saving keystrokes
+
+137
+00:10:10,251 --> 00:10:13,899
+on long dates and filenames across both
+macOS and Ubuntu.
+
+138
+00:10:14,417 --> 00:10:19,089
+Your shell also remembers what you typed
+earlier. Let us inspect the last five
+
+139
+00:10:19,089 --> 00:10:21,545
+lines with history pipe tail dash n five.
+
+140
+00:10:22,000 --> 00:10:26,341
+It prints numbered entries twenty-four
+through twenty-eight. You can also tap the
+
+141
+00:10:26,341 --> 00:10:29,128
+Up and Down arrow keys to step through
+recent lines.
+
+142
+00:10:29,625 --> 00:10:35,545
+Even faster is Control R, which opens
+reverse search. Typing archive immediately
+
+143
+00:10:35,545 --> 00:10:40,281
+surfaces our earlier rm dash r notes slash
+archive-2026 command.
+
+144
+00:10:40,792 --> 00:10:45,858
+Finally, remember four everyday keys:
+Control A jumps to line start, Control E
+
+145
+00:10:45,858 --> 00:10:50,080
+jumps to the end, Control C cancels, and
+Control L clears screen.
+
+146
+00:10:50,542 --> 00:10:55,203
+Control L tidies up the visible window
+without erasing your command history,
+
+147
+00:10:55,203 --> 00:10:58,270
+leaving you calm, fast, and ready for
+Chapter Two.
+
+148
+00:10:58,775 --> 00:11:04,258
+You now navigate folders, manage files
+safely, and move faster with shortcuts.
+
+149
+00:11:04,258 --> 00:11:08,475
+Next, Chapter Two unlocks searching,
+pipes, and permissions.

@@ -1,0 +1,529 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="color-scheme" content="light dark">
+  <script>
+    try {
+      var savedTheme = localStorage.getItem("cli-tutorial-theme");
+      if (savedTheme === "light" || savedTheme === "dark") {
+        document.querySelector('meta[name="color-scheme"]').content = savedTheme;
+      }
+    } catch (e) {}
+  </script>
+  <title>Chapter 3: macOS vs. Ubuntu — Where They Actually Differ | Command Craft</title>
+  <link rel="stylesheet" href="../assets/css/styles.css">
+  <script defer src="../assets/data/series-data.js"></script>
+  <script defer src="../assets/js/app.js"></script>
+</head>
+<body>
+  <a href="#main-content" class="skip-link visually-hidden">Skip to main content</a>
+
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="../index.html">
+        <span class="crest" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect x="2" y="4" width="20" height="16" rx="3"/>
+            <polyline points="7 10 10 13 7 16"/>
+            <line x1="12" y1="16" x2="17" y2="16"/>
+          </svg>
+        </span>
+        <span>
+          <span class="brand-eyebrow">macOS &amp; Ubuntu Field Guide</span>
+          <span class="brand-name">Command Craft</span>
+        </span>
+      </a>
+
+      <div class="header-controls">
+        <nav class="site-nav" aria-label="Primary">
+          <button
+            class="menu-button"
+            type="button"
+            popovertarget="site-menu"
+            popovertargetaction="toggle"
+            aria-controls="site-menu"
+          >
+            <span class="ui-icon ui-icon--menu" aria-hidden="true"></span>
+            <span>Menu</span>
+          </button>
+
+          <ul id="site-menu" class="site-menu" popover="auto">
+            <li><a href="../index.html">Overview</a></li>
+            <li class="nav-dropdown">
+              <button
+                class="dropdown-trigger"
+                type="button"
+                aria-expanded="false"
+                aria-controls="chapters-menu"
+                popovertarget="chapters-menu"
+              >
+                <span>Chapters</span>
+                <span class="ui-icon ui-icon--chevron" aria-hidden="true"></span>
+              </button>
+              <ul id="chapters-menu" class="dropdown-list">
+                <li><a href="./chapter-01.html"><span>01. Navigation &amp; Files</span><span class="nav-queue-tag">Ch 01</span></a></li>
+                <li><a href="./chapter-02.html"><span>02. Logs, Search &amp; Pipes</span><span class="nav-queue-tag">Ch 02</span></a></li>
+                <li><a href="./chapter-03.html" aria-current="page"><span>03. macOS vs. Ubuntu</span><span class="nav-queue-tag">Ch 03</span></a></li>
+                <li><a href="./chapter-04.html"><span>04. SSH, rsync &amp; tmux</span><span class="nav-queue-tag">Ch 04</span></a></li>
+                <li><a href="./chapter-05.html"><span>05. GitHub from CLI</span><span class="nav-queue-tag">Ch 05</span></a></li>
+                <li><a href="./chapter-06.html"><span>06. Cloudflare from CLI</span><span class="nav-queue-tag">Ch 06</span></a></li>
+              </ul>
+            </li>
+            <li><a href="../index.html#quick-reference">Quick Reference</a></li>
+          </ul>
+        </nav>
+
+        <button id="theme-toggle" class="theme-toggle" type="button">
+          <span class="theme-opt-dark">
+            <span class="ui-icon ui-icon--moon" aria-hidden="true"></span>
+            <span>Dark <span class="visually-hidden">theme (switch from light)</span></span>
+          </span>
+          <span class="theme-opt-light">
+            <span class="ui-icon ui-icon--sun" aria-hidden="true"></span>
+            <span>Light <span class="visually-hidden">theme (switch from dark)</span></span>
+          </span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="chapter-hero" aria-labelledby="main-content">
+      <div class="container">
+        <nav class="breadcrumb" aria-label="Breadcrumb">
+          <ol>
+            <li><a href="../index.html">Overview</a></li>
+            <li aria-hidden="true">/</li>
+            <li aria-current="page">Chapter 03</li>
+
+            <li class="segment-item" data-start="464.583" data-end="476.583" data-title="Outro: Chapter Wrap-Up">
+              <div class="segment-header">
+                <button type="button" class="segment-jump" data-start="465">
+                  <span class="segment-time">07:45</span>
+                  <span>Outro: Chapter Wrap-Up</span>
+                </button>
+                <span class="os-badge os-badge--shared"><span class="ui-icon ui-icon--shared" aria-hidden="true"></span><span>Shared</span></span>
+              </div>
+              <p class="segment-desc">Recap Chapter 3 milestones and preview the next chapter.</p>
+            </li>
+          </ol>
+        </nav>
+
+        <div class="chapter-hero-top">
+          <div class="chapter-meta-badges">
+            <span class="status-pill status-pill--live">
+              <span class="ui-icon ui-icon--check" aria-hidden="true"></span>
+              <span>Chapter 03</span>
+            </span>
+            <span class="os-badge os-badge--compare">
+              <span class="ui-icon ui-icon--compare" aria-hidden="true"></span>
+              <span>Side-by-Side Comparison</span>
+            </span>
+            <span class="status-pill" id="chapter-runtime-pill">Runtime: 07:55</span>
+          </div>
+
+          <button type="button" id="completion-toggle" class="completion-toggle" aria-pressed="false">
+            <span class="ui-icon ui-icon--check" aria-hidden="true"></span>
+            <span data-completion-label>Mark chapter complete</span>
+          </button>
+        </div>
+
+        <h1 id="main-content" tabindex="-1" class="section-title">Chapter 3: macOS vs. Ubuntu &mdash; Where They Actually Differ</h1>
+        <p class="section-subtitle">
+          Clarify the 5% of daily terminal work where macOS and Ubuntu diverge: zsh vs. bash, startup profiles, PATH and environment variables, Homebrew vs. apt, macOS Finder and clipboard helpers, and Ubuntu systemd services.
+        </p>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="player-heading">
+      <div class="container studio-layout">
+        <div>
+          <h2 id="player-heading" class="visually-hidden">Chapter 3 Video Player and Transcript</h2>
+          <div class="video-shell">
+            <video
+              id="chapter-video"
+              class="video-player"
+              data-chapter-id="03"
+              controls
+              preload="metadata"
+              width="1920"
+              height="1080"
+              poster="./media/ch03-poster.webp"
+              playsinline
+            >
+              <source src="./media/ch03.mp4" type="video/mp4">
+              <track src="./media/ch03.vtt" kind="captions" srclang="en" label="English" default>
+              <p>Your browser cannot play embedded MP4 video. <a href="./media/ch03.mp4">Download Chapter 3 video (MP4)</a>.</p>
+            </video>
+          </div>
+
+          <div class="player-controls-bar">
+            <span id="player-status">Ready &mdash; press Play or choose any timestamped section.</span>
+            <button type="button" id="resume-btn" class="btn btn--secondary" hidden>Resume</button>
+          </div>
+
+          <details class="disclosure" id="transcript-accordion">
+            <summary>Expand verbatim transcript (synced to video)</summary>
+            <div class="disclosure-body">
+              <p>Select any timestamp below to jump directly to that spoken explanation in the video.</p>
+              <div id="transcript-cues" class="transcript-list" data-vtt-src="./media/ch03.vtt">
+                                <div class="cue-row" data-cue-start="0.150" data-cue-end="5.539"><button type="button" class="cue-jump" aria-label="Seek video to 00:00">00:00</button><span>Welcome to Chapter Three. Let us clarify the exact places where macOS and Ubuntu</span></div>
+                <div class="cue-row" data-cue-start="5.539" data-cue-end="9.850"><button type="button" class="cue-jump" aria-label="Seek video to 00:05">00:05</button><span>differ—shells, packages, desktop tools, and background services.</span></div>
+                <div class="cue-row" data-cue-start="10.000" data-cue-end="14.393"><button type="button" class="cue-jump" aria-label="Seek video to 00:10">00:10</button><span>Moving between a Mac and an Ubuntu workstation makes many people worry they</span></div>
+                <div class="cue-row" data-cue-start="14.393" data-cue-end="17.848"><button type="button" class="cue-jump" aria-label="Seek video to 00:14">00:14</button><span>must memorize two unrelated command languages from scratch.</span></div>
+                <div class="cue-row" data-cue-start="18.417" data-cue-end="23.528"><button type="button" class="cue-jump" aria-label="Seek video to 00:18">00:18</button><span>In practice, macOS defaults to zsh and Ubuntu defaults to bash—two closely</span></div>
+                <div class="cue-row" data-cue-start="23.528" data-cue-end="28.778"><button type="button" class="cue-jump" aria-label="Seek video to 00:23">00:23</button><span>related dialects sharing the exact same daily navigation, search, and piping</span></div>
+                <div class="cue-row" data-cue-start="28.778" data-cue-end="29.193"><button type="button" class="cue-jump" aria-label="Seek video to 00:28">00:28</button><span>verbs.</span></div>
+                <div class="cue-row" data-cue-start="29.708" data-cue-end="33.746"><button type="button" class="cue-jump" aria-label="Seek video to 00:29">00:29</button><span>Let us ask both machines side by side which shell is active and check its</span></div>
+                <div class="cue-row" data-cue-start="33.746" data-cue-end="35.516"><button type="button" class="cue-jump" aria-label="Seek video to 00:33">00:33</button><span>version using echo dollar SHELL.</span></div>
+                <div class="cue-row" data-cue-start="35.958" data-cue-end="41.379"><button type="button" class="cue-jump" aria-label="Seek video to 00:35">00:35</button><span>Our Mac reports slash bin slash zsh five point nine, while our live Dell Ubuntu</span></div>
+                <div class="cue-row" data-cue-start="41.379" data-cue-end="45.222"><button type="button" class="cue-jump" aria-label="Seek video to 00:41">00:41</button><span>workstation reports slash bin slash bash five point two.</span></div>
+                <div class="cue-row" data-cue-start="45.792" data-cue-end="50.737"><button type="button" class="cue-jump" aria-label="Seek video to 00:45">00:45</button><span>Small differences appear mostly in long utility flags: macOS descends from BSD</span></div>
+                <div class="cue-row" data-cue-start="50.737" data-cue-end="55.176"><button type="button" class="cue-jump" aria-label="Seek video to 00:50">00:50</button><span>tools, while Ubuntu ships GNU core utilities with double-dash options.</span></div>
+                <div class="cue-row" data-cue-start="55.667" data-cue-end="61.784"><button type="button" class="cue-jump" aria-label="Seek video to 00:55">00:55</button><span>For example, enabling colorized listings uses ls dash capital G on macOS versus ls</span></div>
+                <div class="cue-row" data-cue-start="61.784" data-cue-end="64.619"><button type="button" class="cue-jump" aria-label="Seek video to 01:01">01:01</button><span>dash-dash color equals auto on Ubuntu.</span></div>
+                <div class="cue-row" data-cue-start="65.083" data-cue-end="70.033"><button type="button" class="cue-jump" aria-label="Seek video to 01:05">01:05</button><span>Both produce clean folder listings immediately; once you recognize that BSD</span></div>
+                <div class="cue-row" data-cue-start="70.033" data-cue-end="74.323"><button type="button" class="cue-jump" aria-label="Seek video to 01:10">01:10</button><span>versus GNU flag split, switching between keyboards feels natural.</span></div>
+                <div class="cue-row" data-cue-start="74.667" data-cue-end="79.606"><button type="button" class="cue-jump" aria-label="Seek video to 01:14">01:14</button><span>Setting an alias or variable in an open terminal works right away, yet the moment</span></div>
+                <div class="cue-row" data-cue-start="79.606" data-cue-end="82.899"><button type="button" class="cue-jump" aria-label="Seek video to 01:19">01:19</button><span>you close that window and open a new one, it vanishes.</span></div>
+                <div class="cue-row" data-cue-start="83.458" data-cue-end="89.297"><button type="button" class="cue-jump" aria-label="Seek video to 01:23">01:23</button><span>Commands typed interactively live only in memory. To keep settings across sessions,</span></div>
+                <div class="cue-row" data-cue-start="89.297" data-cue-end="94.714"><button type="button" class="cue-jump" aria-label="Seek video to 01:29">01:29</button><span>zsh reads tilde slash dot zshrc, while bash reads dot bashrc and dot profile.</span></div>
+                <div class="cue-row" data-cue-start="95.208" data-cue-end="99.869"><button type="button" class="cue-jump" aria-label="Seek video to 01:35">01:35</button><span>Let us view our safe sample profile snippet on the Mac while listing Ubuntu&#x27;s</span></div>
+                <div class="cue-row" data-cue-start="99.869" data-cue-end="103.560"><button type="button" class="cue-jump" aria-label="Seek video to 01:39">01:39</button><span>real startup files, dot bashrc and dot profile, on the right.</span></div>
+                <div class="cue-row" data-cue-start="104.000" data-cue-end="109.300"><button type="button" class="cue-jump" aria-label="Seek video to 01:44">01:44</button><span>Inside our snippet we see export PATH, export LAB_GREETING, and two aliases,</span></div>
+                <div class="cue-row" data-cue-start="109.300" data-cue-end="113.624"><button type="button" class="cue-jump" aria-label="Seek video to 01:49">01:49</button><span>while Ubuntu displays both dot bashrc and dot profile in home.</span></div>
+                <div class="cue-row" data-cue-start="114.125" data-cue-end="118.925"><button type="button" class="cue-jump" aria-label="Seek video to 01:54">01:54</button><span>Instead of opening a new window after editing a profile, run source to apply it</span></div>
+                <div class="cue-row" data-cue-start="118.925" data-cue-end="122.813"><button type="button" class="cue-jump" aria-label="Seek video to 01:58">01:58</button><span>immediately, while peeking at the bottom of Ubuntu&#x27;s dot bashrc.</span></div>
+                <div class="cue-row" data-cue-start="123.250" data-cue-end="127.787"><button type="button" class="cue-jump" aria-label="Seek video to 02:03">02:03</button><span>Sourcing the snippet activates LAB_GREETING in our Mac session right</span></div>
+                <div class="cue-row" data-cue-start="127.787" data-cue-end="133.258"><button type="button" class="cue-jump" aria-label="Seek video to 02:07">02:07</button><span>away, and Ubuntu&#x27;s dot bashrc shows real PATH and NO_PROXY exports saved by tools.</span></div>
+                <div class="cue-row" data-cue-start="133.750" data-cue-end="138.771"><button type="button" class="cue-jump" aria-label="Seek video to 02:13">02:13</button><span>Let us verify the aliases loaded from our snippet on Mac alongside the default</span></div>
+                <div class="cue-row" data-cue-start="138.771" data-cue-end="142.054"><button type="button" class="cue-jump" aria-label="Seek video to 02:18">02:18</button><span>aliases already defined inside Ubuntu&#x27;s dot bashrc.</span></div>
+                <div class="cue-row" data-cue-start="142.500" data-cue-end="148.354"><button type="button" class="cue-jump" aria-label="Seek video to 02:22">02:22</button><span>Mac confirms ll for ls dash l-a and gs for git status, while Ubuntu ships built-in</span></div>
+                <div class="cue-row" data-cue-start="148.354" data-cue-end="150.924"><button type="button" class="cue-jump" aria-label="Seek video to 02:28">02:28</button><span>shortcuts like ll for ls dash a-l-F.</span></div>
+                <div class="cue-row" data-cue-start="151.292" data-cue-end="155.405"><button type="button" class="cue-jump" aria-label="Seek video to 02:31">02:31</button><span>Seeing command not found right after installing software rarely means the</span></div>
+                <div class="cue-row" data-cue-start="155.405" data-cue-end="160.026"><button type="button" class="cue-jump" aria-label="Seek video to 02:35">02:35</button><span>installation failed; almost always, the shell simply does not know which folder to</span></div>
+                <div class="cue-row" data-cue-start="160.026" data-cue-end="160.364"><button type="button" class="cue-jump" aria-label="Seek video to 02:40">02:40</button><span>check.</span></div>
+                <div class="cue-row" data-cue-start="160.917" data-cue-end="165.234"><button type="button" class="cue-jump" aria-label="Seek video to 02:40">02:40</button><span>PATH is an ordered list of folders separated by colons. Whenever you type a</span></div>
+                <div class="cue-row" data-cue-start="165.234" data-cue-end="168.573"><button type="button" class="cue-jump" aria-label="Seek video to 02:45">02:45</button><span>command, the shell walks those drawers from left to right.</span></div>
+                <div class="cue-row" data-cue-start="169.083" data-cue-end="174.375"><button type="button" class="cue-jump" aria-label="Seek video to 02:49">02:49</button><span>Let us replace colons with newlines using tr so we can read the first ten folders in</span></div>
+                <div class="cue-row" data-cue-start="174.375" data-cue-end="176.643"><button type="button" class="cue-jump" aria-label="Seek video to 02:54">02:54</button><span>PATH side by side on Mac and Ubuntu.</span></div>
+                <div class="cue-row" data-cue-start="177.083" data-cue-end="182.670"><button type="button" class="cue-jump" aria-label="Seek video to 02:57">02:57</button><span>Mac checks dot local slash bin first before slash usr slash local slash bin and</span></div>
+                <div class="cue-row" data-cue-start="182.670" data-cue-end="188.256"><button type="button" class="cue-jump" aria-label="Seek video to 03:02">03:02</button><span>slash usr slash bin, while Apple Silicon Homebrew adds slash opt slash homebrew</span></div>
+                <div class="cue-row" data-cue-start="188.256" data-cue-end="188.963"><button type="button" class="cue-jump" aria-label="Seek video to 03:08">03:08</button><span>slash bin.</span></div>
+                <div class="cue-row" data-cue-start="189.458" data-cue-end="194.452"><button type="button" class="cue-jump" aria-label="Seek video to 03:09">03:09</button><span>To see which exact folder supplies a command, run which python3 and which git</span></div>
+                <div class="cue-row" data-cue-start="194.452" data-cue-end="195.554"><button type="button" class="cue-jump" aria-label="Seek video to 03:14">03:14</button><span>on both machines.</span></div>
+                <div class="cue-row" data-cue-start="196.000" data-cue-end="201.361"><button type="button" class="cue-jump" aria-label="Seek video to 03:16">03:16</button><span>Both machines resolve python3 and git cleanly in slash usr slash bin, confirming</span></div>
+                <div class="cue-row" data-cue-start="201.361" data-cue-end="204.712"><button type="button" class="cue-jump" aria-label="Seek video to 03:21">03:21</button><span>PATH found each tool on the first matching drawer.</span></div>
+                <div class="cue-row" data-cue-start="205.208" data-cue-end="210.637"><button type="button" class="cue-jump" aria-label="Seek video to 03:25">03:25</button><span>Other environment variables work the same way to pass settings safely. Let us load</span></div>
+                <div class="cue-row" data-cue-start="210.637" data-cue-end="215.072"><button type="button" class="cue-jump" aria-label="Seek video to 03:30">03:30</button><span>our sandbox dot lab_env file and filter printenv for LAB variables.</span></div>
+                <div class="cue-row" data-cue-start="215.542" data-cue-end="220.847"><button type="button" class="cue-jump" aria-label="Seek video to 03:35">03:35</button><span>Printenv lists LAB_NAME, LAB_PORT set to eighty-eight forty, LAB_MODE, and</span></div>
+                <div class="cue-row" data-cue-start="220.847" data-cue-end="225.938"><button type="button" class="cue-jump" aria-label="Seek video to 03:40">03:40</button><span>LAB_VERSION, proving how clean configuration variables stay out of your</span></div>
+                <div class="cue-row" data-cue-start="225.938" data-cue-end="226.870"><button type="button" class="cue-jump" aria-label="Seek video to 03:45">03:45</button><span>source files.</span></div>
+                <div class="cue-row" data-cue-start="227.208" data-cue-end="231.931"><button type="button" class="cue-jump" aria-label="Seek video to 03:47">03:47</button><span>Hunting down installers in web browsers leaves updates scattered and manual. Both</span></div>
+                <div class="cue-row" data-cue-start="231.931" data-cue-end="236.712"><button type="button" class="cue-jump" aria-label="Seek video to 03:51">03:51</button><span>macOS and Ubuntu solve this with a single trusted package manager in the terminal.</span></div>
+                <div class="cue-row" data-cue-start="237.250" data-cue-end="242.773"><button type="button" class="cue-jump" aria-label="Seek video to 03:57">03:57</button><span>On macOS, Homebrew owns its own folder so you never type sudo with brew. On Ubuntu,</span></div>
+                <div class="cue-row" data-cue-start="242.773" data-cue-end="247.498"><button type="button" class="cue-jump" aria-label="Seek video to 04:02">04:02</button><span>apt manages system-wide packages, so installs and updates require sudo.</span></div>
+                <div class="cue-row" data-cue-start="248.000" data-cue-end="252.323"><button type="button" class="cue-jump" aria-label="Seek video to 04:08">04:08</button><span>Let us confirm each package manager is ready by running brew version on our Mac</span></div>
+                <div class="cue-row" data-cue-start="252.323" data-cue-end="254.840"><button type="button" class="cue-jump" aria-label="Seek video to 04:12">04:12</button><span>beside apt version on our Dell Ubuntu machine.</span></div>
+                <div class="cue-row" data-cue-start="255.292" data-cue-end="260.414"><button type="button" class="cue-jump" aria-label="Seek video to 04:15">04:15</button><span>Mac prints Homebrew seven point zero point twelve, while Ubuntu prints apt two point</span></div>
+                <div class="cue-row" data-cue-start="260.414" data-cue-end="264.926"><button type="button" class="cue-jump" aria-label="Seek video to 04:20">04:20</button><span>eight point three. Searching catalogs requires zero elevated privileges on</span></div>
+                <div class="cue-row" data-cue-start="264.926" data-cue-end="265.780"><button type="button" class="cue-jump" aria-label="Seek video to 04:24">04:24</button><span>either system.</span></div>
+                <div class="cue-row" data-cue-start="266.292" data-cue-end="271.592"><button type="button" class="cue-jump" aria-label="Seek video to 04:26">04:26</button><span>Let us search safely for the JSON utility jq on both platforms using brew search on</span></div>
+                <div class="cue-row" data-cue-start="271.592" data-cue-end="273.828"><button type="button" class="cue-jump" aria-label="Seek video to 04:31">04:31</button><span>Mac and apt-cache search on Ubuntu.</span></div>
+                <div class="cue-row" data-cue-start="274.292" data-cue-end="279.221"><button type="button" class="cue-jump" aria-label="Seek video to 04:34">04:34</button><span>Both return jq immediately. When installing, Mac needs only brew install</span></div>
+                <div class="cue-row" data-cue-start="279.221" data-cue-end="284.219"><button type="button" class="cue-jump" aria-label="Seek video to 04:39">04:39</button><span>jq, whereas Ubuntu uses the two-step rhythm sudo apt update then sudo apt</span></div>
+                <div class="cue-row" data-cue-start="284.219" data-cue-end="284.972"><button type="button" class="cue-jump" aria-label="Seek video to 04:44">04:44</button><span>install jq.</span></div>
+                <div class="cue-row" data-cue-start="285.458" data-cue-end="290.409"><button type="button" class="cue-jump" aria-label="Seek video to 04:45">04:45</button><span>Finally, let us inspect installed packages without changing anything, comparing brew</span></div>
+                <div class="cue-row" data-cue-start="290.409" data-cue-end="294.770"><button type="button" class="cue-jump" aria-label="Seek video to 04:50">04:50</button><span>list dash-dash formula on Mac with apt list dash-dash installed on Ubuntu.</span></div>
+                <div class="cue-row" data-cue-start="295.208" data-cue-end="300.348"><button type="button" class="cue-jump" aria-label="Seek video to 04:55">04:55</button><span>Mac lists community formulas like cloudflared and ffmpeg, while Ubuntu lists</span></div>
+                <div class="cue-row" data-cue-start="300.348" data-cue-end="305.487"><button type="button" class="cue-jump" aria-label="Seek video to 05:00">05:00</button><span>system packages by architecture and suite—each clean, trackable, and easy to</span></div>
+                <div class="cue-row" data-cue-start="305.487" data-cue-end="305.960"><button type="button" class="cue-jump" aria-label="Seek video to 05:05">05:05</button><span>update.</span></div>
+                <div class="cue-row" data-cue-start="306.292" data-cue-end="310.913"><button type="button" class="cue-jump" aria-label="Seek video to 05:06">05:06</button><span>Using the terminal does not mean giving up Finder, Preview, or your Mac clipboard.</span></div>
+                <div class="cue-row" data-cue-start="310.913" data-cue-end="315.028"><button type="button" class="cue-jump" aria-label="Seek video to 05:10">05:10</button><span>Often you want to jump straight from a folder path into a desktop window.</span></div>
+                <div class="cue-row" data-cue-start="315.583" data-cue-end="321.055"><button type="button" class="cue-jump" aria-label="Seek video to 05:15">05:15</button><span>On macOS, open launches any folder, file, or web link just like double-clicking it.</span></div>
+                <div class="cue-row" data-cue-start="321.055" data-cue-end="325.999"><button type="button" class="cue-jump" aria-label="Seek video to 05:21">05:21</button><span>Meanwhile, pbcopy and pbpaste connect pipes directly to your Mac clipboard.</span></div>
+                <div class="cue-row" data-cue-start="326.500" data-cue-end="330.269"><button type="button" class="cue-jump" aria-label="Seek video to 05:26">05:26</button><span>Let us check where open lives and read its quick summary with which open</span></div>
+                <div class="cue-row" data-cue-start="330.269" data-cue-end="331.420"><button type="button" class="cue-jump" aria-label="Seek video to 05:30">05:30</button><span>double-ampersand open.</span></div>
+                <div class="cue-row" data-cue-start="331.875" data-cue-end="337.780"><button type="button" class="cue-jump" aria-label="Seek video to 05:31">05:31</button><span>Built into slash usr slash bin slash open, typing open dot pops the current directory</span></div>
+                <div class="cue-row" data-cue-start="337.780" data-cue-end="341.739"><button type="button" class="cue-jump" aria-label="Seek video to 05:37">05:37</button><span>open in Finder, whereas Ubuntu desktop provides xdg-open.</span></div>
+                <div class="cue-row" data-cue-start="342.250" data-cue-end="347.405"><button type="button" class="cue-jump" aria-label="Seek video to 05:42">05:42</button><span>Instead of dragging your mouse across forty lines of log output, pipe grep ERROR</span></div>
+                <div class="cue-row" data-cue-start="347.405" data-cue-end="350.434"><button type="button" class="cue-jump" aria-label="Seek video to 05:47">05:47</button><span>logs slash studio-web.log straight into pbcopy.</span></div>
+                <div class="cue-row" data-cue-start="350.917" data-cue-end="356.076"><button type="button" class="cue-jump" aria-label="Seek video to 05:50">05:50</button><span>Pbcopy finishes quietly, ready for Command V anywhere. To verify what sits on our Mac</span></div>
+                <div class="cue-row" data-cue-start="356.076" data-cue-end="359.293"><button type="button" class="cue-jump" aria-label="Seek video to 05:56">05:56</button><span>clipboard right inside the shell, let us run pbpaste.</span></div>
+                <div class="cue-row" data-cue-start="359.750" data-cue-end="364.887"><button type="button" class="cue-jump" aria-label="Seek video to 05:59">05:59</button><span>Pbpaste prints all three ERROR lines verbatim from the clipboard—zero missed</span></div>
+                <div class="cue-row" data-cue-start="364.887" data-cue-end="370.092"><button type="button" class="cue-jump" aria-label="Seek video to 06:04">06:04</button><span>characters. On Ubuntu desktop, xclip or wl-copy gives you that same clipboard</span></div>
+                <div class="cue-row" data-cue-start="370.092" data-cue-end="370.430"><button type="button" class="cue-jump" aria-label="Seek video to 06:10">06:10</button><span>pipe.</span></div>
+                <div class="cue-row" data-cue-start="370.792" data-cue-end="375.741"><button type="button" class="cue-jump" aria-label="Seek video to 06:10">06:10</button><span>On an Ubuntu workstation or server, critical tools like SSH, tunnels, and web</span></div>
+                <div class="cue-row" data-cue-start="375.741" data-cue-end="379.984"><button type="button" class="cue-jump" aria-label="Seek video to 06:15">06:15</button><span>apps need to start automatically at boot and recover if they stop.</span></div>
+                <div class="cue-row" data-cue-start="380.542" data-cue-end="385.523"><button type="button" class="cue-jump" aria-label="Seek video to 06:20">06:20</button><span>Ubuntu supervises background tasks with systemd. You inspect or control services</span></div>
+                <div class="cue-row" data-cue-start="385.523" data-cue-end="390.504"><button type="button" class="cue-jump" aria-label="Seek video to 06:25">06:25</button><span>with systemctl, and read their structured logbook with journalctl, whereas macOS</span></div>
+                <div class="cue-row" data-cue-start="390.504" data-cue-end="391.438"><button type="button" class="cue-jump" aria-label="Seek video to 06:30">06:30</button><span>uses launchctl.</span></div>
+                <div class="cue-row" data-cue-start="391.958" data-cue-end="396.969"><button type="button" class="cue-jump" aria-label="Seek video to 06:31">06:31</button><span>Before touching any live service, let us read our safe sandbox unit file at configs</span></div>
+                <div class="cue-row" data-cue-start="396.969" data-cue-end="399.806"><button type="button" class="cue-jump" aria-label="Seek video to 06:36">06:36</button><span>slash studio-worker.service on the Ubuntu pane.</span></div>
+                <div class="cue-row" data-cue-start="400.250" data-cue-end="405.309"><button type="button" class="cue-jump" aria-label="Seek video to 06:40">06:40</button><span>Look at its three clear sections: Unit names the job, Service sets ExecStart and</span></div>
+                <div class="cue-row" data-cue-start="405.309" data-cue-end="408.914"><button type="button" class="cue-jump" aria-label="Seek video to 06:45">06:45</button><span>Restart equals always, and Install marks multi-user boot.</span></div>
+                <div class="cue-row" data-cue-start="409.417" data-cue-end="414.113"><button type="button" class="cue-jump" aria-label="Seek video to 06:49">06:49</button><span>Now let us run a read-only check on the real SSH service on our Dell Ubuntu</span></div>
+                <div class="cue-row" data-cue-start="414.113" data-cue-end="417.745"><button type="button" class="cue-jump" aria-label="Seek video to 06:54">06:54</button><span>workstation using systemctl status ssh dash-dash no-pager.</span></div>
+                <div class="cue-row" data-cue-start="418.208" data-cue-end="423.748"><button type="button" class="cue-jump" aria-label="Seek video to 06:58">06:58</button><span>Systemctl reports active running, exact uptime, main process ID, memory footprint,</span></div>
+                <div class="cue-row" data-cue-start="423.748" data-cue-end="427.328"><button type="button" class="cue-jump" aria-label="Seek video to 07:03">07:03</button><span>and even the latest log line in one readable summary.</span></div>
+                <div class="cue-row" data-cue-start="427.833" data-cue-end="432.197"><button type="button" class="cue-jump" aria-label="Seek video to 07:07">07:07</button><span>To list all currently running services on Ubuntu without guessing names, filter</span></div>
+                <div class="cue-row" data-cue-start="432.197" data-cue-end="435.345"><button type="button" class="cue-jump" aria-label="Seek video to 07:12">07:12</button><span>systemctl list-units with type service and state running.</span></div>
+                <div class="cue-row" data-cue-start="435.792" data-cue-end="440.664"><button type="button" class="cue-jump" aria-label="Seek video to 07:15">07:15</button><span>It cleanly displays loaded active running units like cloudflared.service and</span></div>
+                <div class="cue-row" data-cue-start="440.664" data-cue-end="445.728"><button type="button" class="cue-jump" aria-label="Seek video to 07:20">07:20</button><span>cron.service. Starting or restarting them uses sudo systemctl start or restart.</span></div>
+                <div class="cue-row" data-cue-start="446.208" data-cue-end="451.126"><button type="button" class="cue-jump" aria-label="Seek video to 07:26">07:26</button><span>Finally, instead of hunting through slash var slash log for which file a service</span></div>
+                <div class="cue-row" data-cue-start="451.126" data-cue-end="454.200"><button type="button" class="cue-jump" aria-label="Seek video to 07:31">07:31</button><span>writes to, run journalctl dash u ssh dash n eight.</span></div>
+                <div class="cue-row" data-cue-start="454.667" data-cue-end="459.833"><button type="button" class="cue-jump" aria-label="Seek video to 07:34">07:34</button><span>Journalctl returns the exact eight newest SSH entries with timestamps and accepted</span></div>
+                <div class="cue-row" data-cue-start="459.833" data-cue-end="464.243"><button type="button" class="cue-jump" aria-label="Seek video to 07:39">07:39</button><span>public-key logins, closing our comparison cleanly before Chapter Four.</span></div>
+                <div class="cue-row" data-cue-start="464.733" data-cue-end="470.759"><button type="button" class="cue-jump" aria-label="Seek video to 07:44">07:44</button><span>Moving between macOS and Ubuntu now makes complete sense. Next, Chapter Four links</span></div>
+                <div class="cue-row" data-cue-start="470.759" data-cue-end="474.433"><button type="button" class="cue-jump" aria-label="Seek video to 07:50">07:50</button><span>both machines together with remote system control.</span></div>
+              </div>
+            </div>
+          </details>
+        </div>
+
+        <aside class="timeline-rail" aria-labelledby="timeline-heading">
+          <h2 id="timeline-heading" class="subsection-title">Interactive Section Breakdown</h2>
+          <p class="section-subtitle">Click a timestamp to seek the video, or copy any command directly.</p>
+
+          <ol class="segment-list" id="segment-list">
+            <li class="segment-item" data-start="0.0" data-end="10.0" data-title="Intro: Introduction">
+              <div class="segment-header">
+                <button type="button" class="segment-jump" data-start="0">
+                  <span class="segment-time">00:00</span>
+                  <span>Intro: Series Welcome</span>
+                </button>
+                <span class="os-badge os-badge--compare"><span class="ui-icon ui-icon--compare" aria-hidden="true"></span><span>Compare</span></span>
+              </div>
+              <p class="segment-desc">Preview the exact places where macOS and Ubuntu differ day to day.</p>
+            </li>
+
+            <li class="segment-item" data-start="10.0" data-end="74.667" data-title="3.1 Default Shells: zsh vs. bash">
+              <div class="segment-header">
+                <button type="button" class="segment-jump" data-start="10">
+                  <span class="segment-time">00:10</span>
+                  <span>3.1 Default Shells: zsh vs. bash</span>
+                </button>
+                <span class="os-badge os-badge--compare"><span class="ui-icon ui-icon--compare" aria-hidden="true"></span><span>Compare</span></span>
+              </div>
+              <p class="segment-desc">Compare /bin/zsh with BSD flags on macOS against /bin/bash with GNU flags on Ubuntu.</p>
+              <div class="segment-cmds">
+                <div class="cmd-well"><code>echo $SHELL &amp;&amp; ls -G   # Ubuntu: ls --color=auto</code><button type="button" class="copy-btn" data-copy-text="echo $SHELL && ls -G" aria-label="Copy Section 3.1 shell check command"><span class="ui-icon ui-icon--copy" aria-hidden="true"></span><span data-copy-label>Copy</span></button></div>
+              </div>
+            </li>
+
+            <li class="segment-item" data-start="74.667" data-end="151.292" data-title="3.2 Startup Profiles">
+              <div class="segment-header">
+                <button type="button" class="segment-jump" data-start="75">
+                  <span class="segment-time">01:15</span>
+                  <span>3.2 Startup Profiles (~/.zshrc vs. ~/.bashrc)</span>
+                </button>
+                <span class="os-badge os-badge--compare"><span class="ui-icon ui-icon--compare" aria-hidden="true"></span><span>Compare</span></span>
+              </div>
+              <p class="segment-desc">See where shells save aliases and environment settings, and reload safely with source.</p>
+              <div class="segment-cmds">
+                <div class="cmd-well"><code>source configs/shell-profile-snippet.txt &amp;&amp; echo "$LAB_GREETING"</code><button type="button" class="copy-btn" data-copy-text='source configs/shell-profile-snippet.txt && echo "$LAB_GREETING"' aria-label="Copy Section 3.2 source snippet command"><span class="ui-icon ui-icon--copy" aria-hidden="true"></span><span data-copy-label>Copy</span></button></div>
+              </div>
+            </li>
+
+            <li class="segment-item" data-start="151.292" data-end="227.208" data-title="3.3 Environment Variables & PATH">
+              <div class="segment-header">
+                <button type="button" class="segment-jump" data-start="151">
+                  <span class="segment-time">02:31</span>
+                  <span>3.3 Environment Variables &amp; PATH (which, export)</span>
+                </button>
+                <span class="os-badge os-badge--compare"><span class="ui-icon ui-icon--compare" aria-hidden="true"></span><span>Compare</span></span>
+              </div>
+              <p class="segment-desc">Solve "command not found" by inspecting the ordered folders in PATH.</p>
+              <div class="segment-cmds">
+                <div class="cmd-well"><code>echo "$PATH" | tr ':' '\n' &amp;&amp; which python3</code><button type="button" class="copy-btn" data-copy-text='echo "$PATH" | tr ":" "\n" && which python3' aria-label="Copy Section 3.3 PATH inspection command"><span class="ui-icon ui-icon--copy" aria-hidden="true"></span><span data-copy-label>Copy</span></button></div>
+              </div>
+            </li>
+
+            <li class="segment-item" data-start="227.208" data-end="306.292" data-title="3.4 Installing Software: Homebrew vs. apt">
+              <div class="segment-header">
+                <button type="button" class="segment-jump" data-start="227">
+                  <span class="segment-time">03:47</span>
+                  <span>3.4 Software: Homebrew (brew) vs. apt</span>
+                </button>
+                <span class="os-badge os-badge--compare"><span class="ui-icon ui-icon--compare" aria-hidden="true"></span><span>Compare</span></span>
+              </div>
+              <p class="segment-desc">Contrast user-owned Homebrew installs on macOS with system-wide apt packages on Ubuntu.</p>
+              <div class="segment-cmds">
+                <div class="cmd-well"><code>brew search jq   # Ubuntu: apt-cache search jq</code><button type="button" class="copy-btn" data-copy-text="brew search jq" aria-label="Copy Section 3.4 Homebrew search command"><span class="ui-icon ui-icon--copy" aria-hidden="true"></span><span data-copy-label>Copy</span></button></div>
+              </div>
+            </li>
+
+            <li class="segment-item" data-start="306.292" data-end="370.792" data-title="3.5 macOS Finder & Clipboard Conveniences">
+              <div class="segment-header">
+                <button type="button" class="segment-jump" data-start="306">
+                  <span class="segment-time">05:06</span>
+                  <span>3.5 macOS Finder &amp; Clipboard (open, pbcopy, pbpaste)</span>
+                </button>
+                <span class="os-badge os-badge--macos"><span class="ui-icon ui-icon--macos" aria-hidden="true"></span><span>macOS</span></span>
+              </div>
+              <p class="segment-desc">Pop open Finder folders directly and pipe terminal output onto the Mac clipboard.</p>
+              <div class="segment-cmds">
+                <div class="cmd-well"><code>open . &amp;&amp; grep "ERROR" logs/studio-web.log | pbcopy</code><button type="button" class="copy-btn" data-copy-text='open . && grep "ERROR" logs/studio-web.log | pbcopy' aria-label="Copy Section 3.5 macOS open and pbcopy command"><span class="ui-icon ui-icon--copy" aria-hidden="true"></span><span data-copy-label>Copy</span></button></div>
+              </div>
+            </li>
+
+            <li class="segment-item" data-start="370.792" data-end="464.583" data-title="3.6 Ubuntu Background Services & Logs">
+              <div class="segment-header">
+                <button type="button" class="segment-jump" data-start="371">
+                  <span class="segment-time">06:11</span>
+                  <span>3.6 Ubuntu Services &amp; Logs (systemctl, journalctl)</span>
+                </button>
+                <span class="os-badge os-badge--ubuntu"><span class="ui-icon ui-icon--ubuntu" aria-hidden="true"></span><span>Ubuntu</span></span>
+              </div>
+              <p class="segment-desc">Read a systemd unit file and inspect live Ubuntu service status and structured logs.</p>
+              <div class="segment-cmds">
+                <div class="cmd-well"><code>systemctl status ssh &amp;&amp; journalctl -u ssh -n 10 --no-pager</code><button type="button" class="copy-btn" data-copy-text="systemctl status ssh && journalctl -u ssh -n 10 --no-pager" aria-label="Copy Section 3.6 Ubuntu systemctl and journalctl command"><span class="ui-icon ui-icon--copy" aria-hidden="true"></span><span data-copy-label>Copy</span></button></div>
+              </div>
+            </li>
+          </ol>
+        </aside>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="why-heading">
+      <div class="container">
+        <div class="why-card">
+          <p class="section-eyebrow">Core Concept</p>
+          <h2 id="why-heading" class="section-title">Why It Matters</h2>
+
+          <div class="why-grid">
+            <div class="why-panel">
+              <h3>The Problem It Solves</h3>
+              <p>
+                Moving from a Mac laptop to an Ubuntu workstation often causes surprises when a startup file, package manager, or tool flag behaves slightly differently. Seeing both side by side removes the guesswork permanently.
+              </p>
+            </div>
+            <div class="why-panel">
+              <h3>The Mental Model</h3>
+              <p>
+                95% of your daily commands (<code class="cmd-inline">cd</code>, <code class="cmd-inline">ls</code>, <code class="cmd-inline">grep</code>, <code class="cmd-inline">ssh</code>, <code class="cmd-inline">git</code>) are identical. The remaining 5% maps cleanly: <code class="cmd-inline">~/.zshrc</code> vs. <code class="cmd-inline">~/.bashrc</code>, <code class="cmd-inline">brew</code> vs. <code class="cmd-inline">apt</code>, and <code class="cmd-inline">launchd</code> vs. <code class="cmd-inline">systemd</code>.
+              </p>
+            </div>
+          </div>
+
+          <section class="accordion" aria-label="Platform notes and safety reminders">
+            <details class="disclosure">
+              <summary>BSD flags on macOS vs. GNU flags on Ubuntu</summary>
+              <div class="disclosure-body">
+                macOS ships BSD versions of core utilities (e.g., <code class="cmd-inline">ls -G</code> for colors), whereas Ubuntu ships GNU coreutils (e.g., <code class="cmd-inline">ls --color=auto</code>). Daily options like <code class="cmd-inline">-lah</code> work identically on both.
+              </div>
+            </details>
+            <details class="disclosure">
+              <summary>Privilege boundary: brew vs. sudo apt</summary>
+              <div class="disclosure-body">
+                Homebrew installs under your user-owned <code class="cmd-inline">/opt/homebrew</code> folder on Apple Silicon Macs, so it never needs <code class="cmd-inline">sudo</code>. Ubuntu <code class="cmd-inline">apt</code> installs system-wide under <code class="cmd-inline">/usr/bin</code>, so updates and installs use <code class="cmd-inline">sudo</code>.
+              </div>
+            </details>
+            <details class="disclosure">
+              <summary>Practicing profile reloads safely in the sandbox</summary>
+              <div class="disclosure-body">
+                Instead of editing your personal <code class="cmd-inline">~/.zshrc</code> or <code class="cmd-inline">~/.bashrc</code> during practice, test <code class="cmd-inline">source configs/shell-profile-snippet.txt</code> to verify how exports and aliases take effect in the current session only.
+              </div>
+            </details>
+          </section>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="ref-table-heading">
+      <div class="container">
+        <div class="section-header">
+          <p class="section-eyebrow">Side-by-Side Reference</p>
+          <h2 id="ref-table-heading" class="section-title">Chapter 3 Commands: macOS vs. Ubuntu</h2>
+          <p class="section-subtitle">Direct comparison of shells, startup files, PATH, packages, and OS helpers.</p>
+        </div>
+
+        <div tabindex="0" role="region" aria-labelledby="ref-table-heading" class="table-wrapper">
+          <table class="cmd-table cmd-table--chapter">
+            <caption>Chapter 3 macOS and Ubuntu platform differences compared side by side</caption>
+            <thead>
+              <tr>
+                <th scope="col">What You Want to Do</th>
+                <th scope="col">Scope</th>
+                <th scope="col">macOS</th>
+                <th scope="col">Ubuntu</th>
+                <th scope="col">Notes &amp; Safety</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th scope="row">Check default shell &amp; colored ls</th>
+                <td><span class="os-badge os-badge--compare"><span class="ui-icon ui-icon--compare" aria-hidden="true"></span><span>Compare</span></span></td>
+                <td><div class="cmd-well"><code>echo $SHELL &amp;&amp; ls -G</code><button type="button" class="copy-btn" data-copy-text="echo $SHELL && ls -G" aria-label="Copy macOS shell and ls -G command"><span class="ui-icon ui-icon--copy" aria-hidden="true"></span><span data-copy-label>Copy</span></button></div></td>
+                <td><div class="cmd-well"><code>echo $SHELL &amp;&amp; ls --color=auto</code><button type="button" class="copy-btn" data-copy-text="echo $SHELL && ls --color=auto" aria-label="Copy Ubuntu shell and ls --color command"><span class="ui-icon ui-icon--copy" aria-hidden="true"></span><span data-copy-label>Copy</span></button></div></td>
+                <td>macOS defaults to <code class="cmd-inline">/bin/zsh</code>; Ubuntu defaults to <code class="cmd-inline">/bin/bash</code>.</td>
+              </tr>
+              <tr>
+                <th scope="row">Reload shell startup profile</th>
+                <td><span class="os-badge os-badge--compare"><span class="ui-icon ui-icon--compare" aria-hidden="true"></span><span>Compare</span></span></td>
+                <td><div class="cmd-well"><code>source ~/.zshrc</code><button type="button" class="copy-btn" data-copy-text="source ~/.zshrc" aria-label="Copy macOS source ~/.zshrc command"><span class="ui-icon ui-icon--copy" aria-hidden="true"></span><span data-copy-label>Copy</span></button></div></td>
+                <td><div class="cmd-well"><code>source ~/.bashrc</code><button type="button" class="copy-btn" data-copy-text="source ~/.bashrc" aria-label="Copy Ubuntu source ~/.bashrc command"><span class="ui-icon ui-icon--copy" aria-hidden="true"></span><span data-copy-label>Copy</span></button></div></td>
+                <td>Login sessions also read <code class="cmd-inline">~/.zprofile</code> (Mac) or <code class="cmd-inline">~/.profile</code> (Ubuntu).</td>
+              </tr>
+              <tr>
+                <th scope="row">List PATH folders &amp; locate tool</th>
+                <td><span class="os-badge os-badge--compare"><span class="ui-icon ui-icon--compare" aria-hidden="true"></span><span>Compare</span></span></td>
+                <td><div class="cmd-well"><code>echo "$PATH" | tr ':' '\n' &amp;&amp; which python3</code><button type="button" class="copy-btn" data-copy-text='echo "$PATH" | tr ":" "\n" && which python3' aria-label="Copy macOS PATH check command"><span class="ui-icon ui-icon--copy" aria-hidden="true"></span><span data-copy-label>Copy</span></button></div></td>
+                <td><div class="cmd-well"><code>echo "$PATH" | tr ':' '\n' &amp;&amp; which python3</code><button type="button" class="copy-btn" data-copy-text='echo "$PATH" | tr ":" "\n" && which python3' aria-label="Copy Ubuntu PATH check command"><span class="ui-icon ui-icon--copy" aria-hidden="true"></span><span data-copy-label>Copy</span></button></div></td>
+                <td>Apple Silicon Homebrew tools live in <code class="cmd-inline">/opt/homebrew/bin</code>.</td>
+              </tr>
+              <tr>
+                <th scope="row">Search &amp; install CLI packages</th>
+                <td><span class="os-badge os-badge--compare"><span class="ui-icon ui-icon--compare" aria-hidden="true"></span><span>Compare</span></span></td>
+                <td><div class="cmd-well"><code>brew search jq &amp;&amp; brew install jq</code><button type="button" class="copy-btn" data-copy-text="brew search jq && brew install jq" aria-label="Copy macOS Homebrew install command"><span class="ui-icon ui-icon--copy" aria-hidden="true"></span><span data-copy-label>Copy</span></button></div></td>
+                <td><div class="cmd-well"><code>apt-cache search jq &amp;&amp; sudo apt update &amp;&amp; sudo apt install jq</code><button type="button" class="copy-btn" data-copy-text="apt-cache search jq && sudo apt update && sudo apt install jq" aria-label="Copy Ubuntu apt install command"><span class="ui-icon ui-icon--copy" aria-hidden="true"></span><span data-copy-label>Copy</span></button></div></td>
+                <td>Never prefix <code class="cmd-inline">brew</code> with <code class="cmd-inline">sudo</code>.</td>
+              </tr>
+              <tr>
+                <th scope="row">Open folder &amp; copy to clipboard</th>
+                <td><span class="os-badge os-badge--macos"><span class="ui-icon ui-icon--macos" aria-hidden="true"></span><span>macOS</span></span></td>
+                <td><div class="cmd-well"><code>open . &amp;&amp; grep "ERROR" logs/studio-web.log | pbcopy</code><button type="button" class="copy-btn" data-copy-text='open . && grep "ERROR" logs/studio-web.log | pbcopy' aria-label="Copy macOS open and pbcopy command"><span class="ui-icon ui-icon--copy" aria-hidden="true"></span><span data-copy-label>Copy</span></button></div></td>
+                <td><div class="cmd-well"><code>xdg-open .   # clipboard via xclip or wl-copy</code><button type="button" class="copy-btn" data-copy-text="xdg-open ." aria-label="Copy Ubuntu desktop open command"><span class="ui-icon ui-icon--copy" aria-hidden="true"></span><span data-copy-label>Copy</span></button></div></td>
+                <td>Use <code class="cmd-inline">pbpaste</code> on Mac to print clipboard text back into the shell.</td>
+              </tr>
+              <tr>
+                <th scope="row">Inspect background services &amp; logs</th>
+                <td><span class="os-badge os-badge--ubuntu"><span class="ui-icon ui-icon--ubuntu" aria-hidden="true"></span><span>Ubuntu</span></span></td>
+                <td><div class="cmd-well"><code>launchctl list | head -n 12</code><button type="button" class="copy-btn" data-copy-text="launchctl list | head -n 12" aria-label="Copy macOS launchctl command"><span class="ui-icon ui-icon--copy" aria-hidden="true"></span><span data-copy-label>Copy</span></button></div></td>
+                <td><div class="cmd-well"><code>systemctl status ssh &amp;&amp; journalctl -u ssh -n 10 --no-pager</code><button type="button" class="copy-btn" data-copy-text="systemctl status ssh && journalctl -u ssh -n 10 --no-pager" aria-label="Copy Ubuntu systemctl and journalctl command"><span class="ui-icon ui-icon--copy" aria-hidden="true"></span><span data-copy-label>Copy</span></button></div></td>
+                <td>Read-only inspection shows service uptime, PID, and recent journal entries.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <nav class="chapter-pager" aria-label="Chapter pagination">
+          <a class="pager-card" href="./chapter-02.html">
+            <span class="pager-kicker">Previous Chapter</span>
+            <strong>Chapter 2: Reading Files &amp; Logs, Searching, Chaining Tools &amp; Permissions</strong>
+          </a>
+          <a class="pager-card" href="../index.html#chapters">
+            <span class="pager-kicker">Series Hub</span>
+            <strong>Return to Overview</strong>
+          </a>
+          <a class="pager-card" href="./chapter-04.html">
+            <span class="pager-kicker">Next Chapter</span>
+            <strong>Chapter 4: Working Across Your Mac &amp; Ubuntu Workstation + System Control</strong>
+          </a>
+        </nav>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p>Command Craft &mdash; Chapter 3. All video, captions, styles, and scripts load locally.</p>
+      <p><a href="../index.html">Back to Series Overview</a> &bull; <a href="#main-content">Back to top</a></p>
+    </div>
+  </footer>
+
+  <div id="sr-live" class="visually-hidden" aria-live="polite" aria-atomic="true"></div>
+</body>
+</html>
